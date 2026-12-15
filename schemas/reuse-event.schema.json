@@ -1,0 +1,645 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kazene:ras:schema:reuse-event:0.1.0",
+  "title": "RAS Reuse Event",
+  "description": "Machine-readable reasoning reuse decision, outcome, provenance, and resource accounting record under Reasoning Asset Store v0.1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "record_id",
+    "context_id",
+    "actor",
+    "reuse_mode",
+    "reuse_type",
+    "outcome",
+    "component_refs",
+    "decision_reason",
+    "certificate_ref",
+    "policy_id",
+    "policy_version",
+    "decision_state_revision",
+    "baseline_cost",
+    "actual_cost",
+    "cost_unit",
+    "measurement_type",
+    "accounting_context",
+    "decided_at",
+    "occurred_at",
+    "recorded_at"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "asset_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Optional logical asset identity. When supplied, it must agree with the referenced reasoning record."
+    },
+    "asset_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional explicit asset version. When supplied, it must agree with record_id."
+    },
+    "context_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "actor": {
+      "$ref": "#/$defs/nonEmptyString",
+      "description": "Identifier of the actor responsible for the reuse event."
+    },
+    "reuse_mode": {
+      "$ref": "#/$defs/reuseMode"
+    },
+    "reuse_type": {
+      "$ref": "#/$defs/reuseType"
+    },
+    "outcome": {
+      "$ref": "#/$defs/outcome"
+    },
+    "component_refs": {
+      "type": "array",
+      "description": "Selected reasoning step numbers within the exact referenced record.",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "decision_reason": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "reason_codes": {
+      "$ref": "#/$defs/stringArray",
+      "default": []
+    },
+    "certificate_ref": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "policy_id": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "policy_version": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "decision_state_revision": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "baseline_cost": {
+      "$ref": "#/$defs/nullableCost"
+    },
+    "actual_cost": {
+      "$ref": "#/$defs/nullableCost"
+    },
+    "cost_unit": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "measurement_type": {
+      "$ref": "#/$defs/nullableMeasurementType"
+    },
+    "accounting_context": {
+      "$ref": "#/$defs/nullableAccountingContext"
+    },
+    "decided_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "occurred_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "outcome_basis": {
+      "$ref": "#/$defs/outcomeBasis",
+      "default": "unknown"
+    },
+    "outcome_criteria": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "outcome_details": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "request_id": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "supersedes_event_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional non-authoritative extension metadata."
+    },
+    "experimental": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "dependentRequired": {
+    "asset_id": [
+      "asset_version"
+    ],
+    "asset_version": [
+      "asset_id"
+    ]
+  },
+  "allOf": [
+    {
+      "$comment": "Full reuse represents the complete declared reasoning asset.",
+      "if": {
+        "properties": {
+          "reuse_type": {
+            "const": "full"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "component_refs": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Partial reuse requires explicit component identification.",
+      "if": {
+        "properties": {
+          "reuse_type": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "component_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Rejected or deferred requests do not establish executed reuse outcomes.",
+      "if": {
+        "properties": {
+          "reuse_type": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Executed reuse requires a traceable authorization decision.",
+      "if": {
+        "properties": {
+          "reuse_type": {
+            "enum": [
+              "full",
+              "partial"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "certificate_ref": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "policy_id": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "policy_version": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "decision_state_revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Known reuse outcomes require explicit outcome criteria and provenance classification.",
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "success",
+              "failure"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "outcome_basis",
+          "outcome_criteria"
+        ],
+        "properties": {
+          "outcome_criteria": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Empirical outcomes require recorded provenance.",
+      "if": {
+        "required": [
+          "outcome_basis"
+        ],
+        "properties": {
+          "outcome_basis": {
+            "const": "empirical"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "provenance"
+        ],
+        "properties": {
+          "provenance": {
+            "properties": {
+              "source_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Known resource values require accounting units, measurement classification, and accounting context.",
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "baseline_cost": {
+                "type": "number"
+              }
+            }
+          },
+          {
+            "properties": {
+              "actual_cost": {
+                "type": "number"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "cost_unit": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "measurement_type": {
+            "$ref": "#/$defs/measurementType"
+          },
+          "accounting_context": {
+            "$ref": "#/$defs/accountingContext"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "When both resource amounts are unknown, accounting metadata may remain known or null.",
+      "if": {
+        "properties": {
+          "baseline_cost": {
+            "type": "null"
+          },
+          "actual_cost": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "measurement_type": {
+            "$ref": "#/$defs/nullableMeasurementType"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Policy identifier and version must be jointly resolved or jointly unknown.",
+      "if": {
+        "properties": {
+          "policy_id": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "policy_version": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "policy_version": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Simulated execution must not be represented as measured actual resource consumption.",
+      "if": {
+        "required": [
+          "outcome_basis"
+        ],
+        "properties": {
+          "outcome_basis": {
+            "const": "simulation"
+          },
+          "actual_cost": {
+            "type": "number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "measurement_type": {
+            "enum": [
+              "estimated",
+              "simulation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A correction event requires an explicit explanation.",
+      "if": {
+        "required": [
+          "supersedes_event_id"
+        ],
+        "properties": {
+          "supersedes_event_id": {
+            "type": "string"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "outcome_details"
+        ],
+        "properties": {
+          "outcome_details": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "nullableCost": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/cost"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reuseMode": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "evaluation"
+      ]
+    },
+    "reuseType": {
+      "type": "string",
+      "enum": [
+        "full",
+        "partial",
+        "rejected"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failure",
+        "unknown"
+      ]
+    },
+    "outcomeBasis": {
+      "type": "string",
+      "enum": [
+        "empirical",
+        "simulation",
+        "unknown"
+      ]
+    },
+    "measurementType": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "estimated",
+        "simulation"
+      ]
+    },
+    "nullableMeasurementType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/measurementType"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "accountingContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_ref",
+        "resource_boundary",
+        "baseline_method",
+        "comparison_criteria"
+      ],
+      "properties": {
+        "task_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resource_boundary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "baseline_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "comparison_criteria": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "quality_criteria": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "baseline_measurement_type": {
+          "$ref": "#/$defs/nullableMeasurementType"
+        },
+        "actual_measurement_type": {
+          "$ref": "#/$defs/nullableMeasurementType"
+        },
+        "accounting_profile": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "accounting_profile_version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "baseline_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "resource_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "included_operations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "excluded_operations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "dependentRequired": {
+        "accounting_profile": [
+          "accounting_profile_version"
+        ],
+        "accounting_profile_version": [
+          "accounting_profile"
+        ]
+      }
+    },
+    "nullableAccountingContext": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/accountingContext"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "evaluation_method",
+        "source_refs"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "ai",
+            "hybrid"
+          ]
+        },
+        "evaluation_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "model_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "question_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "external_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "circulation_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "independence_established": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$comment": "Schema conformance does not establish actual reuse authorization, observation authenticity, certificate applicability, component dependency closure, chronological consistency, resource comparability, correction integrity, or scientific validity. These requirements must be enforced through RAS application validation, VGS, and transactional persistence."
+}
