@@ -1,0 +1,886 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kazene:ras:schema:reasoning-object:0.1.0",
+  "title": "RAS Reasoning Object",
+  "description": "Machine-readable representation of a versioned reasoning asset under Reasoning Asset Store v0.1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "asset_id",
+    "version",
+    "type",
+    "title",
+    "summary",
+    "problem_statement",
+    "structural_dna",
+    "reasoning_steps",
+    "conclusion",
+    "evidence",
+    "confidence",
+    "applicability",
+    "invalidation_conditions",
+    "provenance",
+    "relationships",
+    "permissions",
+    "validation_status",
+    "metabolic_status",
+    "review",
+    "verification_certificate_refs",
+    "state_revision",
+    "finalized_at",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "record_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "asset_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "$ref": "#/$defs/entryType"
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "summary": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "problem_statement": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "structural_dna": {
+      "$ref": "#/$defs/structuralDNA"
+    },
+    "reasoning_steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reasoningStep"
+      },
+      "uniqueItems": true
+    },
+    "conclusion": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "$ref": "#/$defs/nullableScore"
+    },
+    "applicability": {
+      "$ref": "#/$defs/applicability"
+    },
+    "invalidation_conditions": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "uniqueItems": true
+    },
+    "tags": {
+      "$ref": "#/$defs/stringArray",
+      "default": []
+    },
+    "permissions": {
+      "$ref": "#/$defs/permissions"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/validationStatus"
+    },
+    "metabolic_status": {
+      "$ref": "#/$defs/metabolicStatus"
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "verification_certificate_refs": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "state_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "finalized_at": {
+      "$ref": "#/$defs/nullableDateTime"
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional non-authoritative extension metadata.",
+      "default": {}
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "Draft assets may be dormant or archived.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "draft"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metabolic_status": {
+            "enum": [
+              "dormant",
+              "archived"
+            ]
+          },
+          "finalized_at": {
+            "type": "null"
+          },
+          "verification_certificate_refs": {
+            "maxItems": 0
+          },
+          "review": {
+            "properties": {
+              "last_verified_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Non-draft assets require finalized reasoning content.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "enum": [
+              "candidate",
+              "review",
+              "verified",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "finalized_at": {
+            "$ref": "#/$defs/dateTime"
+          },
+          "problem_statement": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "conclusion": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "reasoning_steps": {
+            "minItems": 1
+          },
+          "structural_dna": {
+            "properties": {
+              "input": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "process": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "output": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "failure_conditions": {
+                "minItems": 1
+              }
+            }
+          },
+          "applicability": {
+            "properties": {
+              "domain": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "scope": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          },
+          "invalidation_conditions": {
+            "minItems": 1
+          },
+          "provenance": {
+            "properties": {
+              "sources": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Candidate compatibility constraints.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Assets under review or rejected cannot remain active.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "enum": [
+              "review",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived",
+              "obsolete"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Verified assets require historical verification references.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification_certificate_refs": {
+            "minItems": 1
+          },
+          "review": {
+            "properties": {
+              "last_verified_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Active assets require verified status and resolved asset-wide review requirements.",
+      "if": {
+        "properties": {
+          "metabolic_status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_status": {
+            "const": "verified"
+          },
+          "finalized_at": {
+            "$ref": "#/$defs/dateTime"
+          },
+          "permissions": {
+            "properties": {
+              "normal_reuse": {
+                "const": true
+              }
+            }
+          },
+          "review": {
+            "properties": {
+              "review_required": {
+                "const": false
+              },
+              "last_verified_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "review_due_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          },
+          "verification_certificate_refs": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Initial state revision represents a newly registered draft.",
+      "if": {
+        "properties": {
+          "state_revision": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_status": {
+            "const": "draft"
+          },
+          "metabolic_status": {
+            "const": "dormant"
+          },
+          "finalized_at": {
+            "type": "null"
+          },
+          "review": {
+            "properties": {
+              "review_required": {
+                "const": false
+              },
+              "last_verified_at": {
+                "type": "null"
+              },
+              "review_due_at": {
+                "type": "null"
+              }
+            }
+          },
+          "verification_certificate_refs": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A review deadline cannot exist without a previous verification timestamp.",
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {
+              "last_verified_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "review_due_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "nullableScore": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/score"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "entryType": {
+      "type": "string",
+      "enum": [
+        "fact",
+        "method",
+        "reasoning",
+        "failure",
+        "wisdom"
+      ]
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "candidate",
+        "review",
+        "verified",
+        "rejected"
+      ]
+    },
+    "metabolicStatus": {
+      "type": "string",
+      "enum": [
+        "dormant",
+        "active",
+        "stale",
+        "deprecated",
+        "archived",
+        "obsolete"
+      ]
+    },
+    "relationType": {
+      "type": "string",
+      "enum": [
+        "supports",
+        "contradicts",
+        "extends",
+        "depends_on",
+        "derived_from"
+      ]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "human",
+        "ai",
+        "hybrid"
+      ]
+    },
+    "evidenceLevel": {
+      "type": "string",
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "evidenceRelation": {
+      "type": "string",
+      "enum": [
+        "supports",
+        "contradicts",
+        "contextualizes"
+      ]
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "statement",
+        "mandatory"
+      ],
+      "properties": {
+        "assumption_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "description": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray",
+          "default": []
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "structuralDNA": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "process",
+        "output",
+        "assumptions",
+        "failure_conditions"
+      ],
+      "properties": {
+        "input": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "process": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "output": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "uniqueItems": true
+        },
+        "failure_conditions": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "reasoningStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_no",
+        "description",
+        "assumption_refs",
+        "evidence_refs"
+      ],
+      "properties": {
+        "step_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "input": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "output": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "assumption_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "confidence": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "description",
+        "level",
+        "relation",
+        "source_refs"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "level": {
+          "$ref": "#/$defs/evidenceLevel"
+        },
+        "relation": {
+          "$ref": "#/$defs/evidenceRelation"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray",
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_type",
+        "title"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_type": {
+          "$ref": "#/$defs/sourceType"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "published_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "accessed_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "description": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "creator",
+        "sources"
+      ],
+      "properties": {
+        "source_type": {
+          "$ref": "#/$defs/sourceType"
+        },
+        "creator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "creation_method": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "contributors": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "uniqueItems": true
+        },
+        "question_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "model_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "external_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "scope",
+        "conditions",
+        "limitations"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "scope": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "excluded_contexts": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "context_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_record_id",
+        "relation"
+      ],
+      "properties": {
+        "target_record_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "relation": {
+          "$ref": "#/$defs/relationType"
+        },
+        "description": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normal_reuse",
+        "evaluation_reuse",
+        "partial_reuse",
+        "attribution_required"
+      ],
+      "properties": {
+        "normal_reuse": {
+          "type": "boolean"
+        },
+        "evaluation_reuse": {
+          "type": "boolean"
+        },
+        "partial_reuse": {
+          "type": "boolean"
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "license": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_required",
+        "last_verified_at",
+        "review_due_at"
+      ],
+      "properties": {
+        "review_required": {
+          "type": "boolean"
+        },
+        "last_verified_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "review_due_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        }
+      }
+    }
+  },
+  "$comment": "JSON Schema validates representation and local conditional constraints. Referential integrity, identifier uniqueness within collections, graph cycles, timestamp ordering, certificate authenticity, current eligibility, finalized content protection, and lifecycle transitions require application-level or database-level validation."
+}
