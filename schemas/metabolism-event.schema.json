@@ -1,0 +1,1714 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kazene:ras:schema:metabolism-event:0.1.0",
+  "title": "RAS Metabolism Event",
+  "description": "Machine-readable lifecycle transition, operational restriction, review, and reasoning metabolism event under Reasoning Asset Store v0.1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "record_id",
+    "event_type",
+    "context_id",
+    "previous_validation_status",
+    "new_validation_status",
+    "previous_metabolic_status",
+    "new_metabolic_status",
+    "previous_state_revision",
+    "new_state_revision",
+    "trigger",
+    "reason",
+    "policy_id",
+    "policy_version",
+    "actor",
+    "validation_event_ref",
+    "previous_metadata",
+    "new_metadata",
+    "payload",
+    "occurred_at",
+    "recorded_at"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Exact reasoning asset record affected by this event."
+    },
+    "asset_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "asset_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "$ref": "#/$defs/metabolismEventType"
+    },
+    "context_id": {
+      "$ref": "#/$defs/nullableString",
+      "description": "Affected context. Null does not independently establish asset-wide scope."
+    },
+    "previous_validation_status": {
+      "$ref": "#/$defs/validationStatus"
+    },
+    "new_validation_status": {
+      "$ref": "#/$defs/validationStatus"
+    },
+    "previous_metabolic_status": {
+      "$ref": "#/$defs/metabolicStatus"
+    },
+    "new_metabolic_status": {
+      "$ref": "#/$defs/metabolicStatus"
+    },
+    "previous_state_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "new_state_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trigger": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "reason": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "reason_codes": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "policy_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "policy_version": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "actor": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "actor_type": {
+      "type": "string",
+      "enum": [
+        "human",
+        "ai",
+        "hybrid",
+        "system"
+      ]
+    },
+    "authorization_ref": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "validation_event_ref": {
+      "$ref": "#/$defs/nullableUUID"
+    },
+    "previous_metadata": {
+      "$ref": "#/$defs/operationalMetadata"
+    },
+    "new_metadata": {
+      "$ref": "#/$defs/operationalMetadata"
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "occurred_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional non-authoritative extension metadata."
+    },
+    "experimental": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "dependentRequired": {
+    "asset_id": [
+      "asset_version"
+    ],
+    "asset_version": [
+      "asset_id"
+    ]
+  },
+  "allOf": [
+    {
+      "$comment": "Previous active state requires verified validation status.",
+      "if": {
+        "properties": {
+          "previous_metabolic_status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_validation_status": {
+            "const": "verified"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "New active state requires verified validation status.",
+      "if": {
+        "properties": {
+          "new_metabolic_status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_validation_status": {
+            "const": "verified"
+          },
+          "new_metadata": {
+            "properties": {
+              "review_required": {
+                "const": false
+              },
+              "normal_reuse": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Draft assets can only be dormant or archived.",
+      "if": {
+        "properties": {
+          "previous_validation_status": {
+            "const": "draft"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_metabolic_status": {
+            "enum": [
+              "dormant",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "new_validation_status": {
+            "const": "draft"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_metabolic_status": {
+            "enum": [
+              "dormant",
+              "archived"
+            ]
+          },
+          "new_metadata": {
+            "properties": {
+              "finalized_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Candidate assets cannot be active or obsolete.",
+      "if": {
+        "properties": {
+          "previous_validation_status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "new_validation_status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A newly registered record begins at revision zero as draft and dormant.",
+      "if": {
+        "properties": {
+          "previous_state_revision": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_validation_status": {
+            "const": "draft"
+          },
+          "previous_metabolic_status": {
+            "const": "dormant"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Finalized reasoning must not return to draft.",
+      "if": {
+        "properties": {
+          "previous_validation_status": {
+            "enum": [
+              "candidate",
+              "review",
+              "verified",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_validation_status": {
+            "enum": [
+              "candidate",
+              "review",
+              "verified",
+              "rejected"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Activation requires a verified dormant asset and a traceable standard verification decision.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "activation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_validation_status": {
+            "const": "verified"
+          },
+          "new_validation_status": {
+            "const": "verified"
+          },
+          "previous_metabolic_status": {
+            "const": "dormant"
+          },
+          "new_metabolic_status": {
+            "const": "active"
+          },
+          "validation_event_ref": {
+            "$ref": "#/$defs/uuid"
+          },
+          "payload": {
+            "required": [
+              "certificate_ref",
+              "evaluation_mode",
+              "evaluation_basis",
+              "current_validity"
+            ],
+            "properties": {
+              "certificate_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "evaluation_mode": {
+                "const": "standard"
+              },
+              "evaluation_basis": {
+                "enum": [
+                  "empirical",
+                  "simulation"
+                ]
+              },
+              "current_validity": {
+                "$ref": "#/$defs/score"
+              },
+              "restriction_action": {
+                "const": "none"
+              }
+            }
+          },
+          "new_metadata": {
+            "required": [
+              "review_required",
+              "last_verified_at",
+              "review_due_at",
+              "normal_reuse"
+            ],
+            "properties": {
+              "review_required": {
+                "const": false
+              },
+              "last_verified_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "review_due_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "normal_reuse": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Any transition from a non-active state into active must use the activation event type.",
+      "if": {
+        "properties": {
+          "previous_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived",
+              "obsolete"
+            ]
+          },
+          "new_metabolic_status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "const": "activation"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Dormancy ends active participation without scientific invalidation.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "dormancy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_metabolic_status": {
+            "const": "active"
+          },
+          "new_metabolic_status": {
+            "const": "dormant"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A review request cannot activate an asset.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "review_request"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "new_metabolic_status": {
+                "enum": [
+                  "dormant",
+                  "stale",
+                  "deprecated",
+                  "archived",
+                  "obsolete"
+                ]
+              },
+              "new_metadata": {
+                "required": [
+                  "review_required"
+                ],
+                "properties": {
+                  "review_required": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "previous_metabolic_status": {
+                "const": "active"
+              },
+              "new_metabolic_status": {
+                "const": "active"
+              },
+              "payload": {
+                "properties": {
+                  "restriction_action": {
+                    "const": "block"
+                  }
+                },
+                "required": [
+                  "scope"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$comment": "Drift detection requires supporting observations.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "drift_detected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_event_ref": {
+            "$ref": "#/$defs/uuid"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Deprecation may change the asset-wide state or establish a scoped restriction.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "deprecation"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "new_metabolic_status": {
+                "const": "deprecated"
+              }
+            }
+          },
+          {
+            "properties": {
+              "payload": {
+                "required": [
+                  "scope"
+                ],
+                "properties": {
+                  "restriction_action": {
+                    "const": "block"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$comment": "Archival preserves the reasoning record.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "archival"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_metabolic_status": {
+            "const": "archived"
+          },
+          "payload": {
+            "properties": {
+              "restriction_action": {
+                "enum": [
+                  "none",
+                  "block"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Invalidation requires a supporting validation event and a blocking restriction.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "invalidation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_event_ref": {
+            "$ref": "#/$defs/uuid"
+          },
+          "payload": {
+            "properties": {
+              "restriction_action": {
+                "const": "block"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Entering obsolete status requires supported full-scope invalidation.",
+      "if": {
+        "properties": {
+          "previous_metabolic_status": {
+            "enum": [
+              "dormant",
+              "active",
+              "stale",
+              "deprecated",
+              "archived"
+            ]
+          },
+          "new_metabolic_status": {
+            "const": "obsolete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "const": "invalidation"
+          },
+          "context_id": {
+            "type": "null"
+          },
+          "payload": {
+            "required": [
+              "full_scope_invalidation",
+              "scope"
+            ],
+            "properties": {
+              "full_scope_invalidation": {
+                "const": true
+              },
+              "scope": {
+                "properties": {
+                  "scope_type": {
+                    "const": "asset-wide"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Reactivation initiates or completes controlled recovery without directly entering active status.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reactivation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived",
+              "obsolete"
+            ]
+          },
+          "new_metabolic_status": {
+            "enum": [
+              "stale",
+              "dormant"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Exceptional obsolete recovery requires an explicit review boundary and authorization.",
+      "if": {
+        "properties": {
+          "previous_metabolic_status": {
+            "const": "obsolete"
+          },
+          "event_type": {
+            "const": "reactivation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "authorization_ref"
+        ],
+        "properties": {
+          "authorization_ref": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "new_validation_status": {
+            "const": "review"
+          },
+          "new_metabolic_status": {
+            "const": "stale"
+          },
+          "new_metadata": {
+            "required": [
+              "review_required"
+            ],
+            "properties": {
+              "review_required": {
+                "const": true
+              }
+            }
+          },
+          "payload": {
+            "required": [
+              "exceptional_reevaluation",
+              "evidence_refs"
+            ],
+            "properties": {
+              "exceptional_reevaluation": {
+                "const": true
+              },
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "restriction_action": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Permission changes require explicit permission metadata.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "permission_change"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_metadata": {
+            "$ref": "#/$defs/permissionMetadata"
+          },
+          "new_metadata": {
+            "$ref": "#/$defs/permissionMetadata"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Review updates require explicit before and after review metadata.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "review_update"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_metadata": {
+            "required": [
+              "review_required",
+              "last_verified_at",
+              "review_due_at"
+            ]
+          },
+          "new_metadata": {
+            "required": [
+              "review_required",
+              "last_verified_at",
+              "review_due_at"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A finalized candidate admission must preserve the finalization boundary.",
+      "if": {
+        "properties": {
+          "previous_validation_status": {
+            "const": "draft"
+          },
+          "new_validation_status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "const": "validation_transition"
+          },
+          "new_metadata": {
+            "required": [
+              "finalized_at"
+            ],
+            "properties": {
+              "finalized_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A transition into verified status requires a verification decision reference.",
+      "if": {
+        "properties": {
+          "previous_validation_status": {
+            "enum": [
+              "draft",
+              "candidate",
+              "review",
+              "rejected"
+            ]
+          },
+          "new_validation_status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "const": "validation_transition"
+          },
+          "validation_event_ref": {
+            "$ref": "#/$defs/uuid"
+          },
+          "payload": {
+            "required": [
+              "certificate_ref",
+              "evaluation_mode",
+              "evaluation_basis"
+            ],
+            "properties": {
+              "certificate_ref": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "evaluation_basis": {
+                "enum": [
+                  "empirical",
+                  "simulation"
+                ]
+              }
+            }
+          },
+          "new_metadata": {
+            "required": [
+              "last_verified_at"
+            ],
+            "properties": {
+              "last_verified_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Bootstrap verification must not establish active status.",
+      "if": {
+        "properties": {
+          "payload": {
+            "required": [
+              "evaluation_mode"
+            ],
+            "properties": {
+              "evaluation_mode": {
+                "const": "bootstrap"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived",
+              "obsolete"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Confirmed critical falsification requires immediate scoped blocking.",
+      "if": {
+        "properties": {
+          "payload": {
+            "required": [
+              "critical_falsification"
+            ],
+            "properties": {
+              "critical_falsification": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "const": "invalidation"
+          },
+          "validation_event_ref": {
+            "$ref": "#/$defs/uuid"
+          },
+          "payload": {
+            "required": [
+              "priority_class",
+              "scope"
+            ],
+            "properties": {
+              "priority_class": {
+                "const": "P0"
+              },
+              "restriction_action": {
+                "const": "block"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Asset-wide blocking restrictions cannot leave the asset operationally active.",
+      "if": {
+        "properties": {
+          "payload": {
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "restriction_action": {
+                "const": "block"
+              },
+              "scope": {
+                "properties": {
+                  "scope_type": {
+                    "const": "asset-wide"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "context_id": {
+            "type": "null"
+          },
+          "new_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived",
+              "obsolete"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Restriction release requires explicit authorization and supporting evaluation.",
+      "if": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "restriction_action": {
+                "const": "release"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "authorization_ref"
+        ],
+        "properties": {
+          "authorization_ref": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "validation_event_ref": {
+            "$ref": "#/$defs/uuid"
+          },
+          "event_type": {
+            "enum": [
+              "reactivation",
+              "validation_transition",
+              "permission_change",
+              "review_update"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Ordinary inactivity does not establish scientific invalidity.",
+      "if": {
+        "properties": {
+          "trigger": {
+            "const": "inactivity"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "dormancy",
+              "archival",
+              "review_request"
+            ]
+          },
+          "new_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "archived"
+            ]
+          },
+          "payload": {
+            "properties": {
+              "full_scope_invalidation": {
+                "const": false
+              },
+              "critical_falsification": {
+                "enum": [
+                  false,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Known maintenance costs require comparable accounting metadata.",
+      "if": {
+        "properties": {
+          "payload": {
+            "required": [
+              "resource_cost"
+            ],
+            "properties": {
+              "resource_cost": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "cost_unit",
+              "measurement_type"
+            ],
+            "properties": {
+              "cost_unit": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "measurement_type": {
+                "$ref": "#/$defs/measurementType"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "nullableUUID": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "uuidArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "componentRefs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "nullableScore": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/score"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableCost": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "candidate",
+        "review",
+        "verified",
+        "rejected"
+      ]
+    },
+    "metabolicStatus": {
+      "type": "string",
+      "enum": [
+        "dormant",
+        "active",
+        "stale",
+        "deprecated",
+        "archived",
+        "obsolete"
+      ]
+    },
+    "metabolismEventType": {
+      "type": "string",
+      "enum": [
+        "activation",
+        "dormancy",
+        "review_request",
+        "drift_detected",
+        "deprecation",
+        "archival",
+        "invalidation",
+        "reactivation",
+        "validation_transition",
+        "permission_change",
+        "review_update"
+      ]
+    },
+    "metabolicFunction": {
+      "type": "string",
+      "enum": [
+        "generation",
+        "assimilation",
+        "decomposition",
+        "repair",
+        "selection",
+        "reactivation"
+      ]
+    },
+    "priorityClass": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    "evaluationMode": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "bootstrap"
+      ]
+    },
+    "evaluationBasis": {
+      "type": "string",
+      "enum": [
+        "empirical",
+        "simulation",
+        "unknown"
+      ]
+    },
+    "measurementType": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "estimated",
+        "simulation"
+      ]
+    },
+    "nullableMeasurementType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/measurementType"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "permissionMetadata": {
+      "type": "object",
+      "required": [
+        "normal_reuse",
+        "evaluation_reuse",
+        "partial_reuse",
+        "attribution_required"
+      ]
+    },
+    "operationalMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "review_required": {
+          "type": "boolean"
+        },
+        "last_verified_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "review_due_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "finalized_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "normal_reuse": {
+          "type": "boolean"
+        },
+        "evaluation_reuse": {
+          "type": "boolean"
+        },
+        "partial_reuse": {
+          "type": "boolean"
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "verification_certificate_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "tags": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "description": "Partial before or after snapshot of operational fields. These fields must agree with the actual persisted projection."
+    },
+    "restrictionScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_type",
+        "context_id",
+        "component_refs",
+        "description"
+      ],
+      "properties": {
+        "scope_type": {
+          "type": "string",
+          "enum": [
+            "asset-wide",
+            "context",
+            "component",
+            "unresolved"
+          ]
+        },
+        "context_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "component_refs": {
+          "$ref": "#/$defs/componentRefs"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "asset-wide"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context_id": {
+                "type": "null"
+              },
+              "component_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "context"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "component_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "component"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "component_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "restriction_action"
+      ],
+      "properties": {
+        "restriction_action": {
+          "type": "string",
+          "enum": [
+            "none",
+            "block",
+            "release"
+          ]
+        },
+        "restriction_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "scope": {
+          "$ref": "#/$defs/restrictionScope"
+        },
+        "component_refs": {
+          "$ref": "#/$defs/componentRefs",
+          "description": "Optional compatibility field. When supplied, it must agree with scope.component_refs."
+        },
+        "metabolic_function": {
+          "$ref": "#/$defs/metabolicFunction"
+        },
+        "priority_class": {
+          "$ref": "#/$defs/priorityClass"
+        },
+        "priority_score": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "priority_profile": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "certificate_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "certificate_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evaluation_mode": {
+          "$ref": "#/$defs/evaluationMode"
+        },
+        "evaluation_basis": {
+          "$ref": "#/$defs/evaluationBasis"
+        },
+        "critical_falsification": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "full_scope_invalidation": {
+          "type": "boolean"
+        },
+        "exceptional_reevaluation": {
+          "type": "boolean"
+        },
+        "previous_context_compatibility": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "current_context_compatibility": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "previous_verification_quality": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "verification_quality": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "previous_current_validity": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "current_validity": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "affected_assumption_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "affected_dependency_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "previous_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "observed_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "validation_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "usage_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "related_metabolism_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "last_executed_reuse_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "inactivity_reference_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "inactivity_threshold_reached": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "review_age_days": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resource_cost": {
+          "$ref": "#/$defs/nullableCost"
+        },
+        "estimated_cost": {
+          "$ref": "#/$defs/nullableCost"
+        },
+        "cost_unit": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "measurement_type": {
+          "$ref": "#/$defs/nullableMeasurementType"
+        },
+        "resource_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "experimental": {
+          "type": "boolean"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "$comment": "Blocking and release operations must identify the exact restriction and scope.",
+          "if": {
+            "properties": {
+              "restriction_action": {
+                "enum": [
+                  "block",
+                  "release"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "restriction_id",
+              "scope"
+            ],
+            "properties": {
+              "restriction_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "An ordinary non-restriction event cannot claim a restriction identity.",
+          "if": {
+            "properties": {
+              "restriction_action": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "restriction_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "An unresolved restriction scope cannot be released before resolution.",
+          "if": {
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "properties": {
+                  "scope_type": {
+                    "const": "unresolved"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "restriction_action": {
+                "enum": [
+                  "none",
+                  "block"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$comment": "A known maintenance priority score requires its calculation profile.",
+          "if": {
+            "required": [
+              "priority_score"
+            ],
+            "properties": {
+              "priority_score": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "priority_profile"
+            ],
+            "properties": {
+              "priority_profile": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Estimated maintenance costs require an explicit resource unit.",
+          "if": {
+            "required": [
+              "estimated_cost"
+            ],
+            "properties": {
+              "estimated_cost": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cost_unit"
+            ],
+            "properties": {
+              "cost_unit": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluation_method"
+      ],
+      "properties": {
+        "evaluation_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "ai",
+            "hybrid"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evaluator_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "external_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$comment": "Schema validation establishes event representation and selected local transition constraints only. The complete lifecycle transition matrix, previous and new state revision comparison, immutable content protection, authorization, restriction identity, scope matching, metadata differences, certificate freshness, simulation isolation, chronological consistency, no-op prevention, and atomic persistence must be enforced by the lifecycle validator, VGS, and PostgreSQL transactions."
+}
