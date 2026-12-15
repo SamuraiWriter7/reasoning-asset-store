@@ -1,0 +1,1287 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kazene:ras:schema:validation-event:0.1.0",
+  "title": "RAS Validation Event",
+  "description": "Machine-readable verification observation and decision record under Reasoning Asset Store and Verification Gate Specification v0.1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "record_id",
+    "event_type",
+    "context_id",
+    "actor",
+    "evaluation_profile",
+    "policy_id",
+    "policy_version",
+    "formula_profile",
+    "result",
+    "valid_trials",
+    "successful_trials",
+    "critical_falsification",
+    "evidence_level",
+    "evidence_quality",
+    "context_compatibility",
+    "resource_cost",
+    "cost_unit",
+    "measurement_type",
+    "certificate_id",
+    "certificate",
+    "payload",
+    "provenance",
+    "occurred_at",
+    "recorded_at"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "#/$defs/uuid",
+      "description": "Exact reasoning asset record evaluated."
+    },
+    "asset_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "asset_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "$ref": "#/$defs/validationEventType"
+    },
+    "context_id": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "actor": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "evaluation_profile": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "policy_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "policy_version": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "formula_profile": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "formula_version": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "result": {
+      "$ref": "#/$defs/validationResult"
+    },
+    "valid_trials": {
+      "$ref": "#/$defs/nullableCount"
+    },
+    "successful_trials": {
+      "$ref": "#/$defs/nullableCount"
+    },
+    "critical_falsification": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "evidence_level": {
+      "$ref": "#/$defs/nullableEvidenceLevel"
+    },
+    "evidence_quality": {
+      "$ref": "#/$defs/nullableScore"
+    },
+    "context_compatibility": {
+      "$ref": "#/$defs/nullableScore"
+    },
+    "resource_cost": {
+      "$ref": "#/$defs/nullableCost"
+    },
+    "cost_unit": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "measurement_type": {
+      "$ref": "#/$defs/nullableMeasurementType"
+    },
+    "certificate_id": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "certificate": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Embedded immutable verification certificate. A non-null certificate must additionally satisfy verification-certificate.schema.json."
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "evaluated_state_revision": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "reason_codes": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "supersedes_event_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "correction_reason": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "occurred_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional non-authoritative extension metadata."
+    },
+    "experimental": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "dependentRequired": {
+    "asset_id": [
+      "asset_version"
+    ],
+    "asset_version": [
+      "asset_id"
+    ]
+  },
+  "allOf": [
+    {
+      "$comment": "Trial counts must be jointly known or jointly unknown.",
+      "if": {
+        "properties": {
+          "valid_trials": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "successful_trials": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "successful_trials": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A zero trial population cannot contain successful trials.",
+      "if": {
+        "properties": {
+          "valid_trials": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "successful_trials": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Only reproduction and falsification events directly contribute trial counts.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "reproduction",
+              "falsification"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "valid_trials": {
+            "type": "null"
+          },
+          "successful_trials": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Resolved reproduction and falsification results require nonempty trial populations.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "reproduction",
+              "falsification"
+            ]
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "valid_trials": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "successful_trials": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Structural validation event.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "structural_validation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "critical_falsification": {
+            "type": "null"
+          },
+          "evidence_level": {
+            "type": "null"
+          },
+          "evidence_quality": {
+            "type": "null"
+          },
+          "context_compatibility": {
+            "type": "null"
+          },
+          "payload": {
+            "required": [
+              "checks"
+            ],
+            "properties": {
+              "checks": {
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Reproduction event requirements.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reproduction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "critical_falsification": {
+            "type": "null"
+          },
+          "evidence_level": {
+            "type": "null"
+          },
+          "evidence_quality": {
+            "type": "null"
+          },
+          "context_compatibility": {
+            "type": "null"
+          },
+          "payload": {
+            "required": [
+              "trial_protocol",
+              "outcome_basis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Falsification event requirements.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "falsification"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_level": {
+            "type": "null"
+          },
+          "evidence_quality": {
+            "type": "null"
+          },
+          "context_compatibility": {
+            "type": "null"
+          },
+          "payload": {
+            "required": [
+              "challenge_protocol",
+              "outcome_basis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Critical falsification requires a failed evaluation and explicit supporting scope and evidence.",
+      "if": {
+        "properties": {
+          "critical_falsification": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "falsification",
+              "verification_decision"
+            ]
+          },
+          "result": {
+            "const": "fail"
+          },
+          "payload": {
+            "required": [
+              "affected_scope",
+              "criticality_reason",
+              "evidence_refs"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A passing falsification evaluation requires a resolved noncritical result.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "falsification"
+          },
+          "result": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "critical_falsification": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Evidence review event requirements.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "evidence_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "critical_falsification": {
+            "type": "null"
+          },
+          "context_compatibility": {
+            "type": "null"
+          },
+          "payload": {
+            "required": [
+              "evidence_profile",
+              "evidence_profile_version",
+              "outcome_basis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A successful evidence review requires a known evidence quality score.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "evidence_review"
+          },
+          "result": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_quality": {
+            "$ref": "#/$defs/score"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Applicability review evaluates a declared target context.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "applicability_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "context_id": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "critical_falsification": {
+            "type": "null"
+          },
+          "evidence_level": {
+            "type": "null"
+          },
+          "evidence_quality": {
+            "type": "null"
+          },
+          "payload": {
+            "required": [
+              "context_description",
+              "assumption_results",
+              "dependency_results",
+              "outcome_basis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A successful applicability review requires a known context score.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "applicability_review"
+          },
+          "result": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "context_compatibility": {
+            "$ref": "#/$defs/score"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Certificate identity and embedded certificate must be jointly present or jointly null.",
+      "if": {
+        "properties": {
+          "certificate_id": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "certificate": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "certificate": {
+            "type": "object",
+            "minProperties": 1,
+            "required": [
+              "certificate_id",
+              "record_id",
+              "asset_id",
+              "asset_version",
+              "decision"
+            ]
+          },
+          "event_type": {
+            "const": "verification_decision"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Only verification decision events may embed a certificate.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "verification_decision"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "certificate_id": {
+            "type": "null"
+          },
+          "certificate": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Verification decisions require explicit mode, observation basis, and supporting observation references.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "verification_decision"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "required": [
+              "evaluation_mode",
+              "outcome_basis",
+              "validation_event_refs",
+              "usage_event_refs"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Successful verification requires a certificate snapshot and a resolved formula profile.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "verification_decision"
+          },
+          "result": {
+            "const": "pass"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "certificate_id": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "certificate": {
+            "type": "object"
+          },
+          "formula_profile": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "critical_falsification": {
+            "const": false
+          },
+          "context_id": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "payload": {
+            "properties": {
+              "validation_event_refs": {
+                "minItems": 1
+              },
+              "outcome_basis": {
+                "enum": [
+                  "empirical",
+                  "simulation"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Unknown and failed verification decisions cannot contain an eligible certificate decision.",
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "verification_decision"
+          },
+          "result": {
+            "enum": [
+              "fail",
+              "unknown",
+              "error"
+            ]
+          },
+          "certificate": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "certificate": {
+            "properties": {
+              "decision": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "authorized_reuse_mode"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "rejected",
+                      "deferred"
+                    ]
+                  },
+                  "authorized_reuse_mode": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Formula version must not be declared without a formula identifier.",
+      "if": {
+        "properties": {
+          "formula_profile": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "formula_version": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Known verification resource costs require a resource unit and measurement classification.",
+      "if": {
+        "properties": {
+          "resource_cost": {
+            "type": "number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cost_unit": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "measurement_type": {
+            "$ref": "#/$defs/measurementType"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Empirical observations require traceable source references.",
+      "if": {
+        "properties": {
+          "payload": {
+            "required": [
+              "outcome_basis"
+            ],
+            "properties": {
+              "outcome_basis": {
+                "const": "empirical"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "required": [
+              "source_refs"
+            ],
+            "properties": {
+              "source_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Correction events require explicit correction provenance.",
+      "if": {
+        "required": [
+          "supersedes_event_id"
+        ],
+        "properties": {
+          "supersedes_event_id": {
+            "type": "string"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "correction_reason"
+        ],
+        "properties": {
+          "correction_reason": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "uuidArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nullableCount": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/count"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "nullableScore": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/score"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableCost": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "validationEventType": {
+      "type": "string",
+      "enum": [
+        "structural_validation",
+        "reproduction",
+        "falsification",
+        "evidence_review",
+        "applicability_review",
+        "verification_decision"
+      ]
+    },
+    "validationResult": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "unknown",
+        "error"
+      ]
+    },
+    "gateResult": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ]
+    },
+    "evaluationMode": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "bootstrap"
+      ]
+    },
+    "outcomeBasis": {
+      "type": "string",
+      "enum": [
+        "empirical",
+        "simulation",
+        "unknown"
+      ]
+    },
+    "evidenceLevel": {
+      "type": "string",
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "nullableEvidenceLevel": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/evidenceLevel"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "measurementType": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "estimated",
+        "simulation"
+      ]
+    },
+    "nullableMeasurementType": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/measurementType"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "componentRefs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "affectedScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_type",
+        "context_id",
+        "component_refs",
+        "description"
+      ],
+      "properties": {
+        "scope_type": {
+          "type": "string",
+          "enum": [
+            "asset-wide",
+            "context",
+            "component",
+            "unresolved"
+          ]
+        },
+        "context_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "component_refs": {
+          "$ref": "#/$defs/componentRefs"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "asset-wide"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context_id": {
+                "type": "null"
+              },
+              "component_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "context"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "component_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "component"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "component_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "assumptionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "result"
+      ],
+      "properties": {
+        "assumption_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "satisfied",
+            "violated",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "dependencyResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "result"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "state_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "certificate_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "result": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/gateResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "trial_protocol": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "challenge_protocol": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "trial_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "challenge_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "outcome_basis": {
+          "$ref": "#/$defs/outcomeBasis"
+        },
+        "evaluation_mode": {
+          "$ref": "#/$defs/evaluationMode"
+        },
+        "excluded_trials": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "unknown_trials": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "error_trials": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "excluded_challenges": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "inconclusive_challenges": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "error_challenges": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "input_conditions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "expected_outcome_criteria": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "challenge_selection_criteria": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "observation_window_start": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "observation_window_end": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "affected_scope": {
+          "$ref": "#/$defs/affectedScope"
+        },
+        "criticality_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "provisional_critical_finding": {
+          "type": "boolean"
+        },
+        "evidence_profile": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence_profile_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "contradicting_evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_assessment": {
+          "type": "object"
+        },
+        "context_description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assumption_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumptionResult"
+          },
+          "uniqueItems": true
+        },
+        "dependency_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependencyResult"
+          },
+          "uniqueItems": true
+        },
+        "context_factors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/nullableScore"
+          }
+        },
+        "validation_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "usage_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "resource_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "error_details": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "experimental": {
+          "type": "boolean"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluation_method"
+      ],
+      "properties": {
+        "evaluation_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "ai",
+            "hybrid"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evaluator_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "model_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "external_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "independence_established": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "conflict_of_interest": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$comment": "Schema validation establishes representation consistency only. Cross-field count comparisons, exact asset association, profile resolution, observation population compatibility, certificate schema validation, timestamp ordering, correction graph integrity, scientific evidence evaluation, and atomic critical restriction transactions require application-level and database-level enforcement."
+}
