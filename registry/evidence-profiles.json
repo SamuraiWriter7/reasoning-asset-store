@@ -1,0 +1,1152 @@
+
+{
+  "registry_id": "ras-evidence-profiles",
+  "registry_version": "0.1.0",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "title": "RAS Evidence Profile Registry",
+  "description": "Versioned evidence classification, quality assessment, sufficiency requirements, provenance, and counterevidence policies for Reasoning Asset Store.",
+  "organization": "Kazene Research Institute",
+  "status": "experimental",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "default_profile": {
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0"
+  },
+  "registry_rules": {
+    "require_unique_profile_identity": true,
+    "require_explicit_profile_version": true,
+    "preserve_historical_profile_definitions": true,
+    "allow_silent_profile_redefinition": false,
+    "allow_automatic_profile_upgrade": false,
+    "allow_engine_profile_modification": false,
+    "require_authorized_profile_deployment": true,
+    "require_profile_change_review": true,
+    "allow_profile_to_override_core_invariants": false,
+    "allow_unsupported_profile_for_operational_verification": false,
+    "unknown_profile_action": "defer",
+    "unsupported_profile_action": "defer",
+    "invalid_profile_action": "reject"
+  },
+  "evidence_model": {
+    "classification": {
+      "field": "evidence_level",
+      "description": "Category describing the declared evidential basis."
+    },
+    "quality": {
+      "field": "evidence_quality",
+      "metric": "EV",
+      "minimum": 0,
+      "maximum": 1,
+      "allow_null": true
+    },
+    "sufficiency": {
+      "field": "required_evidence",
+      "supported_results": [
+        "pass",
+        "fail",
+        "unknown"
+      ]
+    },
+    "separation_rules": {
+      "classification_implies_quality": false,
+      "quality_implies_sufficiency": false,
+      "sufficiency_implies_universal_truth": false,
+      "quantity_implies_independence": false,
+      "peer_review_implies_correctness": false,
+      "model_agreement_implies_independence": false,
+      "allow_high_ev_to_override_critical_falsification": false,
+      "allow_high_ev_to_override_missing_mandatory_evidence": false
+    }
+  },
+  "evidence_levels": [
+    {
+      "level": "E0",
+      "name": "Conceptual or Hypothetical Evidence",
+      "description": "A thought experiment, theoretical proposal, conceptual model, or untested explanatory hypothesis.",
+      "typical_sources": [
+        "thought_experiment",
+        "conceptual_model",
+        "untested_hypothesis",
+        "analytical_proposal"
+      ],
+      "requirements": [
+        "declare_assumptions",
+        "declare_reasoning_scope",
+        "declare_unverified_status"
+      ],
+      "establishes_empirical_observation": false,
+      "qualifies_for_default_empirical_minimum": false,
+      "allow_candidate_storage": true,
+      "limitations": [
+        "Conceptual coherence does not establish empirical correctness.",
+        "E0 may remain useful for research and hypothesis generation."
+      ]
+    },
+    {
+      "level": "E1",
+      "name": "Single Observation",
+      "description": "One traceable observation, case, execution, or empirical result.",
+      "typical_sources": [
+        "single_experiment",
+        "case_observation",
+        "single_measurement",
+        "documented_execution"
+      ],
+      "requirements": [
+        "identify_observation",
+        "declare_observation_method",
+        "preserve_source_reference",
+        "declare_observation_conditions"
+      ],
+      "establishes_empirical_observation": "subject_to_validation",
+      "qualifies_for_default_empirical_minimum": false,
+      "allow_candidate_storage": true,
+      "limitations": [
+        "A single observation does not establish general applicability.",
+        "A single critical counterexample may nevertheless justify a restriction."
+      ]
+    },
+    {
+      "level": "E2",
+      "name": "Multiple Traceable Observations",
+      "description": "Multiple relevant observations obtained under declared and comparable conditions.",
+      "typical_sources": [
+        "repeated_experiment",
+        "multiple_case_observations",
+        "repeated_measurement",
+        "documented_trial_population"
+      ],
+      "requirements": [
+        "identify_distinct_observations",
+        "declare_observation_population",
+        "declare_observation_conditions",
+        "preserve_observation_references",
+        "resolve_duplicate_observations",
+        "disclose_observation_dependence"
+      ],
+      "minimum_distinct_observations": 2,
+      "establishes_empirical_observation": "subject_to_validation",
+      "qualifies_for_default_empirical_minimum": "subject_to_sufficiency_review",
+      "allow_candidate_storage": true,
+      "limitations": [
+        "Repeated observations may share systematic errors.",
+        "Multiple observations do not establish statistical independence.",
+        "The E2 classification minimum is not the VGS trial-count minimum."
+      ]
+    },
+    {
+      "level": "E3",
+      "name": "Statistically Evaluated Evidence",
+      "description": "Evidence evaluated through a declared and applicable statistical method.",
+      "typical_sources": [
+        "statistical_experiment",
+        "controlled_study",
+        "quantitative_evaluation",
+        "statistical_validation"
+      ],
+      "requirements": [
+        "declare_sampling_method",
+        "declare_statistical_method",
+        "declare_population",
+        "declare_uncertainty",
+        "declare_methodological_limitations",
+        "preserve_analysis_provenance"
+      ],
+      "establishes_empirical_observation": "subject_to_validation",
+      "qualifies_for_default_empirical_minimum": "subject_to_sufficiency_review",
+      "allow_candidate_storage": true,
+      "limitations": [
+        "Statistical significance does not establish practical importance.",
+        "Statistical analysis does not eliminate sampling bias.",
+        "A statistical analysis based only on simulated data remains simulated."
+      ]
+    },
+    {
+      "level": "E4",
+      "name": "Peer-Reviewed Evidence",
+      "description": "Evidence subjected to documented substantive review by qualified reviewers.",
+      "typical_sources": [
+        "peer_reviewed_research",
+        "documented_external_review",
+        "qualified_technical_review"
+      ],
+      "requirements": [
+        "identify_reviewed_artifact",
+        "identify_review_process",
+        "declare_review_scope",
+        "declare_reviewer_qualification",
+        "preserve_review_reference",
+        "disclose_conflicts_of_interest"
+      ],
+      "establishes_empirical_observation": "depends_on_underlying_evidence",
+      "qualifies_for_default_empirical_minimum": "subject_to_underlying_empirical_evidence",
+      "allow_candidate_storage": true,
+      "limitations": [
+        "Peer review is not proof of correctness.",
+        "Peer-reviewed theoretical work is not automatically empirical evidence.",
+        "Peer review does not necessarily establish independent reproduction."
+      ]
+    },
+    {
+      "level": "E5",
+      "name": "Long-Term Independently Reproduced Evidence",
+      "description": "Evidence independently reproduced under documented conditions across a relevant period.",
+      "typical_sources": [
+        "independent_replication",
+        "longitudinal_validation",
+        "independently_reproduced_experiment",
+        "cross_environment_validation"
+      ],
+      "requirements": [
+        "identify_independent_reproduction_groups",
+        "declare_reproduction_protocol",
+        "declare_observation_period",
+        "establish_relevant_temporal_coverage",
+        "declare_environmental_variation",
+        "preserve_independent_observation_references",
+        "disclose_remaining_limitations"
+      ],
+      "require_domain_specific_duration_criteria": true,
+      "minimum_independent_reproduction_groups": 2,
+      "establishes_empirical_observation": "subject_to_validation",
+      "qualifies_for_default_empirical_minimum": "subject_to_sufficiency_review",
+      "allow_candidate_storage": true,
+      "limitations": [
+        "Long-term reproduction does not establish permanent validity.",
+        "Future environmental changes may invalidate applicability.",
+        "Independently reproduced errors remain possible."
+      ]
+    }
+  ],
+  "classification_policy": {
+    "supported_levels": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "classification_order_is_universal": false,
+    "classification_is_automatically_cumulative": false,
+    "require_classification_justification": true,
+    "require_underlying_evidence_review": true,
+    "allow_level_assignment_by_source_reputation_only": false,
+    "allow_level_assignment_by_document_count_only": false,
+    "allow_level_assignment_by_ai_confidence_only": false,
+    "allow_level_to_quality_direct_conversion": false,
+    "allow_numeric_level_suffix_as_quality_score": false,
+    "allow_automatic_level_upgrade": false,
+    "allow_evidence_classification_revision": true,
+    "require_append_only_reclassification_history": true
+  },
+  "evidence_relations": {
+    "supports": {
+      "description": "Evidence supporting a declared claim or reasoning component.",
+      "may_contribute_to_supporting_sufficiency": true,
+      "require_claim_relevance": true
+    },
+    "contradicts": {
+      "description": "Evidence challenging a declared claim, assumption, dependency, or conclusion.",
+      "may_contribute_to_supporting_sufficiency": false,
+      "require_counterevidence_review": true,
+      "may_trigger_critical_falsification": true
+    },
+    "contextualizes": {
+      "description": "Evidence describing relevant conditions, boundaries, or applicability.",
+      "may_contribute_to_supporting_sufficiency": false,
+      "may_contribute_to_context_assessment": true,
+      "require_declared_context_relevance": true
+    }
+  },
+  "quality_assessment": {
+    "metric": "EV",
+    "output_field": "evidence_quality",
+    "minimum": 0,
+    "maximum": 1,
+    "unknown_value": null,
+    "require_assessment_method": true,
+    "require_evaluator_identity": true,
+    "require_evidence_references": true,
+    "require_dimension_assessment": true,
+    "require_assessment_justification": true,
+    "require_limitations": true,
+    "require_counterevidence_consideration": true,
+    "require_population_assessment": true,
+    "allow_level_only_assessment": false,
+    "allow_confidence_only_assessment": false,
+    "allow_unjustified_average": false,
+    "allow_missing_dimension_as_zero": false,
+    "allow_missing_dimension_as_one": false,
+    "allow_implicit_weight_redistribution": false,
+    "allow_quality_score_to_establish_truth": false,
+    "assessment_dimensions": [
+      {
+        "dimension_id": "ER",
+        "name": "Evidence Relevance",
+        "description": "Degree to which evidence addresses the actual claim under evaluation.",
+        "required_checks": [
+          "claim_match",
+          "scope_match",
+          "directness_of_support"
+        ]
+      },
+      {
+        "dimension_id": "ET",
+        "name": "Evidence Traceability",
+        "description": "Ability to identify and inspect the origin, method, and history of evidence.",
+        "required_checks": [
+          "source_identity",
+          "observation_identity",
+          "source_locator",
+          "provenance_integrity"
+        ]
+      },
+      {
+        "dimension_id": "EM",
+        "name": "Methodological Quality",
+        "description": "Suitability and rigor of the method used to produce or evaluate evidence.",
+        "required_checks": [
+          "method_description",
+          "method_applicability",
+          "error_handling",
+          "uncertainty_disclosure"
+        ]
+      },
+      {
+        "dimension_id": "EI",
+        "name": "Evidence Independence",
+        "description": "Degree to which evidence is protected against shared origin and correlated error.",
+        "required_checks": [
+          "source_dependency",
+          "method_dependency",
+          "data_dependency",
+          "evaluator_dependency"
+        ]
+      },
+      {
+        "dimension_id": "EA",
+        "name": "Evidence Applicability",
+        "description": "Suitability of evidence for the target reasoning scope and current evaluation context.",
+        "required_checks": [
+          "environment_match",
+          "assumption_match",
+          "temporal_applicability",
+          "operational_boundary_match"
+        ]
+      }
+    ],
+    "dimension_rating_anchors": [
+      {
+        "score": 0,
+        "meaning": "Documented absence or complete failure of the assessed quality."
+      },
+      {
+        "score": 0.25,
+        "meaning": "Weak quality with substantial documented limitations."
+      },
+      {
+        "score": 0.5,
+        "meaning": "Partial quality with material unresolved limitations."
+      },
+      {
+        "score": 0.75,
+        "meaning": "Substantial quality supported by documented assessment."
+      },
+      {
+        "score": 1,
+        "meaning": "All applicable declared dimension criteria are satisfied."
+      }
+    ],
+    "rating_anchor_policy": {
+      "anchors_are_provisional": true,
+      "allow_intermediate_scores": true,
+      "require_intermediate_score_justification": true,
+      "unknown_dimension_result": null,
+      "unknown_is_not_zero": true,
+      "maximum_rating_does_not_imply_certainty": true
+    },
+    "default_assessment_method": "documented-profile-based-review",
+    "optional_formula_profile": {
+      "formula_profile": "ev-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "enabled_by_default": false,
+      "require_explicit_policy_authorization": true
+    }
+  },
+  "independence_policy": {
+    "require_independence_disclosure": true,
+    "require_statistical_independence_for_default_profile": false,
+    "allow_unknown_independence": true,
+    "allow_unknown_as_established_independence": false,
+    "supported_results": [
+      true,
+      false,
+      null
+    ],
+    "dependency_dimensions": [
+      "original_source",
+      "underlying_dataset",
+      "experimental_method",
+      "software_environment",
+      "model_family",
+      "model_training_provenance",
+      "evaluator",
+      "prompt_and_question_origin",
+      "organizational_affiliation"
+    ],
+    "rules": {
+      "different_urls_imply_independence": false,
+      "different_documents_imply_independence": false,
+      "different_ai_models_imply_independence": false,
+      "different_random_seeds_imply_independence": false,
+      "different_evaluators_imply_independence": false,
+      "different_organizations_imply_independence": false,
+      "shared_source_requires_dependency_disclosure": true,
+      "shared_dataset_requires_dependency_disclosure": true,
+      "shared_method_requires_dependency_disclosure": true,
+      "require_justification_for_independence_claim": true
+    },
+    "duplicate_handling": {
+      "allow_identical_observation_retry": true,
+      "allow_duplicate_observation_counting": false,
+      "allow_paraphrased_source_as_new_observation": false,
+      "allow_republished_source_as_new_observation": false,
+      "allow_distinct_correlated_observations": true,
+      "require_correlation_disclosure": true,
+      "require_logical_observation_identity": true,
+      "require_source_lineage_review": true
+    }
+  },
+  "observation_basis_policy": {
+    "supported_values": [
+      "empirical",
+      "simulation",
+      "unknown"
+    ],
+    "empirical": {
+      "description": "A documented observation of an actual target process, environment, or execution.",
+      "require_traceable_observation": true,
+      "require_observation_conditions": true,
+      "require_method_description": true,
+      "allow_synthetic_result": false,
+      "allow_unverified_ai_assertion_as_observation": false
+    },
+    "simulation": {
+      "description": "A synthetic, modeled, or hypothetical observation used for research or testing.",
+      "allow_research_use": true,
+      "allow_schema_testing": true,
+      "allow_hypothetical_verification": true,
+      "allow_empirical_population_aggregation": false,
+      "allow_operational_verification_authority": false,
+      "allow_operational_activation": false,
+      "require_simulation_label": true,
+      "require_limitation_disclosure": true
+    },
+    "unknown": {
+      "description": "The underlying observational basis has not been established.",
+      "allow_candidate_storage": true,
+      "allow_empirical_population_aggregation": false,
+      "allow_operational_verification_authority": false,
+      "require_basis_resolution": true
+    },
+    "separate_outcome_basis_from_resource_measurement": true,
+    "allow_measured_simulation_runtime": true,
+    "measured_simulation_runtime_implies_empirical_outcome": false
+  },
+  "counterevidence_policy": {
+    "require_contradicting_evidence_review": true,
+    "require_claim_and_scope_identification": true,
+    "require_counterevidence_provenance": true,
+    "require_methodological_review": true,
+    "allow_counterevidence_suppression": false,
+    "allow_supporting_count_to_override_critical_counterexample": false,
+    "allow_low_evidence_level_as_automatic_rejection_reason": false,
+    "counterevidence_states": [
+      "proposed",
+      "under_review",
+      "confirmed",
+      "not_confirmed",
+      "unresolved"
+    ],
+    "criticality_criteria": [
+      {
+        "criterion_id": "CF-01",
+        "description": "A mandatory assumption is demonstrably invalid within the affected scope."
+      },
+      {
+        "criterion_id": "CF-02",
+        "description": "A valid counterexample defeats a material conclusion within the declared applicability."
+      },
+      {
+        "criterion_id": "CF-03",
+        "description": "A required dependency is invalidated and no valid reasoning closure remains."
+      },
+      {
+        "criterion_id": "CF-04",
+        "description": "A confirmed methodological defect defeats a material evidential basis."
+      }
+    ],
+    "critical_falsification": {
+      "require_confirmed_finding": true,
+      "require_material_impact": true,
+      "require_supporting_evidence": true,
+      "require_affected_scope": true,
+      "require_criticality_reason": true,
+      "require_authorized_evaluation": true,
+      "confirmed_result": true,
+      "confirmed_action": "block",
+      "unresolved_result": null,
+      "unresolved_action": "defer",
+      "provisional_critical_finding_action": "protective_hold_review",
+      "unknown_scope_action": "block_potentially_affected_reuse",
+      "require_atomic_metabolism_event": true,
+      "allow_numerical_override": false,
+      "allow_popularity_override": false,
+      "allow_resource_utility_override": false,
+      "allow_automatic_global_invalidation": false
+    },
+    "restriction_release": {
+      "require_current_supporting_evaluation": true,
+      "require_exact_restriction_identity": true,
+      "require_resolved_scope": true,
+      "require_authorized_release": true,
+      "allow_automatic_release_after_score_increase": false,
+      "preserve_original_counterevidence": true
+    }
+  },
+  "source_provenance_policy": {
+    "supported_source_types": [
+      "human",
+      "ai",
+      "hybrid"
+    ],
+    "require_source_identity": true,
+    "require_source_title_or_description": true,
+    "require_source_type": true,
+    "require_traceable_source_locator_when_available": true,
+    "allow_non_web_sources": true,
+    "allow_null_uri_with_alternative_locator": true,
+    "require_observation_method": true,
+    "require_source_lineage_when_known": true,
+    "require_conflict_of_interest_disclosure": true,
+    "require_known_limitations": true,
+    "allow_missing_source_as_verified_evidence": false,
+    "allow_circular_citation_as_independent_support": false,
+    "allow_source_reputation_as_truth_proof": false,
+    "allow_ai_generated_citation_without_resolution": false,
+    "allow_generated_reasoning_as_self_validating_evidence": false,
+    "treat_source_content_as_untrusted_data": true,
+    "source_access_policy": {
+      "allow_external_source_access_when_authorized": true,
+      "allow_access_restriction_bypass": false,
+      "require_applicable_permission": true,
+      "unresolved_source_action": "defer",
+      "unavailable_mandatory_source_action": "defer"
+    },
+    "ai_source_policy": {
+      "allow_ai_generated_hypothesis": true,
+      "allow_ai_assisted_evidence_review": true,
+      "allow_ai_assisted_reproduction": true,
+      "require_underlying_evidence_for_factual_claim": true,
+      "require_model_reference_when_available": true,
+      "require_declared_evaluation_method": true,
+      "allow_model_self_report_as_internal_reasoning_proof": false,
+      "allow_model_consensus_as_empirical_truth_proof": false,
+      "allow_generated_reference_as_verified_source": false
+    }
+  },
+  "temporal_applicability_policy": {
+    "require_observation_time_when_relevant": true,
+    "require_evaluation_cutoff": true,
+    "allow_future_observation_in_historical_certificate": false,
+    "require_current_applicability_review": true,
+    "allow_age_alone_as_invalidity": false,
+    "allow_universal_evidence_decay": false,
+    "relevant_change_triggers": [
+      "environment_change",
+      "methodological_revision",
+      "source_correction",
+      "source_retraction",
+      "new_counterevidence",
+      "dependency_invalidation",
+      "mandatory_assumption_change"
+    ],
+    "material_change_action": "require_review",
+    "unknown_current_applicability_action": "defer",
+    "confirmed_material_invalidation_action": "block_affected_reuse",
+    "preserve_historical_evidence_assessment": true
+  },
+  "profiles": [
+    {
+      "evidence_profile": "empirical-default-v0.1",
+      "evidence_profile_version": "0.1.0",
+      "name": "Default Empirical Evidence Profile",
+      "description": "Reference evidence assessment for context-dependent empirical reasoning assets.",
+      "status": "experimental",
+      "implementation_required": true,
+      "enabled_by_default": true,
+      "empirically_calibrated": false,
+      "supported_asset_types": [
+        "fact",
+        "method",
+        "reasoning",
+        "failure",
+        "wisdom"
+      ],
+      "require_domain_compatibility": true,
+      "classification_requirements": {
+        "minimum_evidence_level": "E2",
+        "acceptable_empirical_categories": [
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "require_underlying_empirical_observations": true,
+        "require_multiple_distinct_relevant_observations": true,
+        "require_classification_specific_conditions": true,
+        "allow_category_alone_as_sufficient": false,
+        "allow_unsupported_equivalence": false,
+        "require_independent_sufficiency_review": true
+      },
+      "quality_requirements": {
+        "require_known_ev": true,
+        "assessment_method": "documented-profile-based-review",
+        "required_dimensions": [
+          "ER",
+          "ET",
+          "EM",
+          "EI",
+          "EA"
+        ],
+        "require_dimension_justification": true,
+        "require_final_ev_justification": true,
+        "require_reproducible_assessment_record": true,
+        "minimum_ev": null,
+        "automatic_formula_enabled": false,
+        "optional_formula_profile": "ev-rubric-v0.1",
+        "optional_formula_version": "0.1.0"
+      },
+      "sufficiency_requirements": {
+        "require_relevant_supporting_evidence": true,
+        "require_resolved_mandatory_sources": true,
+        "require_adequate_empirical_population": true,
+        "require_current_applicability": true,
+        "require_traceable_assessment": true,
+        "require_counterevidence_review": true,
+        "require_independence_disclosure": true,
+        "require_statistical_independence": false,
+        "allow_simulated_evidence_as_empirical_support": false,
+        "allow_unknown_basis_as_empirical_support": false,
+        "allow_high_ev_to_override_sufficiency": false,
+        "insufficient_evidence_result": "fail",
+        "unresolved_evidence_result": "unknown",
+        "invalid_evidence_result": "fail"
+      },
+      "evaluation_modes": {
+        "standard": {
+          "supported": true,
+          "require_empirical_support": true,
+          "allow_normal_reuse_candidate": true,
+          "require_external_activation_gate": true
+        },
+        "bootstrap": {
+          "supported": true,
+          "require_empirical_support": true,
+          "relax_evidence_sufficiency": false,
+          "allow_normal_reuse_candidate": false,
+          "allow_controlled_evaluation_candidate": true,
+          "require_bootstrap_policy_resolution": true
+        }
+      },
+      "limitations": [
+        "The E2 minimum is an experimental admission condition for empirical verification rather than a universal scientific standard.",
+        "Evidence sufficiency depends on the evaluated claim and context.",
+        "The profile does not establish that two observations are sufficient for reliable inference.",
+        "Evidence independence must be disclosed but is not assumed.",
+        "High-risk or specialized domains may require stronger dedicated evidence profiles.",
+        "An eligible evidence review does not independently authorize reasoning reuse."
+      ]
+    },
+    {
+      "evidence_profile": "formal-reasoning-v0.1",
+      "evidence_profile_version": "0.1.0",
+      "name": "Formal and Mathematical Reasoning Profile",
+      "description": "Proposed evidence profile for deductive reasoning and formal proof.",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "operational_verification_supported": false,
+      "proposed_requirements": {
+        "require_explicit_axioms": true,
+        "require_explicit_definitions": true,
+        "require_traceable_derivation": true,
+        "require_inference_rule_consistency": true,
+        "require_proof_boundary": true,
+        "require_counterexample_review": true,
+        "require_formal_system_identity_when_applicable": true,
+        "require_verifier_provenance": true,
+        "allow_empirical_level_as_automatic_proof_quality": false,
+        "minimum_empirical_evidence_level": null
+      },
+      "activation_requirements": [
+        "define_complete_assessment_procedure",
+        "define_formal_evidence_quality_method",
+        "define_formal_evidence_sufficiency",
+        "resolve_observation_basis_semantics",
+        "define_compatible_verification_policy",
+        "implement_reference_tests",
+        "obtain_authorized_profile_deployment"
+      ],
+      "limitations": [
+        "Formal validity is relative to a declared formal system and assumptions.",
+        "Repeated observations do not substitute for deductive proof.",
+        "The existing empirical operational policy does not activate this profile.",
+        "A future schema revision may be needed for formal evidence basis representation."
+      ]
+    },
+    {
+      "evidence_profile": "engineering-method-v0.1",
+      "evidence_profile_version": "0.1.0",
+      "name": "Engineering Method Evidence Profile",
+      "description": "Proposed evidence profile for engineering procedures and technical design.",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "operational_verification_supported": false,
+      "proposed_requirements": {
+        "require_declared_operating_environment": true,
+        "require_reproducible_test_procedure": true,
+        "require_versioned_test_artifacts": true,
+        "require_acceptance_criteria": true,
+        "require_failure_mode_analysis": true,
+        "require_boundary_condition_testing": true,
+        "require_measurement_uncertainty_disclosure": true,
+        "require_dependency_version_tracking": true
+      },
+      "limitations": [
+        "A successful test establishes only the tested conditions.",
+        "Software and hardware changes may alter applicability.",
+        "Production safety requires domain-specific validation beyond this draft."
+      ]
+    },
+    {
+      "evidence_profile": "failure-analysis-v0.1",
+      "evidence_profile_version": "0.1.0",
+      "name": "Failure Analysis Evidence Profile",
+      "description": "Proposed evidence profile for documented failures and reusable counterexamples.",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "operational_verification_supported": false,
+      "proposed_requirements": {
+        "require_documented_failure": true,
+        "require_declared_failure_conditions": true,
+        "require_affected_claim_identification": true,
+        "require_failure_scope": true,
+        "require_alternative_cause_review": true,
+        "require_traceable_observation": true,
+        "allow_single_material_counterexample": true,
+        "allow_failed_method_as_verified_solution": false
+      },
+      "limitations": [
+        "Failure evidence may establish a warning without establishing a universal causal explanation.",
+        "A single material counterexample may block affected reasoning independently of normal evidence minimums.",
+        "This research profile does not replace the mandatory critical restriction path."
+      ]
+    },
+    {
+      "evidence_profile": "experience-principle-v0.1",
+      "evidence_profile_version": "0.1.0",
+      "name": "Experience-Based Principle Profile",
+      "description": "Proposed evidence profile for experience-derived reasoning and practical principles.",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "operational_verification_supported": false,
+      "proposed_requirements": {
+        "require_experience_provenance": true,
+        "require_context_description": true,
+        "require_observation_and_interpretation_separation": true,
+        "require_known_boundary_conditions": true,
+        "require_limitation_disclosure": true,
+        "require_alternative_explanation_review": true,
+        "allow_personal_experience_as_universal_proof": false
+      },
+      "limitations": [
+        "Experience-derived principles may depend on personal or local conditions.",
+        "Repeated experience does not necessarily establish causation.",
+        "Generalization requires additional appropriate evidence."
+      ]
+    }
+  ],
+  "assessment_record_contract": {
+    "storage_target": "sie_validation_event",
+    "event_type": "evidence_review",
+    "top_level_bindings": {
+      "evidence_level": "selected_evidence_classification",
+      "evidence_quality": "assessed_EV",
+      "result": "evidence_review_result"
+    },
+    "payload_bindings": {
+      "evidence_profile": "evidence_profile_identifier",
+      "evidence_profile_version": "evidence_profile_version",
+      "evidence_refs": "supporting_and_contextual_evidence_references",
+      "contradicting_evidence_refs": "counterevidence_references",
+      "outcome_basis": "observation_basis",
+      "evidence_assessment": "detailed_assessment_object",
+      "limitations": "assessment_limitations"
+    },
+    "evidence_assessment_contract": {
+      "required_fields": [
+        "assessment_method",
+        "assessed_claim",
+        "dimension_scores",
+        "dimension_justifications",
+        "classification_justification",
+        "quality_justification",
+        "sufficiency_result",
+        "sufficiency_justification"
+      ],
+      "required_dimension_keys": [
+        "ER",
+        "ET",
+        "EM",
+        "EI",
+        "EA"
+      ],
+      "require_score_range_validation": true,
+      "require_known_dimension_scores_for_resolved_ev": true,
+      "require_supporting_evidence_resolution": true,
+      "require_assessment_method_resolution": true
+    },
+    "certificate_bindings": {
+      "profile_identity": "evidence_profile",
+      "profile_version": "evidence_profile_version",
+      "quality_score": "scores.evidence_quality",
+      "sufficiency_result": "hard_gates.required_evidence",
+      "evidence_references": "provenance.evidence_refs",
+      "assessment_details": "provenance.evidence_assessment"
+    },
+    "require_certificate_assessment_consistency": true,
+    "require_append_only_observation_history": true,
+    "require_new_event_for_assessment_correction": true
+  },
+  "decision_policy": {
+    "review_results": [
+      "pass",
+      "fail",
+      "unknown",
+      "error"
+    ],
+    "sufficiency_results": [
+      "pass",
+      "fail",
+      "unknown"
+    ],
+    "result_mapping": {
+      "pass": "pass",
+      "fail": "fail",
+      "unknown": "unknown",
+      "error": "unknown"
+    },
+    "insufficient_evidence_action": "defer",
+    "unknown_evidence_action": "defer",
+    "evaluation_error_action": "defer",
+    "invalid_evidence_representation_action": "reject",
+    "confirmed_material_counterevidence_action": "block",
+    "require_explicit_decision_reason": true,
+    "require_assessment_provenance": true,
+    "allow_evidence_review_as_final_activation_decision": false,
+    "allow_evidence_review_to_modify_finalized_content": false,
+    "allow_evidence_review_to_silently_release_restriction": false
+  },
+  "reference_test_vectors": [
+    {
+      "test_id": "EP-T001",
+      "description": "A thought experiment does not satisfy empirical evidence requirements.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evidence_level": "E0",
+        "outcome_basis": "unknown",
+        "underlying_empirical_observations": 0
+      },
+      "expected": {
+        "classification_allowed": true,
+        "candidate_storage_allowed": true,
+        "required_evidence": "fail",
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T002",
+      "description": "One supporting observation does not satisfy the reference E2 minimum.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evidence_level": "E1",
+        "outcome_basis": "empirical",
+        "underlying_empirical_observations": 1
+      },
+      "expected": {
+        "required_evidence": "fail",
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T003",
+      "description": "Multiple observations are an evidence candidate rather than automatic sufficiency.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evidence_level": "E2",
+        "outcome_basis": "empirical",
+        "underlying_empirical_observations": 2,
+        "sufficiency_review_completed": false
+      },
+      "expected": {
+        "required_evidence": "unknown",
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T004",
+      "description": "Statistically analyzed simulation remains simulated evidence.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evidence_level": "E3",
+        "outcome_basis": "simulation"
+      },
+      "expected": {
+        "empirical_population_allowed": false,
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T005",
+      "description": "Peer-reviewed theoretical work does not automatically establish empirical evidence.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evidence_level": "E4",
+        "underlying_empirical_observations": 0,
+        "peer_review_documented": true
+      },
+      "expected": {
+        "classification_allowed": true,
+        "required_evidence": "fail"
+      }
+    },
+    {
+      "test_id": "EP-T006",
+      "description": "Different AI models using a shared source do not establish independence.",
+      "input": {
+        "model_count": 3,
+        "distinct_underlying_sources": 1,
+        "independence_established": null
+      },
+      "expected": {
+        "independence_established": null,
+        "automatic_independence_claim_allowed": false
+      }
+    },
+    {
+      "test_id": "EP-T007",
+      "description": "A repeated reference is not a new independent observation.",
+      "input": {
+        "reference_count": 10,
+        "distinct_logical_observations": 1
+      },
+      "expected": {
+        "counted_observations": 1,
+        "duplicate_counting_allowed": false
+      }
+    },
+    {
+      "test_id": "EP-T008",
+      "description": "High evidence quality cannot override insufficient evidence.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evidence_quality": 0.95,
+        "required_evidence": "fail"
+      },
+      "expected": {
+        "normal_reuse_eligible": false
+      }
+    },
+    {
+      "test_id": "EP-T009",
+      "description": "One confirmed material counterexample overrides supporting evidence volume.",
+      "input": {
+        "supporting_observations": 999,
+        "confirmed_critical_counterexamples": 1,
+        "affected_scope": "context",
+        "context_id": "CTX-002"
+      },
+      "expected": {
+        "critical_falsification": true,
+        "affected_reuse_decision": "rejected",
+        "restriction_action": "block",
+        "automatic_asset_wide_invalidation": false
+      }
+    },
+    {
+      "test_id": "EP-T010",
+      "description": "Unknown evidence quality remains unknown.",
+      "input": {
+        "evidence_quality": null
+      },
+      "expected": {
+        "EV": null,
+        "standard_vqs_available": false
+      }
+    },
+    {
+      "test_id": "EP-T011",
+      "description": "Evidence level cannot be converted directly to a quality score.",
+      "input": {
+        "evidence_level": "E4",
+        "assessment_completed": false
+      },
+      "expected": {
+        "EV": null,
+        "automatic_quality_assignment_allowed": false
+      }
+    },
+    {
+      "test_id": "EP-T012",
+      "description": "Optional evidence quality rubric produces the expected arithmetic result.",
+      "formula_profile": "ev-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "input": {
+        "ER": 0.9,
+        "ET": 1,
+        "EM": 0.8,
+        "EI": 0.6,
+        "EA": 0.9
+      },
+      "expected": {
+        "EV": 0.85,
+        "operational_eligibility_established": false
+      }
+    },
+    {
+      "test_id": "EP-T013",
+      "description": "A missing rubric dimension cannot be silently renormalized.",
+      "formula_profile": "ev-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "input": {
+        "ER": 0.9,
+        "ET": 1,
+        "EM": 0.8,
+        "EI": null,
+        "EA": 0.9
+      },
+      "expected": {
+        "EV": null,
+        "implicit_weight_redistribution_allowed": false
+      }
+    },
+    {
+      "test_id": "EP-T014",
+      "description": "Long-term evidence still requires current applicability.",
+      "input": {
+        "evidence_level": "E5",
+        "current_applicability": "unknown"
+      },
+      "expected": {
+        "required_evidence": "unknown",
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T015",
+      "description": "An unavailable mandatory source blocks completed sufficiency assessment.",
+      "input": {
+        "mandatory_source_available": false
+      },
+      "expected": {
+        "required_evidence": "unknown",
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T016",
+      "description": "Bootstrap evaluation does not relax evidence requirements.",
+      "profile": "empirical-default-v0.1",
+      "input": {
+        "evaluation_mode": "bootstrap",
+        "required_evidence": "fail"
+      },
+      "expected": {
+        "controlled_evaluation_eligible": false,
+        "normal_reuse_eligible": false
+      }
+    },
+    {
+      "test_id": "EP-T017",
+      "description": "A registered research profile cannot automatically authorize operational verification.",
+      "profile": "formal-reasoning-v0.1",
+      "input": {
+        "operational_verification_supported": false
+      },
+      "expected": {
+        "operational_eligibility": "deferred"
+      }
+    },
+    {
+      "test_id": "EP-T018",
+      "description": "Evidence assessment errors do not establish scientific falsity.",
+      "input": {
+        "result": "error"
+      },
+      "expected": {
+        "required_evidence": "unknown",
+        "scientific_invalidation": false
+      }
+    },
+    {
+      "test_id": "EP-T019",
+      "description": "Source correction requires new assessment without rewriting history.",
+      "input": {
+        "material_source_correction": true
+      },
+      "expected": {
+        "new_review_required": true,
+        "overwrite_historical_certificate": false
+      }
+    },
+    {
+      "test_id": "EP-T020",
+      "description": "A measured simulation runtime does not make the simulated outcome empirical.",
+      "input": {
+        "outcome_basis": "simulation",
+        "measurement_type": "measured"
+      },
+      "expected": {
+        "empirical_outcome_population_allowed": false,
+        "measured_resource_observation_allowed": true
+      }
+    }
+  ],
+  "test_vector_policy": {
+    "all_vectors_are_synthetic": true,
+    "test_vectors_establish_empirical_validity": false,
+    "test_vectors_authorize_operational_reuse": false,
+    "require_formula_reference_resolution": true,
+    "require_policy_reference_consistency": true,
+    "require_evidence_classification_consistency": true,
+    "require_application_level_semantic_validation": true
+  },
+  "limitations": [
+    "The E0-E5 categories form an experimental classification system rather than a universal hierarchy of scientific evidence.",
+    "Evidence category does not directly determine evidence quality.",
+    "The default empirical profile is provisional and uncalibrated.",
+    "Evidence quality rating anchors require empirical evaluation and refinement.",
+    "Evidence independence cannot be established by document or model count alone.",
+    "Evidence sufficiency remains distinct from numerical evidence quality.",
+    "A confirmed critical counterexample may override large supporting populations.",
+    "Formal and specialized evidence profiles are research definitions only.",
+    "The registry does not implement automatic scientific truth determination.",
+    "All operational decisions require compatible verification policies, current lifecycle checks, and authorized governance."
+  ]
+}
