@@ -1,0 +1,2084 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kazene:ras:schema:verification-certificate:0.1.0",
+  "title": "RAS Verification Certificate",
+  "description": "Immutable, version-specific, context-dependent verification snapshot under Reasoning Asset Store and Verification Gate Specification v0.1.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "certificate_id",
+    "protocol",
+    "protocol_version",
+    "asset_id",
+    "record_id",
+    "asset_version",
+    "evaluation_mode",
+    "evaluation_basis",
+    "evaluation_profile",
+    "formula_profile",
+    "formula_version",
+    "evidence_profile",
+    "evidence_profile_version",
+    "policy_id",
+    "policy_version",
+    "context_id",
+    "validation_status",
+    "metabolic_status",
+    "evaluated_state_revision",
+    "hard_gates",
+    "scores",
+    "observations",
+    "applicability",
+    "review",
+    "decision",
+    "provenance",
+    "evaluated_at",
+    "issued_at",
+    "experimental"
+  ],
+  "properties": {
+    "certificate_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "protocol": {
+      "const": "VGS"
+    },
+    "protocol_version": {
+      "const": "0.1.0"
+    },
+    "asset_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "record_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "asset_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evaluation_mode": {
+      "$ref": "#/$defs/evaluationMode"
+    },
+    "evaluation_basis": {
+      "$ref": "#/$defs/evaluationBasis"
+    },
+    "evaluation_profile": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "formula_profile": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "formula_version": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "evidence_profile": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "evidence_profile_version": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "policy_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "policy_version": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "context_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/validationStatus"
+    },
+    "metabolic_status": {
+      "$ref": "#/$defs/metabolicStatus"
+    },
+    "evaluated_state_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hard_gates": {
+      "$ref": "#/$defs/hardGates"
+    },
+    "scores": {
+      "$ref": "#/$defs/scores"
+    },
+    "observations": {
+      "$ref": "#/$defs/observations"
+    },
+    "applicability": {
+      "$ref": "#/$defs/applicability"
+    },
+    "assumption_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assumptionResult"
+      },
+      "uniqueItems": true
+    },
+    "dependency_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependencyResult"
+      },
+      "uniqueItems": true
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "decision": {
+      "$ref": "#/$defs/decision"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "evaluated_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "issued_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "experimental": {
+      "type": "boolean"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional non-authoritative extension metadata."
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "An active asset snapshot requires verified validation status.",
+      "if": {
+        "properties": {
+          "metabolic_status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_status": {
+            "const": "verified"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Draft snapshots may only be dormant or archived.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "draft"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metabolic_status": {
+            "enum": [
+              "dormant",
+              "archived"
+            ]
+          },
+          "decision": {
+            "properties": {
+              "verification_result": {
+                "enum": [
+                  "fail",
+                  "unknown",
+                  "error"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "rejected",
+                  "deferred"
+                ]
+              },
+              "authorized_reuse_mode": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Candidate snapshots cannot be active or obsolete.",
+      "if": {
+        "properties": {
+          "validation_status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Revision zero represents an initial draft snapshot.",
+      "if": {
+        "properties": {
+          "evaluated_state_revision": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validation_status": {
+            "const": "draft"
+          },
+          "metabolic_status": {
+            "const": "dormant"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "The reference standard formula is not a bootstrap formula.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "formula_profile": {
+            "not": {
+              "const": "vqs-bootstrap-v0.1"
+            }
+          },
+          "scores": {
+            "properties": {
+              "bootstrap_verification_quality_score": {
+                "type": "null"
+              },
+              "bootstrap_current_validity_score": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Bootstrap evaluation preserves standard VQS, CVS, and UR as unknown.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "formula_profile": {
+            "not": {
+              "const": "vqs-weighted-v0.1"
+            }
+          },
+          "scores": {
+            "properties": {
+              "usage_reliability": {
+                "type": "null"
+              },
+              "verification_quality_score": {
+                "type": "null"
+              },
+              "current_validity_score": {
+                "type": "null"
+              }
+            }
+          },
+          "decision": {
+            "properties": {
+              "authorized_reuse_mode": {
+                "enum": [
+                  "evaluation",
+                  "none"
+                ]
+              },
+              "recommended_metabolic_status": {
+                "not": {
+                  "const": "active"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A known standard VQS requires all four component metrics.",
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "verification_quality_score": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          },
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "$ref": "#/$defs/score"
+              },
+              "falsification_resistance": {
+                "$ref": "#/$defs/score"
+              },
+              "evidence_quality": {
+                "$ref": "#/$defs/score"
+              },
+              "usage_reliability": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Complete standard component metrics require a calculated standard VQS.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          },
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "type": "number"
+              },
+              "falsification_resistance": {
+                "type": "number"
+              },
+              "evidence_quality": {
+                "type": "number"
+              },
+              "usage_reliability": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "verification_quality_score": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A known standard CVS requires known VQS and context compatibility.",
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "current_validity_score": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          },
+          "scores": {
+            "properties": {
+              "verification_quality_score": {
+                "$ref": "#/$defs/score"
+              },
+              "context_compatibility": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Complete standard VQS and context compatibility require a calculated CVS.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          },
+          "scores": {
+            "properties": {
+              "verification_quality_score": {
+                "type": "number"
+              },
+              "context_compatibility": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "current_validity_score": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A calculated bootstrap VQS requires known RS, FR, and EV.",
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "bootstrap_verification_quality_score": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          },
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "$ref": "#/$defs/score"
+              },
+              "falsification_resistance": {
+                "$ref": "#/$defs/score"
+              },
+              "evidence_quality": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Complete bootstrap components require a calculated bootstrap VQS.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          },
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "type": "number"
+              },
+              "falsification_resistance": {
+                "type": "number"
+              },
+              "evidence_quality": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "bootstrap_verification_quality_score": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A calculated bootstrap CVS requires bootstrap VQS and context compatibility.",
+      "if": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "bootstrap_current_validity_score": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          },
+          "scores": {
+            "properties": {
+              "bootstrap_verification_quality_score": {
+                "$ref": "#/$defs/score"
+              },
+              "context_compatibility": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Complete bootstrap VQS and context compatibility require bootstrap CVS.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          },
+          "scores": {
+            "properties": {
+              "bootstrap_verification_quality_score": {
+                "type": "number"
+              },
+              "context_compatibility": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "bootstrap_current_validity_score": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Reproduction counts determine whether RS can be calculated.",
+      "if": {
+        "properties": {
+          "observations": {
+            "properties": {
+              "reproduction_trials": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Falsification counts determine whether FR can be calculated.",
+      "if": {
+        "properties": {
+          "observations": {
+            "properties": {
+              "falsification_trials": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "falsification_resistance": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "scores": {
+            "properties": {
+              "falsification_resistance": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Standard UR requires a nonempty known eligible usage population.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "observations": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "successful_usage": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "failed_usage": {
+                      "$ref": "#/$defs/count"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "successful_usage": {
+                      "$ref": "#/$defs/count"
+                    },
+                    "failed_usage": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "scores": {
+              "properties": {
+                "usage_reliability": {
+                  "$ref": "#/$defs/score"
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "scores": {
+              "properties": {
+                "usage_reliability": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Confirmed critical falsification overrides all aggregate scores.",
+      "if": {
+        "properties": {
+          "hard_gates": {
+            "properties": {
+              "critical_falsification": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "verification_result": {
+                "const": "fail"
+              },
+              "status": {
+                "const": "rejected"
+              },
+              "authorized_reuse_mode": {
+                "const": "none"
+              },
+              "recommended_metabolic_status": {
+                "not": {
+                  "const": "active"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "An eligible decision requires all applicable mandatory gates to pass.",
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "eligible"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hard_gates": {
+            "$ref": "#/$defs/passedHardGates"
+          },
+          "evaluation_basis": {
+            "enum": [
+              "empirical",
+              "simulation"
+            ]
+          },
+          "decision": {
+            "properties": {
+              "verification_result": {
+                "const": "pass"
+              },
+              "authorized_reuse_mode": {
+                "enum": [
+                  "normal",
+                  "evaluation"
+                ]
+              }
+            }
+          },
+          "review": {
+            "properties": {
+              "review_required": {
+                "const": false
+              },
+              "last_verified_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "review_due_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          },
+          "provenance": {
+            "properties": {
+              "validation_event_refs": {
+                "minItems": 1
+              },
+              "evaluators": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Normal reuse eligibility requires standard evaluation and known standard scores.",
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "authorized_reuse_mode": {
+                "const": "normal"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          },
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "$ref": "#/$defs/score"
+              },
+              "falsification_resistance": {
+                "$ref": "#/$defs/score"
+              },
+              "evidence_quality": {
+                "$ref": "#/$defs/score"
+              },
+              "usage_reliability": {
+                "$ref": "#/$defs/score"
+              },
+              "verification_quality_score": {
+                "$ref": "#/$defs/score"
+              },
+              "context_compatibility": {
+                "$ref": "#/$defs/score"
+              },
+              "current_validity_score": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          },
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "eligible"
+              },
+              "verification_result": {
+                "const": "pass"
+              },
+              "recommended_validation_status": {
+                "const": "verified"
+              }
+            }
+          },
+          "provenance": {
+            "properties": {
+              "usage_event_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Eligible bootstrap evaluation requires a known empty resolved usage population.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          },
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "eligible"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "properties": {
+              "successful_usage": {
+                "const": 0
+              },
+              "failed_usage": {
+                "const": 0
+              }
+            }
+          },
+          "scores": {
+            "properties": {
+              "reproducibility": {
+                "$ref": "#/$defs/score"
+              },
+              "falsification_resistance": {
+                "$ref": "#/$defs/score"
+              },
+              "evidence_quality": {
+                "$ref": "#/$defs/score"
+              },
+              "bootstrap_verification_quality_score": {
+                "$ref": "#/$defs/score"
+              },
+              "context_compatibility": {
+                "$ref": "#/$defs/score"
+              },
+              "bootstrap_current_validity_score": {
+                "$ref": "#/$defs/score"
+              }
+            }
+          },
+          "decision": {
+            "properties": {
+              "authorized_reuse_mode": {
+                "const": "evaluation"
+              },
+              "recommended_validation_status": {
+                "const": "verified"
+              },
+              "recommended_metabolic_status": {
+                "const": "dormant"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Bootstrap evaluation cannot exclude an already known resolved usage population.",
+      "if": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "bootstrap"
+          },
+          "observations": {
+            "anyOf": [
+              {
+                "properties": {
+                  "successful_usage": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "failed_usage": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "deferred"
+                ]
+              },
+              "authorized_reuse_mode": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Unknown evaluation basis cannot establish eligible reuse.",
+      "if": {
+        "properties": {
+          "evaluation_basis": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "deferred"
+                ]
+              },
+              "authorized_reuse_mode": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Simulation certificates must preserve an explicit limitation.",
+      "if": {
+        "properties": {
+          "evaluation_basis": {
+            "const": "simulation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "limitations": {
+                "minItems": 1
+              },
+              "observation_population": {
+                "properties": {
+                  "basis": {
+                    "const": "simulation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Empirical certificate populations must be classified as empirical.",
+      "if": {
+        "properties": {
+          "evaluation_basis": {
+            "const": "empirical"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "observation_population": {
+                "properties": {
+                  "basis": {
+                    "const": "empirical"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A passing verification result requires a recorded verification timestamp.",
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "verification_result": {
+                "const": "pass"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "last_verified_at": {
+                "$ref": "#/$defs/dateTime"
+              }
+            }
+          },
+          "provenance": {
+            "properties": {
+              "validation_event_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "An active state recommendation cannot bypass verification or standard eligibility.",
+      "if": {
+        "properties": {
+          "decision": {
+            "required": [
+              "recommended_metabolic_status"
+            ],
+            "properties": {
+              "recommended_metabolic_status": {
+                "const": "active"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evaluation_mode": {
+            "const": "standard"
+          },
+          "decision": {
+            "properties": {
+              "verification_result": {
+                "const": "pass"
+              },
+              "status": {
+                "const": "eligible"
+              },
+              "authorized_reuse_mode": {
+                "const": "normal"
+              },
+              "recommended_validation_status": {
+                "const": "verified"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A component-specific certificate cannot claim unrestricted full-asset scope.",
+      "if": {
+        "properties": {
+          "applicability": {
+            "properties": {
+              "component_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "scope": {
+                "not": {
+                  "const": "full-asset"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableString": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableDateTime": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "uuidArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uuid"
+      },
+      "uniqueItems": true
+    },
+    "componentRefs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "nullableScore": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/score"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nullableCount": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/count"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluationMode": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "bootstrap"
+      ]
+    },
+    "evaluationBasis": {
+      "type": "string",
+      "enum": [
+        "empirical",
+        "simulation",
+        "unknown"
+      ]
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "candidate",
+        "review",
+        "verified",
+        "rejected"
+      ]
+    },
+    "metabolicStatus": {
+      "type": "string",
+      "enum": [
+        "dormant",
+        "active",
+        "stale",
+        "deprecated",
+        "archived",
+        "obsolete"
+      ]
+    },
+    "gateResult": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ]
+    },
+    "verificationResult": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "unknown",
+        "error"
+      ]
+    },
+    "decisionStatus": {
+      "type": "string",
+      "enum": [
+        "eligible",
+        "rejected",
+        "deferred"
+      ]
+    },
+    "authorizedReuseMode": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "evaluation",
+        "none"
+      ]
+    },
+    "hardGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_integrity",
+        "mandatory_assumptions",
+        "required_dependencies",
+        "reuse_permission",
+        "required_evidence",
+        "required_observations",
+        "critical_falsification",
+        "mandatory_review_pending"
+      ],
+      "properties": {
+        "structural_integrity": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "mandatory_assumptions": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "required_dependencies": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "reuse_permission": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "required_evidence": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "required_observations": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "critical_falsification": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "mandatory_review_pending": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "blocking_restriction": {
+          "$ref": "#/$defs/gateResult",
+          "description": "Optional restriction-clearance result. Pass means no applicable blocking restriction was identified."
+        }
+      }
+    },
+    "passedHardGates": {
+      "type": "object",
+      "properties": {
+        "structural_integrity": {
+          "const": "pass"
+        },
+        "mandatory_assumptions": {
+          "const": "pass"
+        },
+        "required_dependencies": {
+          "const": "pass"
+        },
+        "reuse_permission": {
+          "const": "pass"
+        },
+        "required_evidence": {
+          "const": "pass"
+        },
+        "required_observations": {
+          "const": "pass"
+        },
+        "critical_falsification": {
+          "const": false
+        },
+        "mandatory_review_pending": {
+          "const": false
+        },
+        "blocking_restriction": {
+          "const": "pass"
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reproducibility",
+        "falsification_resistance",
+        "evidence_quality",
+        "usage_reliability",
+        "verification_quality_score",
+        "context_compatibility",
+        "current_validity_score",
+        "bootstrap_verification_quality_score",
+        "bootstrap_current_validity_score"
+      ],
+      "properties": {
+        "reproducibility": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "falsification_resistance": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "evidence_quality": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "usage_reliability": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "verification_quality_score": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "context_compatibility": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "current_validity_score": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "bootstrap_verification_quality_score": {
+          "$ref": "#/$defs/nullableScore"
+        },
+        "bootstrap_current_validity_score": {
+          "$ref": "#/$defs/nullableScore"
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reproduction_trials",
+        "successful_reproductions",
+        "falsification_trials",
+        "survived_falsification_trials",
+        "successful_usage",
+        "failed_usage",
+        "unknown_usage",
+        "rejected_usage"
+      ],
+      "properties": {
+        "reproduction_trials": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "successful_reproductions": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "falsification_trials": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "survived_falsification_trials": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "successful_usage": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "failed_usage": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "unknown_usage": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "rejected_usage": {
+          "$ref": "#/$defs/nullableCount"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reproduction_trials": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "successful_reproductions": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "successful_reproductions": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reproduction_trials": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "successful_reproductions": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "falsification_trials": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "survived_falsification_trials": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "survived_falsification_trials": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "falsification_trials": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "survived_falsification_trials": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "successful_usage": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "failed_usage": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "failed_usage": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "scope",
+        "context_id",
+        "assumptions",
+        "assumption_refs",
+        "component_refs",
+        "invalidation_conditions"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "context_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "assumption_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "component_refs": {
+          "$ref": "#/$defs/componentRefs"
+        },
+        "invalidation_conditions": {
+          "$ref": "#/$defs/stringArray",
+          "minItems": 1
+        },
+        "constraints": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "excluded_contexts": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "assumptionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "result"
+      ],
+      "properties": {
+        "assumption_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "satisfied",
+            "violated",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "dependencyResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "result"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "state_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "certificate_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "result": {
+          "$ref": "#/$defs/gateResult"
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_verified_at",
+        "review_due_at",
+        "review_required"
+      ],
+      "properties": {
+        "last_verified_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "review_due_at": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "review_required": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "last_verified_at": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "review_due_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verification_result",
+        "status",
+        "authorized_reuse_mode",
+        "scope",
+        "reason_codes",
+        "recommended_validation_status",
+        "recommended_metabolic_status"
+      ],
+      "properties": {
+        "verification_result": {
+          "$ref": "#/$defs/verificationResult"
+        },
+        "status": {
+          "$ref": "#/$defs/decisionStatus"
+        },
+        "authorized_reuse_mode": {
+          "$ref": "#/$defs/authorizedReuseMode"
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reason_codes": {
+          "$ref": "#/$defs/stringArray",
+          "minItems": 1
+        },
+        "recommended_validation_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/validationStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recommended_metabolic_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/metabolicStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "allOf": [
+        {
+          "$comment": "Rejected and deferred decisions cannot declare authorized reuse.",
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "deferred"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "authorized_reuse_mode": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "An eligible decision must identify its permitted evaluation mode.",
+          "if": {
+            "properties": {
+              "status": {
+                "const": "eligible"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verification_result": {
+                "const": "pass"
+              },
+              "authorized_reuse_mode": {
+                "enum": [
+                  "normal",
+                  "evaluation"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$comment": "A failed verification result cannot establish eligibility.",
+          "if": {
+            "properties": {
+              "verification_result": {
+                "const": "fail"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "rejected"
+              },
+              "authorized_reuse_mode": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Unresolved verification and evaluation errors cannot establish eligibility.",
+          "if": {
+            "properties": {
+              "verification_result": {
+                "enum": [
+                  "unknown",
+                  "error"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "deferred"
+                ]
+              },
+              "authorized_reuse_mode": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Recommended active status requires recommended verified status.",
+          "if": {
+            "properties": {
+              "recommended_metabolic_status": {
+                "const": "active"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recommended_validation_status": {
+                "const": "verified"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "role",
+        "source_type"
+      ],
+      "properties": {
+        "actor_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "ai",
+            "hybrid"
+          ]
+        },
+        "model_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evaluation_method": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "authorization_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "conflict_of_interest": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "observationPopulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "population_id",
+        "window_start",
+        "window_end",
+        "basis",
+        "included_reuse_modes",
+        "included_reuse_types",
+        "independence_established",
+        "exclusions"
+      ],
+      "properties": {
+        "population_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "window_start": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "window_end": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "basis": {
+          "$ref": "#/$defs/evaluationBasis"
+        },
+        "included_reuse_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "evaluation"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "included_reuse_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "full",
+              "partial"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "independence_established": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "inclusion_criteria": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "duplicate_handling": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "correction_handling": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluation_method",
+        "evaluators",
+        "evidence_refs",
+        "validation_event_refs",
+        "usage_event_refs",
+        "observation_population",
+        "limitations"
+      ],
+      "properties": {
+        "evaluation_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evaluators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evaluator"
+          },
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "validation_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "usage_event_refs": {
+          "$ref": "#/$defs/uuidArray"
+        },
+        "observation_population": {
+          "$ref": "#/$defs/observationPopulation"
+        },
+        "supersedes_certificate_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "resource_event_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "external_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "evidence_assessment": {
+          "type": "object"
+        },
+        "context_assessment": {
+          "type": "object"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$comment": "JSON Schema validates certificate representation and selected logical constraints only. Formula recalculation, policy thresholds, successful-count comparisons, observation authenticity and completeness, profile resolution, asset-version association, context equality, temporal ordering, certificate immutability, supersession cycles, current eligibility, and simulation isolation must be enforced by the application validator, VGS, and transactional persistence. A simulation certificate may describe hypothetical eligibility but must never authorize actual normal reuse."
+}
