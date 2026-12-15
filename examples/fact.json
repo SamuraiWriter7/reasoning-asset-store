@@ -1,0 +1,304 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000004",
+  "asset_id": "20000000-0000-4000-8000-000000000004",
+  "version": 1,
+  "type": "fact",
+  "title": "Resource Accounting Identity",
+  "summary": "A declared arithmetic identity for calculating the difference between comparable baseline and actual resource consumption.",
+  "problem_statement": "How should the difference between baseline reasoning resource consumption and actual reasoning resource consumption be calculated?",
+  "structural_dna": {
+    "input": "Baseline resource cost B, actual resource cost A, and compatible accounting conditions.",
+    "process": "Validate measurement compatibility and subtract actual resource cost A from baseline resource cost B.",
+    "output": "The signed resource difference DELTA_R = B - A.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Baseline and actual resource costs use compatible resource units.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "Baseline and actual resource measurements have comparable accounting boundaries.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "The compared reasoning tasks satisfy compatible quality and acceptance criteria.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Both resource cost values are known and valid nonnegative numbers.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "Baseline resource cost is unknown.",
+      "Actual resource cost is unknown.",
+      "Resource units are incompatible.",
+      "Accounting boundaries are incompatible.",
+      "Task quality is not comparable.",
+      "Measurement classifications are incompatible."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Resolve resource measurements",
+      "description": "Identify the baseline resource cost B and actual resource cost A.",
+      "input": "Declared resource observations.",
+      "output": "Two identified resource cost values.",
+      "assumption_refs": [
+        "A4"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Validate accounting compatibility",
+      "description": "Confirm that resource units, accounting boundaries, measurement classifications, and task quality are compatible.",
+      "input": "Baseline and actual resource measurements with accounting metadata.",
+      "output": "A compatible measurement pair or an unresolved comparison.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Calculate resource difference",
+      "description": "Calculate the signed difference by subtracting actual resource cost from baseline resource cost.",
+      "input": "Compatible resource measurements B and A.",
+      "output": "DELTA_R = B - A.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Interpret the result",
+      "description": "A positive result indicates reduced resource consumption, zero indicates equal consumption, and a negative result indicates increased consumption within the declared accounting boundary.",
+      "input": "Calculated resource difference DELTA_R.",
+      "output": "A conditional interpretation of the resource difference.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    }
+  ],
+  "conclusion": "For comparable and known resource measurements, the resource difference is defined as DELTA_R = B - A. This arithmetic result does not independently establish empirical savings, reasoning validity, or complete lifecycle benefit.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The resource difference is defined by the RAS resource-difference formula profile.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "This is a declared accounting definition.",
+        "No empirical resource measurement is established."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic arithmetic examples illustrate positive, zero, negative, and unknown resource differences.",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "limitations": [
+        "All numerical observations are synthetic.",
+        "Arithmetic examples are not empirical evidence of resource savings."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "reasoning-resource-accounting",
+    "scope": "Arithmetic comparison of compatible baseline and actual resource measurements.",
+    "conditions": [
+      "Resource units are compatible.",
+      "Accounting boundaries are comparable.",
+      "Measurement classifications are compatible.",
+      "Task quality is comparable.",
+      "Both resource measurements are known."
+    ],
+    "limitations": [
+      "The identity does not establish resource measurement accuracy.",
+      "The identity does not establish empirical resource reduction.",
+      "Registration and maintenance costs are not included.",
+      "Net Resource Benefit requires separate lifecycle accounting.",
+      "The formal reasoning verification profile is not operationally enabled in v0.1.0."
+    ],
+    "context_refs": [
+      "CTX-ACCOUNTING-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "The registered accounting definition is superseded.",
+    "The declared measurement compatibility conditions are violated.",
+    "The accounting boundary changes in a way that prevents comparison.",
+    "The asset no longer represents the registered formula profile."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "reference accounting definition and synthetic arithmetic examples",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Formula Profile Registry v0.1.0",
+        "source_type": "hybrid",
+        "uri": null,
+        "description": "Local repository definition of the resource-difference-v0.1 formula profile.",
+        "metadata": {
+          "repository_path": "registry/formula-profiles.json",
+          "formula_profile": "resource-difference-v0.1",
+          "formula_version": "0.1.0"
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "Synthetic Resource Accounting Examples",
+        "source_type": "hybrid",
+        "uri": null,
+        "description": "Internally constructed arithmetic test vectors.",
+        "metadata": {
+          "repository_path": "examples/fact.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      }
+    ],
+    "limitations": [
+      "This record represents an explicit accounting definition.",
+      "It does not represent hidden model-internal reasoning.",
+      "No empirical verification certificate has been issued."
+    ]
+  },
+  "relationships": [],
+  "tags": [
+    "fact",
+    "resource-accounting",
+    "reasoning-resource",
+    "arithmetic-identity",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "candidate",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": 1,
+  "finalized_at": "2026-12-15T00:01:00Z",
+  "created_at": "2026-12-15T00:00:00Z",
+  "updated_at": "2026-12-15T00:01:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-FACT-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "definition_type": "arithmetic-identity",
+    "evaluation_profile": "formal-reasoning-v0.1",
+    "evidence_profile": "formal-reasoning-v0.1",
+    "formula_profile": "resource-difference-v0.1",
+    "formula_version": "0.1.0",
+    "operational_verification_supported": false,
+    "reference_test_vectors": [
+      {
+        "test_id": "FACT-T001",
+        "description": "Positive resource difference.",
+        "baseline_cost": 1000,
+        "actual_cost": 250,
+        "cost_unit": "virtual-rp",
+        "measurements_comparable": true,
+        "expected_resource_difference": 750
+      },
+      {
+        "test_id": "FACT-T002",
+        "description": "Equal resource consumption.",
+        "baseline_cost": 1000,
+        "actual_cost": 1000,
+        "cost_unit": "virtual-rp",
+        "measurements_comparable": true,
+        "expected_resource_difference": 0
+      },
+      {
+        "test_id": "FACT-T003",
+        "description": "Increased resource consumption.",
+        "baseline_cost": 1000,
+        "actual_cost": 1250,
+        "cost_unit": "virtual-rp",
+        "measurements_comparable": true,
+        "expected_resource_difference": -250
+      },
+      {
+        "test_id": "FACT-T004",
+        "description": "Unknown baseline resource cost.",
+        "baseline_cost": null,
+        "actual_cost": 250,
+        "cost_unit": "virtual-rp",
+        "measurements_comparable": null,
+        "expected_resource_difference": null
+      },
+      {
+        "test_id": "FACT-T005",
+        "description": "Unknown actual resource cost.",
+        "baseline_cost": 1000,
+        "actual_cost": null,
+        "cost_unit": "virtual-rp",
+        "measurements_comparable": null,
+        "expected_resource_difference": null
+      },
+      {
+        "test_id": "FACT-T006",
+        "description": "Incompatible accounting boundaries.",
+        "baseline_cost": 1000,
+        "actual_cost": 250,
+        "cost_unit": "virtual-rp",
+        "measurements_comparable": false,
+        "expected_resource_difference": null
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "normal_reuse_eligible": false,
+      "empirical_verification_established": false,
+      "verification_certificate_required_for_activation": true
+    }
+  }
+}
