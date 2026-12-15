@@ -1,0 +1,1524 @@
+
+{
+  "registry_id": "ras-formula-profiles",
+  "registry_version": "0.1.0",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "title": "RAS Formula Profile Registry",
+  "description": "Versioned mathematical definitions for reasoning verification, contextual validity, repository evaluation, resource accounting, and experimental metabolism scheduling.",
+  "organization": "Kazene Research Institute",
+  "status": "experimental",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "default_profiles": {
+    "standard": {
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0"
+    },
+    "bootstrap": {
+      "formula_profile": "vqs-bootstrap-v0.1",
+      "formula_version": "0.1.0"
+    }
+  },
+  "registry_rules": {
+    "require_unique_formula_identity": true,
+    "require_explicit_formula_version": true,
+    "require_declared_input_domains": true,
+    "require_declared_output_domain": true,
+    "require_missing_value_behavior": true,
+    "require_zero_denominator_behavior": true,
+    "require_formula_provenance": true,
+    "preserve_historical_formula_versions": true,
+    "allow_silent_formula_redefinition": false,
+    "allow_automatic_formula_upgrade": false,
+    "allow_engine_formula_modification": false,
+    "allow_untrusted_expression_execution": false,
+    "allow_implicit_weight_redistribution": false,
+    "allow_unknown_input_as_zero": false,
+    "allow_unknown_input_as_one": false,
+    "allow_formula_to_override_mandatory_gates": false,
+    "allow_optional_profile_without_authorization": false,
+    "unknown_formula_action": "defer",
+    "unsupported_formula_action": "defer",
+    "invalid_formula_action": "reject"
+  },
+  "calculation_contract": {
+    "execution_mode": "registered-function-dispatch",
+    "expression_language": "declarative-mathematical-notation",
+    "expressions_are_executable": false,
+    "preferred_arithmetic": "exact-rational",
+    "alternative_arithmetic": "decimal",
+    "decimal_working_precision": 50,
+    "stored_score_decimal_places": 12,
+    "rounding_mode": "ROUND_HALF_EVEN",
+    "round_intermediate_results": false,
+    "threshold_comparison_basis": "unrounded-exact-or-equivalent",
+    "reject_non_finite_numbers": true,
+    "reject_boolean_as_number": true,
+    "reject_negative_observation_counts": true,
+    "reject_fractional_observation_counts": true,
+    "require_count_pair_consistency": true,
+    "missing_value": null,
+    "zero_denominator_result": null,
+    "insufficient_precision_action": "defer",
+    "resource_precision": {
+      "use_exact_decimal_when_available": true,
+      "require_accounting_profile_precision": true,
+      "allow_score_rounding_rules_for_all_resource_units": false
+    }
+  },
+  "input_domains": {
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "nullable": true
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0,
+      "nullable": true
+    },
+    "positive_cost": {
+      "type": "number",
+      "exclusive_minimum": 0,
+      "nullable": true
+    },
+    "signed_quantity": {
+      "type": "number",
+      "nullable": true
+    },
+    "score_weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "nullable": false
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0,
+      "nullable": true
+    },
+    "positive_duration": {
+      "type": "number",
+      "exclusive_minimum": 0,
+      "nullable": true
+    }
+  },
+  "metric_definitions": {
+    "RS": {
+      "name": "Reproducibility Score",
+      "certificate_field": "reproducibility",
+      "domain": "score"
+    },
+    "FR": {
+      "name": "Falsification Resistance",
+      "certificate_field": "falsification_resistance",
+      "domain": "score"
+    },
+    "EV": {
+      "name": "Evidence Quality",
+      "certificate_field": "evidence_quality",
+      "domain": "score"
+    },
+    "UR": {
+      "name": "Usage Reliability",
+      "certificate_field": "usage_reliability",
+      "domain": "score"
+    },
+    "VQS": {
+      "name": "Verification Quality Score",
+      "certificate_field": "verification_quality_score",
+      "domain": "score"
+    },
+    "C": {
+      "name": "Context Compatibility",
+      "certificate_field": "context_compatibility",
+      "domain": "score"
+    },
+    "CVS": {
+      "name": "Current Validity Score",
+      "certificate_field": "current_validity_score",
+      "domain": "score"
+    },
+    "BVQS": {
+      "name": "Bootstrap Verification Quality Score",
+      "certificate_field": "bootstrap_verification_quality_score",
+      "domain": "score"
+    },
+    "BCVS": {
+      "name": "Bootstrap Current Validity Score",
+      "certificate_field": "bootstrap_current_validity_score",
+      "domain": "score"
+    },
+    "ERD": {
+      "name": "Effective Reasoning Density",
+      "domain": "score"
+    },
+    "EC": {
+      "name": "Evaluation Coverage",
+      "domain": "score"
+    },
+    "RER": {
+      "name": "Registered Eligibility Rate",
+      "domain": "score"
+    },
+    "REC": {
+      "name": "Resolved Evaluation Coverage",
+      "domain": "score"
+    },
+    "DELTA_R": {
+      "name": "Resource Difference",
+      "domain": "signed_quantity"
+    },
+    "RRR": {
+      "name": "Resource Reduction Rate",
+      "domain": "signed_quantity"
+    },
+    "NRB": {
+      "name": "Net Resource Benefit",
+      "domain": "signed_quantity"
+    },
+    "RAI": {
+      "name": "Review Age Index",
+      "domain": "duration"
+    },
+    "MPI": {
+      "name": "Metabolism Priority Index",
+      "domain": "score"
+    },
+    "MEP": {
+      "name": "Metabolic Evaluation Priority per Cost",
+      "domain": "duration"
+    },
+    "MCR": {
+      "name": "Metabolic Cost Ratio",
+      "domain": "score"
+    }
+  },
+  "profiles": [
+    {
+      "formula_profile": "rs-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Reproducibility Ratio",
+      "category": "verification",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_rs",
+      "expression": "N_success / N_total",
+      "inputs": {
+        "N_success": "count",
+        "N_total": "count"
+      },
+      "input_bindings": {
+        "N_success": "observations.successful_reproductions",
+        "N_total": "observations.reproduction_trials"
+      },
+      "constraints": [
+        "N_success <= N_total",
+        "counts_must_be_jointly_known_or_unknown",
+        "observation_population_must_be_compatible"
+      ],
+      "output": {
+        "metric": "RS",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "Reproducibility does not independently establish truth.",
+        "Repeated correlated observations do not establish independence."
+      ]
+    },
+    {
+      "formula_profile": "fr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Falsification Resistance Ratio",
+      "category": "verification",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_fr",
+      "expression": "N_survived / N_total",
+      "inputs": {
+        "N_survived": "count",
+        "N_total": "count"
+      },
+      "input_bindings": {
+        "N_survived": "observations.survived_falsification_trials",
+        "N_total": "observations.falsification_trials"
+      },
+      "constraints": [
+        "N_survived <= N_total",
+        "counts_must_be_jointly_known_or_unknown",
+        "challenges_must_be_relevant_and_compatible"
+      ],
+      "output": {
+        "metric": "FR",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "FR describes observed challenge survival.",
+        "Confirmed critical falsification overrides numerical eligibility."
+      ]
+    },
+    {
+      "formula_profile": "ur-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Usage Reliability Ratio",
+      "category": "verification",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_ur",
+      "expression": "N_success / (N_success + N_failure)",
+      "inputs": {
+        "N_success": "count",
+        "N_failure": "count"
+      },
+      "input_bindings": {
+        "N_success": "observations.successful_usage",
+        "N_failure": "observations.failed_usage"
+      },
+      "constraints": [
+        "counts_must_be_jointly_known_or_unknown",
+        "exclude_rejected_requests",
+        "exclude_deferred_requests",
+        "exclude_unknown_outcomes",
+        "exclude_superseded_observations",
+        "apply_policy_population_requirements"
+      ],
+      "output": {
+        "metric": "UR",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "Usage success does not independently establish scientific correctness.",
+        "Simulation observations must not contribute to empirical UR."
+      ]
+    },
+    {
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Standard Verification Quality Score",
+      "category": "verification",
+      "status": "experimental",
+      "implementation_required": true,
+      "evaluation_mode": "standard",
+      "function_id": "calculate_vqs",
+      "expression": "0.3 * RS + 0.3 * FR + 0.2 * EV + 0.2 * UR",
+      "inputs": {
+        "RS": "score",
+        "FR": "score",
+        "EV": "score",
+        "UR": "score"
+      },
+      "weights": {
+        "RS": 0.3,
+        "FR": 0.3,
+        "EV": 0.2,
+        "UR": 0.2
+      },
+      "weight_constraints": {
+        "required_weight_sum": 1,
+        "allow_negative_weights": false,
+        "allow_missing_weights": false,
+        "allow_implicit_renormalization": false
+      },
+      "output": {
+        "metric": "VQS",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "related_profiles": {
+        "contextual_validity": {
+          "formula_profile": "cvs-contextual-v0.1",
+          "formula_version": "0.1.0"
+        }
+      },
+      "limitations": [
+        "Weights are provisional and uncalibrated.",
+        "VQS is not a probability of truth.",
+        "Numerical completeness does not establish observation sufficiency.",
+        "The formula does not independently authorize reuse."
+      ]
+    },
+    {
+      "formula_profile": "vqs-bootstrap-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Bootstrap Verification Quality Score",
+      "category": "verification",
+      "status": "experimental",
+      "implementation_required": true,
+      "evaluation_mode": "bootstrap",
+      "function_id": "calculate_bootstrap_vqs",
+      "expression": "(0.3 * RS + 0.3 * FR + 0.2 * EV) / 0.8",
+      "inputs": {
+        "RS": "score",
+        "FR": "score",
+        "EV": "score"
+      },
+      "weights": {
+        "RS": 0.3,
+        "FR": 0.3,
+        "EV": 0.2
+      },
+      "normalization": {
+        "mode": "fixed-divisor",
+        "divisor": 0.8,
+        "allow_dynamic_divisor": false,
+        "allow_implicit_weight_redistribution": false
+      },
+      "output": {
+        "metric": "BVQS",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "applicability_requirements": {
+        "require_known_empty_resolved_usage_population": true,
+        "required_successful_usage": 0,
+        "required_failed_usage": 0,
+        "required_ur": null,
+        "allow_unknown_usage_history": false,
+        "allow_known_adverse_ur_bypass": false,
+        "allow_normal_reuse": false,
+        "allow_normal_activation": false
+      },
+      "related_profiles": {
+        "contextual_validity": {
+          "formula_profile": "cvs-bootstrap-v0.1",
+          "formula_version": "0.1.0"
+        }
+      },
+      "limitations": [
+        "Bootstrap scores are distinct from standard VQS.",
+        "Bootstrap supports controlled evaluation only.",
+        "Arithmetic success does not establish bootstrap applicability."
+      ]
+    },
+    {
+      "formula_profile": "cvs-contextual-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Current Validity Score",
+      "category": "validity",
+      "status": "experimental",
+      "implementation_required": true,
+      "evaluation_mode": "standard",
+      "function_id": "calculate_cvs",
+      "expression": "VQS * C",
+      "inputs": {
+        "VQS": "score",
+        "C": "score"
+      },
+      "constraints": [
+        "VQS_and_C_must_refer_to_compatible_context",
+        "VQS_and_C_must_refer_to_compatible_evaluation_time",
+        "VQS_and_C_must_refer_to_exact_asset_version"
+      ],
+      "output": {
+        "metric": "CVS",
+        "domain": "score"
+      },
+      "output_invariants": [
+        "CVS <= VQS",
+        "CVS <= C"
+      ],
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "CVS is an experimental contextual index.",
+        "High compatibility cannot override a violated mandatory assumption.",
+        "CVS is not calibrated probability of validity."
+      ]
+    },
+    {
+      "formula_profile": "cvs-bootstrap-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Bootstrap Current Validity Score",
+      "category": "validity",
+      "status": "experimental",
+      "implementation_required": true,
+      "evaluation_mode": "bootstrap",
+      "function_id": "calculate_bootstrap_cvs",
+      "expression": "BVQS * C",
+      "inputs": {
+        "BVQS": "score",
+        "C": "score"
+      },
+      "constraints": [
+        "bootstrap_applicability_must_be_established",
+        "inputs_must_refer_to_compatible_context",
+        "inputs_must_refer_to_exact_asset_version"
+      ],
+      "output": {
+        "metric": "BCVS",
+        "domain": "score"
+      },
+      "output_invariants": [
+        "BCVS <= BVQS",
+        "BCVS <= C"
+      ],
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "BCVS must not be stored as standard CVS.",
+        "BCVS cannot authorize unrestricted normal reuse."
+      ]
+    },
+    {
+      "formula_profile": "erd-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Effective Reasoning Density",
+      "category": "repository",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_erd",
+      "expression": "N_eligible / N_evaluated",
+      "inputs": {
+        "N_eligible": "count",
+        "N_evaluated": "count"
+      },
+      "constraints": [
+        "N_eligible <= N_evaluated",
+        "use_compatible_repository_population",
+        "include_deferred_evaluations_in_denominator",
+        "count_one_selected_version_per_logical_asset"
+      ],
+      "output": {
+        "metric": "ERD",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "ERD measures eligibility within evaluated assets.",
+        "ERD must be interpreted with evaluation coverage.",
+        "ERD is not a measure of universal intelligence."
+      ]
+    },
+    {
+      "formula_profile": "ec-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Evaluation Coverage",
+      "category": "repository",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_ec",
+      "expression": "N_evaluated / N_registered",
+      "inputs": {
+        "N_evaluated": "count",
+        "N_registered": "count"
+      },
+      "constraints": [
+        "N_evaluated <= N_registered",
+        "use_compatible_repository_population",
+        "select_population_before_eligibility_evaluation"
+      ],
+      "output": {
+        "metric": "EC",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "Attempted evaluation does not imply resolved evaluation.",
+        "Coverage does not independently establish reasoning quality."
+      ]
+    },
+    {
+      "formula_profile": "rer-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Registered Eligibility Rate",
+      "category": "repository",
+      "status": "experimental",
+      "implementation_required": false,
+      "function_id": "calculate_rer",
+      "expression": "N_eligible / N_registered",
+      "inputs": {
+        "N_eligible": "count",
+        "N_registered": "count"
+      },
+      "constraints": [
+        "N_eligible <= N_registered",
+        "use_compatible_repository_population"
+      ],
+      "output": {
+        "metric": "RER",
+        "domain": "score"
+      },
+      "derived_relationship": {
+        "expression": "RER = ERD * EC",
+        "requires_positive_registered_count": true,
+        "requires_positive_evaluated_count": true,
+        "requires_identical_population_definition": true
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "Zero RER may indicate that eligibility has not yet been established.",
+        "Zero RER does not prove that all registered assets are invalid."
+      ]
+    },
+    {
+      "formula_profile": "rec-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Resolved Evaluation Coverage",
+      "category": "repository",
+      "status": "experimental",
+      "implementation_required": false,
+      "function_id": "calculate_rec",
+      "expression": "(N_eligible + N_rejected) / N_registered",
+      "inputs": {
+        "N_eligible": "count",
+        "N_rejected": "count",
+        "N_registered": "count"
+      },
+      "constraints": [
+        "N_eligible + N_rejected <= N_registered",
+        "eligible_and_rejected_populations_must_be_disjoint",
+        "exclude_deferred_decisions_from_numerator",
+        "use_current_decision_per_selected_asset"
+      ],
+      "output": {
+        "metric": "REC",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "REC measures resolved decision coverage.",
+        "REC does not measure the correctness of those decisions."
+      ]
+    },
+    {
+      "formula_profile": "resource-difference-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Reasoning Resource Difference",
+      "category": "resource-accounting",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_resource_difference",
+      "expression": "B - A",
+      "inputs": {
+        "B": "cost",
+        "A": "cost"
+      },
+      "input_bindings": {
+        "B": "baseline_cost",
+        "A": "actual_cost"
+      },
+      "constraints": [
+        "require_comparable_resource_units",
+        "require_comparable_accounting_boundaries",
+        "require_comparable_task_quality",
+        "require_compatible_measurement_classification"
+      ],
+      "output": {
+        "metric": "DELTA_R",
+        "domain": "signed_quantity",
+        "unit": "input-resource-unit"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "Negative resource differences are valid observations.",
+        "Resource reduction does not establish reasoning validity."
+      ]
+    },
+    {
+      "formula_profile": "rrr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Resource Reduction Rate",
+      "category": "resource-accounting",
+      "status": "experimental",
+      "implementation_required": true,
+      "function_id": "calculate_rrr",
+      "expression": "(B - A) / B",
+      "inputs": {
+        "B": "cost",
+        "A": "cost"
+      },
+      "constraints": [
+        "B > 0_for_defined_ratio",
+        "require_comparable_resource_measurements",
+        "require_comparable_task_quality"
+      ],
+      "output": {
+        "metric": "RRR",
+        "domain": "signed_quantity",
+        "maximum": 1,
+        "minimum": null,
+        "unit": "dimensionless"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "RRR may be negative.",
+        "RRR has no universal finite lower bound.",
+        "Zero baseline produces an undefined reduction rate."
+      ]
+    },
+    {
+      "formula_profile": "nrb-lifecycle-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Net Resource Benefit",
+      "category": "resource-accounting",
+      "status": "experimental",
+      "implementation_required": false,
+      "function_id": "calculate_nrb",
+      "expression": "SUM(B_i - A_i) - C_registration - C_maintenance",
+      "inputs": {
+        "reuse_observations": {
+          "type": "array",
+          "items": {
+            "B": "cost",
+            "A": "cost"
+          }
+        },
+        "C_registration": "cost",
+        "C_maintenance": "cost"
+      },
+      "constraints": [
+        "require_complete_relevant_cost_population",
+        "require_compatible_resource_units",
+        "require_compatible_accounting_period",
+        "require_compatible_measurement_classification",
+        "require_comparable_task_quality",
+        "exclude_duplicate_accounting_events",
+        "exclude_superseded_accounting_events",
+        "prevent_registration_cost_double_counting",
+        "prevent_maintenance_cost_double_counting"
+      ],
+      "output": {
+        "metric": "NRB",
+        "domain": "signed_quantity",
+        "unit": "input-resource-unit"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "allow_negative_result": true,
+      "empty_reuse_population": {
+        "known_empty_sum": 0,
+        "unknown_population_result": null
+      },
+      "limitations": [
+        "Incomplete lifecycle accounting cannot establish complete NRB.",
+        "Negative NRB does not establish scientific falsity.",
+        "Partial resource balances must not be reported as complete NRB."
+      ]
+    },
+    {
+      "formula_profile": "review-age-index-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Review Age Index",
+      "category": "metabolism",
+      "status": "experimental",
+      "implementation_required": false,
+      "function_id": "calculate_review_age_index",
+      "expression": "A_review / T_review",
+      "inputs": {
+        "A_review": "duration",
+        "T_review": "positive_duration"
+      },
+      "constraints": [
+        "use_identical_time_units",
+        "review_age_must_be_nonnegative",
+        "review_interval_must_be_positive"
+      ],
+      "output": {
+        "metric": "RAI",
+        "domain": "duration",
+        "unit": "dimensionless"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "RAI is a maintenance indicator rather than a validity score.",
+        "Other mandatory review triggers remain applicable."
+      ]
+    },
+    {
+      "formula_profile": "ev-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Experimental Evidence Quality Rubric",
+      "category": "evidence-research",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "function_id": "calculate_evidence_quality",
+      "expression": "0.25 * ER + 0.20 * ET + 0.25 * EM + 0.15 * EI + 0.15 * EA",
+      "inputs": {
+        "ER": "score",
+        "ET": "score",
+        "EM": "score",
+        "EI": "score",
+        "EA": "score"
+      },
+      "factor_definitions": {
+        "ER": "Evidence relevance",
+        "ET": "Evidence traceability",
+        "EM": "Methodological quality",
+        "EI": "Evidence independence",
+        "EA": "Contextual applicability"
+      },
+      "weights": {
+        "ER": 0.25,
+        "ET": 0.2,
+        "EM": 0.25,
+        "EI": 0.15,
+        "EA": 0.15
+      },
+      "weight_constraints": {
+        "required_weight_sum": 1,
+        "allow_negative_weights": false,
+        "allow_implicit_renormalization": false
+      },
+      "output": {
+        "metric": "EV",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "The rubric is not empirically calibrated.",
+        "An authorized evidence profile must define factor assessment.",
+        "Evidence categories must not automatically determine EV.",
+        "Evidence sufficiency remains an independent hard gate."
+      ]
+    },
+    {
+      "formula_profile": "context-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Experimental Context Compatibility Rubric",
+      "category": "context-research",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "function_id": "calculate_context_compatibility",
+      "expression": "0.25 * CI + 0.25 * CD + 0.25 * CE + 0.25 * CO",
+      "inputs": {
+        "CI": "score",
+        "CD": "score",
+        "CE": "score",
+        "CO": "score"
+      },
+      "factor_definitions": {
+        "CI": "Input compatibility",
+        "CD": "Domain compatibility",
+        "CE": "Environmental compatibility",
+        "CO": "Operational compatibility"
+      },
+      "weights": {
+        "CI": 0.25,
+        "CD": 0.25,
+        "CE": 0.25,
+        "CO": 0.25
+      },
+      "weight_constraints": {
+        "required_weight_sum": 1,
+        "allow_negative_weights": false,
+        "allow_implicit_renormalization": false
+      },
+      "output": {
+        "metric": "C",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "Context factors require declared assessment criteria.",
+        "Textual similarity alone does not establish compatibility.",
+        "Soft scores cannot override mandatory conditions."
+      ]
+    },
+    {
+      "formula_profile": "metabolism-priority-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Metabolism Priority Index",
+      "category": "metabolism-research",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "function_id": "calculate_mpi",
+      "expression": "0.30 * R + 0.20 * D + 0.20 * I + 0.20 * U + 0.10 * Q",
+      "inputs": {
+        "R": "score",
+        "D": "score",
+        "I": "score",
+        "U": "score",
+        "Q": "score"
+      },
+      "factor_definitions": {
+        "R": "Risk of unsuitable reasoning reuse",
+        "D": "Environmental drift",
+        "I": "Dependency impact",
+        "U": "Evaluation uncertainty",
+        "Q": "Expected reuse demand"
+      },
+      "weights": {
+        "R": 0.3,
+        "D": 0.2,
+        "I": 0.2,
+        "U": 0.2,
+        "Q": 0.1
+      },
+      "weight_constraints": {
+        "required_weight_sum": 1,
+        "allow_negative_weights": false,
+        "allow_implicit_renormalization": false
+      },
+      "output": {
+        "metric": "MPI",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "unknown_priority_action": "triage",
+      "limitations": [
+        "MPI measures maintenance priority rather than truth.",
+        "MPI must not override P0 protection or mandatory reevaluation.",
+        "Priority weights are provisional."
+      ]
+    },
+    {
+      "formula_profile": "metabolism-efficiency-priority-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Metabolic Evaluation Priority per Cost",
+      "category": "metabolism-research",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "function_id": "calculate_mep",
+      "expression": "MPI / K",
+      "inputs": {
+        "MPI": "score",
+        "K": "cost"
+      },
+      "constraints": [
+        "K > 0_for_defined_ratio",
+        "compare_only_compatible_resource_units",
+        "compare_only_compatible_priority_classes",
+        "preserve_mandatory_deadlines"
+      ],
+      "output": {
+        "metric": "MEP",
+        "domain": "duration",
+        "unit": "inverse-resource-unit"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "MEP does not establish globally optimal scheduling.",
+        "MEP must not postpone immediate protection.",
+        "Zero and unknown costs require separate scheduling treatment."
+      ]
+    },
+    {
+      "formula_profile": "metabolism-cost-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "name": "Metabolic Cost Ratio",
+      "category": "metabolism-research",
+      "status": "research",
+      "implementation_required": false,
+      "enabled_by_default": false,
+      "function_id": "calculate_mcr",
+      "expression": "C_maintenance / C_total",
+      "inputs": {
+        "C_maintenance": "cost",
+        "C_total": "cost"
+      },
+      "constraints": [
+        "C_maintenance <= C_total",
+        "C_total_must_include_C_maintenance",
+        "require_compatible_accounting_period",
+        "require_compatible_resource_units"
+      ],
+      "output": {
+        "metric": "MCR",
+        "domain": "score"
+      },
+      "missing_input_result": null,
+      "zero_denominator_result": null,
+      "invalid_input_action": "reject",
+      "limitations": [
+        "High maintenance cost does not independently establish inefficiency.",
+        "High-risk assets may legitimately require substantial maintenance."
+      ]
+    }
+  ],
+  "population_constraints": {
+    "verification": {
+      "require_exact_asset_version": true,
+      "require_compatible_context": true,
+      "require_compatible_observation_basis": true,
+      "require_declared_observation_window": true,
+      "require_duplicate_resolution": true,
+      "require_correction_resolution": true,
+      "allow_unweighted_average_of_unequal_trial_batches": false
+    },
+    "repository": {
+      "counting_unit": "selected-version-per-logical-asset",
+      "required_count_order": "0 <= N_eligible <= N_evaluated <= N_registered",
+      "require_disjoint_decision_classes": true,
+      "require_population_selection_before_evaluation": true,
+      "require_current_decision_per_selected_asset": true,
+      "include_deferred_in_evaluated_population": true
+    },
+    "resource_accounting": {
+      "require_comparable_units": true,
+      "require_comparable_boundaries": true,
+      "require_comparable_quality": true,
+      "require_measurement_classification": true,
+      "allow_missing_cost_as_zero": false,
+      "allow_double_counting": false
+    }
+  },
+  "reference_test_vectors": [
+    {
+      "test_id": "FP-T001",
+      "formula_profile": "rs-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_success": 84,
+        "N_total": 100
+      },
+      "expected_result": 0.84
+    },
+    {
+      "test_id": "FP-T002",
+      "formula_profile": "fr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_survived": 39,
+        "N_total": 50
+      },
+      "expected_result": 0.78
+    },
+    {
+      "test_id": "FP-T003",
+      "formula_profile": "ur-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_success": 880,
+        "N_failure": 120
+      },
+      "expected_result": 0.88
+    },
+    {
+      "test_id": "FP-T004",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "RS": 0.84,
+        "FR": 0.78,
+        "EV": 0.9,
+        "UR": 0.88
+      },
+      "expected_result": 0.842
+    },
+    {
+      "test_id": "FP-T005",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "RS": 0.84,
+        "FR": 0.78,
+        "EV": 0.9,
+        "UR": null
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T006",
+      "formula_profile": "vqs-bootstrap-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "RS": 0.84,
+        "FR": 0.78,
+        "EV": 0.9
+      },
+      "expected_result": 0.8325
+    },
+    {
+      "test_id": "FP-T007",
+      "formula_profile": "cvs-contextual-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "VQS": 0.842,
+        "C": 0.7
+      },
+      "expected_result": 0.5894
+    },
+    {
+      "test_id": "FP-T008",
+      "formula_profile": "cvs-contextual-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "VQS": 0.842,
+        "C": null
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T009",
+      "formula_profile": "cvs-bootstrap-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "BVQS": 0.8325,
+        "C": 0.95
+      },
+      "expected_result": 0.790875
+    },
+    {
+      "test_id": "FP-T010",
+      "formula_profile": "erd-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_eligible": 600,
+        "N_evaluated": 800
+      },
+      "expected_result": 0.75
+    },
+    {
+      "test_id": "FP-T011",
+      "formula_profile": "ec-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_evaluated": 800,
+        "N_registered": 1000
+      },
+      "expected_result": 0.8
+    },
+    {
+      "test_id": "FP-T012",
+      "formula_profile": "rer-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_eligible": 600,
+        "N_registered": 1000
+      },
+      "expected_result": 0.6
+    },
+    {
+      "test_id": "FP-T013",
+      "formula_profile": "rec-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_eligible": 600,
+        "N_rejected": 100,
+        "N_registered": 1000
+      },
+      "expected_result": 0.7
+    },
+    {
+      "test_id": "FP-T014",
+      "formula_profile": "resource-difference-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "B": 1000,
+        "A": 250
+      },
+      "expected_result": 750
+    },
+    {
+      "test_id": "FP-T015",
+      "formula_profile": "rrr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "B": 1000,
+        "A": 250
+      },
+      "expected_result": 0.75
+    },
+    {
+      "test_id": "FP-T016",
+      "formula_profile": "rrr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "B": 100,
+        "A": 250
+      },
+      "expected_result": -1.5
+    },
+    {
+      "test_id": "FP-T017",
+      "formula_profile": "nrb-lifecycle-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "reuse_observations": [
+          {
+            "B": 1000,
+            "A": 250
+          },
+          {
+            "B": 1000,
+            "A": 300
+          },
+          {
+            "B": 1000,
+            "A": 200
+          }
+        ],
+        "C_registration": 500,
+        "C_maintenance": 200
+      },
+      "expected_result": 1550
+    },
+    {
+      "test_id": "FP-T018",
+      "formula_profile": "review-age-index-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "A_review": 365,
+        "T_review": 365
+      },
+      "expected_result": 1
+    },
+    {
+      "test_id": "FP-T019",
+      "formula_profile": "ev-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "ER": 0.9,
+        "ET": 1,
+        "EM": 0.8,
+        "EI": 0.6,
+        "EA": 0.9
+      },
+      "expected_result": 0.85
+    },
+    {
+      "test_id": "FP-T020",
+      "formula_profile": "context-rubric-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "CI": 0.9,
+        "CD": 1,
+        "CE": 0.6,
+        "CO": 0.7
+      },
+      "expected_result": 0.8
+    },
+    {
+      "test_id": "FP-T021",
+      "formula_profile": "metabolism-priority-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "R": 0.9,
+        "D": 0.7,
+        "I": 0.8,
+        "U": 0.6,
+        "Q": 0.5
+      },
+      "expected_result": 0.74
+    },
+    {
+      "test_id": "FP-T022",
+      "formula_profile": "metabolism-efficiency-priority-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "MPI": 0.8,
+        "K": 40
+      },
+      "expected_result": 0.02
+    },
+    {
+      "test_id": "FP-T023",
+      "formula_profile": "metabolism-cost-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "C_maintenance": 200,
+        "C_total": 1000
+      },
+      "expected_result": 0.2
+    },
+    {
+      "test_id": "FP-T024",
+      "formula_profile": "rs-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_success": 0,
+        "N_total": 0
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T025",
+      "formula_profile": "rs-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_success": 11,
+        "N_total": 10
+      },
+      "expected_error": "INVALID_OBSERVATION_COUNTS"
+    },
+    {
+      "test_id": "FP-T026",
+      "formula_profile": "erd-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_eligible": 0,
+        "N_evaluated": 0
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T027",
+      "formula_profile": "ec-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_evaluated": 0,
+        "N_registered": 1000
+      },
+      "expected_result": 0
+    },
+    {
+      "test_id": "FP-T028",
+      "formula_profile": "rrr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "B": 0,
+        "A": 50
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T029",
+      "formula_profile": "nrb-lifecycle-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "reuse_observations": [],
+        "C_registration": 500,
+        "C_maintenance": 100
+      },
+      "expected_result": -600
+    },
+    {
+      "test_id": "FP-T030",
+      "formula_profile": "nrb-lifecycle-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "reuse_observations": [],
+        "C_registration": 500,
+        "C_maintenance": null
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T031",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "RS": 1.1,
+        "FR": 0.78,
+        "EV": 0.9,
+        "UR": 0.88
+      },
+      "expected_error": "INVALID_SCORE"
+    },
+    {
+      "test_id": "FP-T032",
+      "formula_profile": "metabolism-priority-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "R": null,
+        "D": 0.7,
+        "I": 0.8,
+        "U": 0.6,
+        "Q": 0.5
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T033",
+      "formula_profile": "metabolism-efficiency-priority-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "MPI": 0.8,
+        "K": 0
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T034",
+      "formula_profile": "metabolism-cost-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "C_maintenance": 1200,
+        "C_total": 1000
+      },
+      "expected_error": "INVALID_COST_RELATION"
+    },
+    {
+      "test_id": "FP-T035",
+      "formula_profile": "ur-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "N_success": 0,
+        "N_failure": 0
+      },
+      "expected_result": null
+    },
+    {
+      "test_id": "FP-T036",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "inputs": {
+        "RS": true,
+        "FR": 0.78,
+        "EV": 0.9,
+        "UR": 0.88
+      },
+      "expected_error": "INVALID_SCORE"
+    }
+  ],
+  "cross_profile_test_vectors": [
+    {
+      "test_id": "FP-C001",
+      "description": "Reference standard verification calculation",
+      "inputs": {
+        "RS": 0.84,
+        "FR": 0.78,
+        "EV": 0.9,
+        "UR": 0.88,
+        "C": 0.95
+      },
+      "expected": {
+        "VQS": 0.842,
+        "CVS": 0.7999
+      }
+    },
+    {
+      "test_id": "FP-C002",
+      "description": "Reference repository metric identity",
+      "inputs": {
+        "N_registered": 1000,
+        "N_evaluated": 800,
+        "N_eligible": 600
+      },
+      "expected": {
+        "ERD": 0.75,
+        "EC": 0.8,
+        "RER": 0.6,
+        "ERD_times_EC": 0.6
+      }
+    },
+    {
+      "test_id": "FP-C003",
+      "description": "Registered assets without evaluated assets",
+      "inputs": {
+        "N_registered": 1000,
+        "N_evaluated": 0,
+        "N_eligible": 0
+      },
+      "expected": {
+        "ERD": null,
+        "EC": 0,
+        "RER": 0,
+        "ERD_times_EC": null
+      }
+    },
+    {
+      "test_id": "FP-C004",
+      "description": "Weighted aggregation of unequal reproduction batches",
+      "inputs": {
+        "batches": [
+          {
+            "successful_trials": 9,
+            "valid_trials": 10
+          },
+          {
+            "successful_trials": 50,
+            "valid_trials": 100
+          }
+        ]
+      },
+      "expected": {
+        "successful_trials": 59,
+        "valid_trials": 110,
+        "exact_rs_numerator": 59,
+        "exact_rs_denominator": 110,
+        "stored_rs": 0.536363636364
+      }
+    },
+    {
+      "test_id": "FP-C005",
+      "description": "Display rounding must not change threshold eligibility",
+      "inputs": {
+        "exact_cvs": 0.74996,
+        "activation_threshold": 0.75,
+        "display_decimal_places": 4
+      },
+      "expected": {
+        "display_value": "0.7500",
+        "numerical_threshold_satisfied": false
+      }
+    },
+    {
+      "test_id": "FP-C006",
+      "description": "Critical falsification overrides high scores",
+      "inputs": {
+        "RS": 1,
+        "FR": 0.99,
+        "EV": 1,
+        "UR": 1,
+        "C": 1,
+        "critical_falsification": true
+      },
+      "expected": {
+        "VQS": 0.997,
+        "CVS": 0.997,
+        "decision": "rejected",
+        "authorized_reuse_mode": "none"
+      }
+    }
+  ],
+  "test_vector_policy": {
+    "all_vectors_are_synthetic": true,
+    "test_vectors_establish_empirical_validity": false,
+    "test_vectors_authorize_normal_reuse": false,
+    "arithmetic_vectors_assume_compatible_input_population": true,
+    "arithmetic_vectors_do_not_establish_policy_applicability": true,
+    "compare_exact_results_when_available": true,
+    "apply_declared_rounding_only_for_stored_results": true,
+    "require_expected_error_for_invalid_inputs": true,
+    "research_formula_tests_required_when_implemented": true
+  },
+  "limitations": [
+    "All reference formulas are experimental.",
+    "The formula weights and evaluation thresholds are not empirically calibrated.",
+    "Formula calculation does not establish evidence authenticity.",
+    "Numerical scores do not establish universal reasoning validity.",
+    "Optional research formulas require explicit policy authorization.",
+    "Registry expressions are documentation and must not be executed as untrusted code.",
+    "Resource accounting requires compatible measurement units and boundaries.",
+    "The reference test vectors are synthetic arithmetic and integration expectations."
+  ]
+}
