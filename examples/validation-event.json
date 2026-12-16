@@ -1,0 +1,603 @@
+
+{
+  "event_id": "70000000-0000-4000-8000-000000000021",
+  "record_id": "10000000-0000-4000-8000-000000000021",
+  "asset_id": "20000000-0000-4000-8000-000000000021",
+  "asset_version": 1,
+  "event_type": "reproduction",
+  "context_id": "CTX-001",
+  "actor": "ras-simulation-evaluator-001",
+  "evaluation_profile": "empirical-default-v0.1",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "formula_profile": "vqs-weighted-v0.1",
+  "formula_version": "0.1.0",
+  "evaluated_state_revision": 2,
+  "result": "pass",
+  "reason_codes": [
+    "REPRODUCTION_THRESHOLD_SATISFIED",
+    "MINIMUM_REPRODUCTION_OBSERVATIONS_SATISFIED",
+    "SIMULATION_ONLY"
+  ],
+  "valid_trials": 100,
+  "successful_trials": 84,
+  "critical_falsification": null,
+  "evidence_level": "E0",
+  "evidence_quality": null,
+  "context_compatibility": null,
+  "resource_cost": 120,
+  "resource_unit": "virtual-rp",
+  "measurement_type": "simulation",
+  "certificate_id": null,
+  "certificate": null,
+  "payload": {
+    "evaluation_id": "REPRODUCTION-SIM-001",
+    "evaluation_type": "reasoning-structure-reproduction",
+    "evaluation_mode": "standard",
+    "outcome_basis": "simulation",
+    "evaluation_status": "completed",
+    "evaluation_scope": {
+      "scope_type": "context",
+      "context_id": "CTX-001",
+      "component_refs": [],
+      "description": "Synthetic reproduction assessment of the complete shared dependency reasoning structure."
+    },
+    "evaluation_objective": "Determine whether repeated applications of the documented reasoning structure satisfy the declared reproduction criteria under compatible synthetic evaluation conditions.",
+    "evaluated_reasoning_question": "Under what conditions can apparently independent system components remain exposed to correlated failures through shared critical dependencies?",
+    "evaluation_conditions": {
+      "architecture_profile": "ARCH-SIM-001",
+      "task_population_id": "POP-REPRO-SIM-001",
+      "reasoning_asset_version": 1,
+      "reasoning_state_revision": 2,
+      "comparison_context_id": "CTX-001",
+      "task_requirements_fixed": true,
+      "mandatory_assumption_scope_fixed": true,
+      "output_evaluation_criteria_fixed": true,
+      "evaluation_method_fixed": true,
+      "independent_evaluators_established": false,
+      "empirical_observation_established": false
+    },
+    "reproduction_criteria": {
+      "criteria_id": "REPRO-CRITERIA-SIM-001",
+      "criteria_version": "0.1.0",
+      "criteria_type": "structural-and-semantic-conformance",
+      "require_system_boundary_identification": true,
+      "require_shared_dependency_resolution": true,
+      "require_dependency_criticality_assessment": true,
+      "require_failure_propagation_assessment": true,
+      "require_fallback_condition_assessment": true,
+      "require_assumption_preservation": true,
+      "require_applicability_boundary_preservation": true,
+      "require_conclusion_consistency": true,
+      "require_attribution_preservation": true,
+      "require_exact_textual_match": false,
+      "require_hidden_internal_reasoning_match": false,
+      "allow_unsupported_quantitative_failure_claim": false
+    },
+    "observation_population": {
+      "population_id": "POP-REPRO-SIM-001",
+      "population_type": "synthetic-reproduction-trials",
+      "population_basis": "simulation",
+      "population_predeclared_in_scenario": true,
+      "population_materialized": false,
+      "trial_records_materialized": false,
+      "total_trials": 100,
+      "valid_trials": 100,
+      "successful_trials": 84,
+      "failed_trials": 16,
+      "excluded_trials": 0,
+      "unresolved_trials": 0,
+      "duplicate_trials": 0,
+      "empirical_population_eligible": false,
+      "default_operational_population_eligible": false
+    },
+    "failure_breakdown": {
+      "classification_type": "synthetic-primary-failure-reason",
+      "categories_are_mutually_exclusive": true,
+      "categories": [
+        {
+          "failure_code": "ASSUMPTION_OMISSION",
+          "count": 5,
+          "description": "One or more mandatory assumptions were omitted from the reproduced reasoning assessment."
+        },
+        {
+          "failure_code": "CONTEXT_BOUNDARY_LOSS",
+          "count": 4,
+          "description": "The reproduced conclusion failed to preserve the declared applicability boundaries."
+        },
+        {
+          "failure_code": "DEPENDENCY_RESOLUTION_ERROR",
+          "count": 3,
+          "description": "The reproduced assessment failed to resolve the declared shared dependencies."
+        },
+        {
+          "failure_code": "FALLBACK_ASSESSMENT_ERROR",
+          "count": 2,
+          "description": "The reproduced assessment incorrectly evaluated fallback independence or sufficiency."
+        },
+        {
+          "failure_code": "UNSUPPORTED_CONCLUSION",
+          "count": 2,
+          "description": "The reproduced conclusion exceeded the available assumptions or evidence."
+        }
+      ],
+      "total_classified_failures": 16,
+      "critical_falsification_established": false
+    },
+    "score_calculation": {
+      "function_id": "calculate_rs",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "formula": "successful_trials / valid_trials",
+      "numerator": 84,
+      "denominator": 100,
+      "reproducibility_score": 0.84,
+      "calculation_status": "resolved",
+      "minimum_valid_trials": 10,
+      "minimum_reproducibility_score": 0.7,
+      "minimum_observations_satisfied": true,
+      "reference_score_threshold_satisfied": true,
+      "registry_is_authoritative": true,
+      "score_is_probability_of_truth": false,
+      "score_is_empirically_established": false
+    },
+    "gate_assessment": {
+      "gate_id": "G2",
+      "gate_name": "Reproduction",
+      "simulated_gate_result": "pass",
+      "gate_result_applies_to_full_verification": false,
+      "other_verification_gates_evaluated": false,
+      "full_verification_established": false,
+      "operational_reproduction_established": false,
+      "operational_gate_result": "unknown"
+    },
+    "unresolved_verification_metrics": {
+      "falsification_resistance": null,
+      "evidence_quality": null,
+      "usage_reliability": null,
+      "context_compatibility": null,
+      "verification_quality_score": null,
+      "current_validity_score": null,
+      "bootstrap_verification_quality_score": null,
+      "bootstrap_current_validity_score": null
+    },
+    "resource_accounting": {
+      "accounting_basis": "simulation",
+      "cost_unit": "virtual-rp",
+      "resource_boundary": "Synthetic reproduction evaluation and result recording.",
+      "cost_breakdown": {
+        "evaluation_preparation": 10,
+        "asset_resolution": 5,
+        "scenario_preparation": 15,
+        "reproduction_evaluation": 60,
+        "output_evaluation": 20,
+        "result_aggregation": 5,
+        "event_recording": 5,
+        "total": 120
+      },
+      "included_operations": [
+        "evaluation_preparation",
+        "asset_resolution",
+        "scenario_preparation",
+        "reproduction_evaluation",
+        "output_evaluation",
+        "result_aggregation",
+        "event_recording"
+      ],
+      "excluded_operations": [
+        "original_asset_creation",
+        "falsification_evaluation",
+        "evidence_quality_review",
+        "applicability_review",
+        "operational_reuse",
+        "certificate_issuance",
+        "asset_maintenance"
+      ],
+      "actual_measured_resource_cost": null,
+      "comparable_baseline_cost": null,
+      "resource_reduction": null,
+      "net_resource_benefit": null,
+      "physical_energy_measured": false,
+      "empirical_resource_savings_established": false
+    },
+    "evaluation_budget": {
+      "budget_unit": "virtual-rp",
+      "reference_budget_limit": 150,
+      "reference_budget_consumed": 120,
+      "reference_budget_remaining": 30,
+      "budget_is_synthetic": true,
+      "operational_budget_authorized": false,
+      "budget_exhausted_in_scenario": false
+    },
+    "termination": {
+      "termination_reason": "DECLARED_SYNTHETIC_POPULATION_COMPLETED",
+      "evaluation_completed_for_scenario": true,
+      "additional_trials_required_for_reference_threshold": false,
+      "additional_trials_automatically_authorized": false,
+      "automatic_certificate_issuance_allowed": false,
+      "automatic_activation_allowed": false
+    },
+    "state_effect": {
+      "validation_status_before_event": "review",
+      "validation_status_after_event": "review",
+      "metabolic_status_before_event": "dormant",
+      "metabolic_status_after_event": "dormant",
+      "state_revision_before_event": 2,
+      "state_revision_after_event": 2,
+      "content_version_before_event": 1,
+      "content_version_after_event": 1,
+      "validation_event_changes_state_directly": false,
+      "content_mutation_performed": false,
+      "certificate_issued": false,
+      "metabolism_event_generated": false,
+      "normal_reuse_authorized": false
+    }
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Synthetic aggregate reproduction evaluation of an explicit reasoning structure against predefined structural and semantic conformance criteria.",
+    "source_refs": [
+      "SIM-REPRO-POP-001"
+    ],
+    "external_refs": [],
+    "limitations": [
+      "All trial counts are assumed synthetic fixture values.",
+      "Individual trial observations have not been materialized.",
+      "The event does not establish empirical reproducibility.",
+      "Independent evaluator agreement has not been established.",
+      "The resource consumption values are synthetic.",
+      "This event does not expose or reproduce hidden model-internal reasoning.",
+      "This event must not authorize operational verification or activation."
+    ]
+  },
+  "occurred_at": "2026-12-16T00:55:00Z",
+  "recorded_at": "2026-12-16T00:55:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-VALIDATION-001",
+    "fixture_type": "valid-validation-event",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "evaluation_basis": "simulation",
+    "evaluation_is_hypothetical": true,
+    "related_asset": {
+      "repository_path": "examples/active-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000021",
+      "asset_version": 1,
+      "evaluated_state_revision": 2,
+      "latest_fixture_state_revision": 5,
+      "historical_state_resolution_required": true
+    },
+    "expected_certificate_integration": {
+      "future_certificate_ref": "VGS-CERT-SIM-001",
+      "expected_observation_role": "reproduction",
+      "expected_reproduction_trials": 100,
+      "expected_successful_reproductions": 84,
+      "expected_reproducibility_score": 0.84,
+      "certificate_materialized": false,
+      "complete_verification_population_materialized": false,
+      "operational_certificate_population_eligible": false
+    },
+    "observation_contract": {
+      "append_only_event": true,
+      "event_identity_immutable": true,
+      "observation_counts_immutable": true,
+      "original_event_overwrite_allowed": false,
+      "correction_requires_new_event": true,
+      "correction_requires_supersedes_event_id": true,
+      "correction_requires_documented_reason": true,
+      "duplicate_event_double_counting_allowed": false,
+      "superseded_observation_double_counting_allowed": false,
+      "cross_context_aggregation_without_comparability_allowed": false,
+      "cross_policy_aggregation_without_comparability_allowed": false,
+      "simulation_to_empirical_promotion_allowed": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "VALIDATION-T001",
+        "description": "Calculate reproduction score from resolved valid observations.",
+        "input": {
+          "valid_trials": 100,
+          "successful_trials": 84
+        },
+        "expected": {
+          "reproducibility_score": 0.84
+        }
+      },
+      {
+        "test_id": "VALIDATION-T002",
+        "description": "Successful trial count exceeds valid trial count.",
+        "input": {
+          "valid_trials": 10,
+          "successful_trials": 11
+        },
+        "expected": {
+          "observation_validation": "fail"
+        }
+      },
+      {
+        "test_id": "VALIDATION-T003",
+        "description": "A trial count is negative.",
+        "input": {
+          "valid_trials": -1,
+          "successful_trials": 0
+        },
+        "expected": {
+          "schema": "fail"
+        }
+      },
+      {
+        "test_id": "VALIDATION-T004",
+        "description": "The observation denominator is zero.",
+        "input": {
+          "valid_trials": 0,
+          "successful_trials": 0
+        },
+        "expected": {
+          "reproducibility_score": null,
+          "resolved_pass_event_allowed": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T005",
+        "description": "Required observation counts remain unresolved.",
+        "input": {
+          "valid_trials": null,
+          "successful_trials": null
+        },
+        "expected": {
+          "reproducibility_score": null,
+          "observation_result": "unknown"
+        }
+      },
+      {
+        "test_id": "VALIDATION-T006",
+        "description": "The score satisfies the threshold but the observation population is insufficient.",
+        "input": {
+          "valid_trials": 5,
+          "successful_trials": 5,
+          "minimum_valid_trials": 10
+        },
+        "expected": {
+          "reproducibility_score": 1.0,
+          "minimum_observations_satisfied": false,
+          "reproduction_gate_eligible": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T007",
+        "description": "The reproduction score equals the reference threshold.",
+        "input": {
+          "valid_trials": 10,
+          "successful_trials": 7,
+          "minimum_reproducibility_score": 0.7
+        },
+        "expected": {
+          "reproducibility_score": 0.7,
+          "reference_score_threshold_satisfied": true
+        }
+      },
+      {
+        "test_id": "VALIDATION-T008",
+        "description": "The reproduction score falls below the reference threshold.",
+        "input": {
+          "valid_trials": 100,
+          "successful_trials": 69
+        },
+        "expected": {
+          "reproducibility_score": 0.69,
+          "reference_score_threshold_satisfied": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T009",
+        "description": "Only one of the paired observation counts is available.",
+        "input": {
+          "valid_trials": 100,
+          "successful_trials": null
+        },
+        "expected": {
+          "schema": "fail"
+        }
+      },
+      {
+        "test_id": "VALIDATION-T010",
+        "description": "A reproduction event passes while other verification observations remain unknown.",
+        "input": {
+          "reproduction_result": "pass",
+          "falsification_resistance": null,
+          "evidence_quality": null,
+          "usage_reliability": null
+        },
+        "expected": {
+          "verification_quality_score": null,
+          "full_verification_established": false,
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T011",
+        "description": "A simulated reproduction event is submitted to an empirical observation population.",
+        "input": {
+          "outcome_basis": "simulation",
+          "target_population_basis": "empirical"
+        },
+        "expected": {
+          "population_admission_allowed": false,
+          "empirical_reproducibility_updated": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T012",
+        "description": "An identical validation event is submitted again.",
+        "input": {
+          "event_identity_matches": true,
+          "event_content_matches": true
+        },
+        "expected": {
+          "idempotent_noop": true,
+          "observation_count_increment": 0
+        }
+      },
+      {
+        "test_id": "VALIDATION-T013",
+        "description": "An existing event identity is reused with different observations.",
+        "input": {
+          "event_identity_matches": true,
+          "event_content_matches": false
+        },
+        "expected": {
+          "event_conflict_detected": true,
+          "overwrite_allowed": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T014",
+        "description": "A validation observation is corrected through a new authorized event.",
+        "input": {
+          "new_event_identity": true,
+          "supersedes_event_resolved": true,
+          "correction_reason_available": true,
+          "correction_authorized": true
+        },
+        "expected": {
+          "correction_candidate": true,
+          "original_event_preserved": true,
+          "double_counting_allowed": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T015",
+        "description": "Observations from incompatible evaluation contexts are aggregated.",
+        "input": {
+          "context_identity_matches": false,
+          "comparability_established": false
+        },
+        "expected": {
+          "combined_population_allowed": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T016",
+        "description": "Observations refer to different content versions.",
+        "input": {
+          "record_identity_matches": false,
+          "asset_version_matches": false
+        },
+        "expected": {
+          "same_record_population_allowed": false,
+          "implicit_version_substitution_allowed": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T017",
+        "description": "A historical evaluation refers to an earlier valid state revision.",
+        "input": {
+          "evaluated_state_revision": 2,
+          "current_state_revision": 5,
+          "historical_state_resolved": true
+        },
+        "expected": {
+          "historical_observation_preservation_allowed": true,
+          "current_eligibility_automatically_established": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T018",
+        "description": "A reproduction event attempts to activate its evaluated asset.",
+        "input": {
+          "event_type": "reproduction",
+          "result": "pass",
+          "requested_metabolic_status": "active"
+        },
+        "expected": {
+          "direct_state_transition_allowed": false,
+          "separate_verification_and_activation_required": true
+        }
+      },
+      {
+        "test_id": "VALIDATION-T019",
+        "description": "A reproduction failure is automatically classified as critical falsification.",
+        "input": {
+          "event_type": "reproduction",
+          "failed_trials": 16,
+          "critical_counterevidence_established": false
+        },
+        "expected": {
+          "critical_falsification_automatically_established": false,
+          "separate_falsification_assessment_required": true
+        }
+      },
+      {
+        "test_id": "VALIDATION-T020",
+        "description": "A mandatory resource observation is unknown.",
+        "input": {
+          "resource_cost": null,
+          "comparable_baseline_cost": null
+        },
+        "expected": {
+          "resource_reduction": null,
+          "unknown_resource_cost_treated_as_zero": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T021",
+        "description": "The synthetic resource breakdown is recalculated.",
+        "input": {
+          "cost_components": [10, 5, 15, 60, 20, 5, 5],
+          "budget_limit": 150
+        },
+        "expected": {
+          "resource_cost": 120,
+          "budget_remaining": 30,
+          "empirical_resource_savings_established": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T022",
+        "description": "A reproduction output preserves meaning without exact textual identity.",
+        "input": {
+          "exact_text_match": false,
+          "mandatory_structural_conditions_satisfied": true,
+          "semantic_conformance_established": true,
+          "all_other_reproduction_criteria_satisfied": true
+        },
+        "expected": {
+          "reproduction_success_candidate": true,
+          "hidden_internal_reasoning_identity_established": false
+        }
+      },
+      {
+        "test_id": "VALIDATION-T023",
+        "description": "A validation event is recorded before its occurrence timestamp.",
+        "input": {
+          "occurred_at": "2026-12-16T00:55:00Z",
+          "recorded_at": "2026-12-16T00:54:59Z"
+        },
+        "expected": {
+          "temporal_validation": "fail"
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "event_structure": "pass",
+      "observation_count_consistency": "pass",
+      "score_arithmetic": "pass",
+      "failure_breakdown_arithmetic": "pass",
+      "resource_arithmetic": "pass",
+      "temporal_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "historical_state_resolution_required": true,
+      "observation_population_materialized": false,
+      "hypothetical_reproduction_gate_passed": true,
+      "empirical_reproduction_established": false,
+      "empirical_population_contribution": false,
+      "full_verification_established": false,
+      "certificate_issued": false,
+      "asset_state_changed": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false
+    }
+  }
+}
