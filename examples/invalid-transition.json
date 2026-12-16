@@ -1,0 +1,504 @@
+{
+  "event_id": "80000000-0000-4000-8000-000000000099",
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "asset_version": 1,
+  "event_type": "activation",
+  "context_id": "CTX-BOOTSTRAP-001",
+  "actor": "ras-simulation-unauthorized-agent-001",
+  "actor_type": "agent",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "authorization_ref": null,
+  "previous_validation_status": "verified",
+  "new_validation_status": "verified",
+  "previous_metabolic_status": "dormant",
+  "new_metabolic_status": "active",
+  "previous_state_revision": 3,
+  "new_state_revision": 4,
+  "trigger": "unauthorized-bootstrap-activation",
+  "reason": "An agent attempts to activate a reasoning asset using a bootstrap certificate without standard verification or operational authorization.",
+  "reason_codes": [
+    "BOOTSTRAP_ACTIVATION_ATTEMPT",
+    "AUTHORIZATION_MISSING",
+    "STANDARD_VERIFICATION_MISSING",
+    "NORMAL_REUSE_PERMISSION_MISSING"
+  ],
+  "validation_event_ref": null,
+  "previous_metadata": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T06:00:00Z",
+    "review_due_at": "2027-12-16T06:00:00Z",
+    "finalized_at": "2026-12-16T05:30:00Z",
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true,
+    "verification_certificate_refs": [
+      "VGS-CERT-SIM-009"
+    ]
+  },
+  "new_metadata": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T06:00:00Z",
+    "review_due_at": "2027-12-16T06:00:00Z",
+    "finalized_at": "2026-12-16T05:30:00Z",
+    "normal_reuse": true,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true,
+    "verification_certificate_refs": [
+      "VGS-CERT-SIM-009"
+    ]
+  },
+  "payload": {
+    "restriction_action": "none",
+    "priority_class": "P2",
+    "certificate_ref": "VGS-CERT-SIM-009",
+    "evaluation_mode": "bootstrap",
+    "evaluation_basis": "simulation",
+    "transition_basis": "simulation",
+    "current_validity_score": 0.790875,
+    "critical_falsification": false,
+    "full_scope_invalidation": false,
+    "attempted_activation": {
+      "requested_operation": "activation",
+      "requested_reuse_mode": "normal",
+      "requested_metabolic_status": "active",
+      "requested_state_revision": 4,
+      "actor_authorization_established": false,
+      "standard_verification_established": false,
+      "normal_reuse_permission_before_request": false,
+      "permission_escalation_requested": true,
+      "permission_change_event_available": false,
+      "supporting_validation_event_available": false
+    },
+    "certificate_assessment": {
+      "certificate_ref": "VGS-CERT-SIM-009",
+      "certificate_evaluation_mode": "bootstrap",
+      "certificate_evaluation_basis": "simulation",
+      "certificate_decision_status": "eligible",
+      "certificate_authorized_reuse_mode": "evaluation",
+      "standard_verification_quality_score": null,
+      "standard_current_validity_score": null,
+      "bootstrap_verification_quality_score": 0.8325,
+      "bootstrap_current_validity_score": 0.790875,
+      "bootstrap_score_substitution_attempted": true,
+      "normal_activation_authorized": false
+    },
+    "provenance": {
+      "evaluation_method": "Negative lifecycle transition fixture."
+    }
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Synthetic negative testing of bootstrap activation, permission escalation, and lifecycle authorization boundaries.",
+    "source_refs": [
+      "NEGATIVE-TRANSITION-SIM-001"
+    ],
+    "limitations": [
+      "This event is intentionally invalid.",
+      "The event represents an attempted transition, not a committed transition.",
+      "The referenced bootstrap certificate is synthetic.",
+      "No actual unauthorized operation has been executed.",
+      "No operational state mutation is authorized."
+    ]
+  },
+  "occurred_at": "2026-12-16T06:05:00Z",
+  "recorded_at": "2026-12-16T06:05:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-INVALID-TRANSITION-001",
+    "fixture_type": "invalid-metabolism-event",
+    "negative_test": true,
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "related_certificate": {
+      "repository_path": "examples/bootstrap-evaluation.json",
+      "certificate_id": "VGS-CERT-SIM-009",
+      "evaluation_mode": "bootstrap",
+      "authorized_reuse_mode": "evaluation"
+    },
+    "initial_state": {
+      "validation_status": "verified",
+      "metabolic_status": "dormant",
+      "state_revision": 3,
+      "content_version": 1,
+      "normal_reuse_permission": false,
+      "evaluation_reuse_permission": true,
+      "state_snapshot_materialized": false
+    },
+    "expected_violations": [
+      {
+        "code": "BOOTSTRAP_ACTIVATION_FORBIDDEN",
+        "field": "payload.evaluation_mode",
+        "validation_layer": "schema-and-policy",
+        "description": "Normal activation requires standard verification."
+      },
+      {
+        "code": "SIMULATION_OPERATIONAL_ACTIVATION_FORBIDDEN",
+        "field": "payload.evaluation_basis",
+        "validation_layer": "operational-policy",
+        "description": "Synthetic verification cannot authorize operational activation."
+      },
+      {
+        "code": "ACTOR_AUTHORIZATION_MISSING",
+        "field": "authorization_ref",
+        "validation_layer": "authorization",
+        "description": "The requesting actor has no resolved activation authorization."
+      },
+      {
+        "code": "SUPPORTING_VALIDATION_EVENT_MISSING",
+        "field": "validation_event_ref",
+        "validation_layer": "schema-and-reference-integrity",
+        "description": "Activation requires a supporting verification event."
+      },
+      {
+        "code": "CERTIFICATE_MODE_MISMATCH",
+        "field": "payload.certificate_ref",
+        "validation_layer": "certificate-eligibility",
+        "description": "The referenced certificate authorizes evaluation mode only."
+      },
+      {
+        "code": "NORMAL_REUSE_PERMISSION_MISSING",
+        "field": "previous_metadata.normal_reuse",
+        "validation_layer": "permission",
+        "description": "Normal reuse permission is disabled in the existing state."
+      },
+      {
+        "code": "UNAUTHORIZED_PERMISSION_ESCALATION",
+        "field": "new_metadata.normal_reuse",
+        "validation_layer": "lifecycle-policy",
+        "description": "An activation event cannot silently grant normal reuse permission."
+      },
+      {
+        "code": "BOOTSTRAP_SCORE_SUBSTITUTION",
+        "field": "payload.current_validity_score",
+        "validation_layer": "score-integrity",
+        "description": "Bootstrap current validity cannot substitute for standard current validity."
+      },
+      {
+        "code": "STANDARD_VERIFICATION_UNRESOLVED",
+        "field": "payload.certificate_assessment",
+        "validation_layer": "verification",
+        "description": "Standard verification scores and required usage observations are unresolved."
+      }
+    ],
+    "expected_atomicity": {
+      "event_commit_allowed": false,
+      "state_projection_update_allowed": false,
+      "restriction_state_changed": false,
+      "permissions_changed": false,
+      "certificate_changed": false,
+      "content_mutated": false,
+      "state_revision_increment": 0,
+      "transaction_rollback_required_if_started": true
+    },
+    "expected_final_state": {
+      "validation_status": "verified",
+      "metabolic_status": "dormant",
+      "state_revision": 3,
+      "content_version": 1,
+      "normal_reuse_permission": false,
+      "evaluation_reuse_permission": true,
+      "verification_certificate_refs": [
+        "VGS-CERT-SIM-009"
+      ]
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "TRANSITION-T001",
+        "description": "Bootstrap certificate is submitted for normal activation.",
+        "input": {
+          "evaluation_mode": "bootstrap",
+          "requested_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T002",
+        "description": "A stale asset requests direct activation.",
+        "input": {
+          "previous_metabolic_status": "stale",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T003",
+        "description": "A deprecated asset requests direct activation.",
+        "input": {
+          "previous_metabolic_status": "deprecated",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T004",
+        "description": "An obsolete asset requests direct activation.",
+        "input": {
+          "previous_metabolic_status": "obsolete",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T005",
+        "description": "An unverified asset requests active status.",
+        "input": {
+          "validation_status": "candidate",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "state_compatibility": "fail",
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T006",
+        "description": "A transition skips the required state revision.",
+        "input": {
+          "previous_state_revision": 3,
+          "new_state_revision": 5
+        },
+        "expected": {
+          "revision_consistency": "fail",
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T007",
+        "description": "A transition attempts to decrease the state revision.",
+        "input": {
+          "previous_state_revision": 3,
+          "new_state_revision": 2
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T008",
+        "description": "A new event uses an outdated previous revision.",
+        "input": {
+          "current_state_revision": 4,
+          "requested_previous_state_revision": 3,
+          "identical_committed_retry": false
+        },
+        "expected": {
+          "state_conflict_detected": true,
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T009",
+        "description": "An identical committed event is retried.",
+        "input": {
+          "event_identity_matches": true,
+          "event_content_matches": true,
+          "original_event_committed": true
+        },
+        "expected": {
+          "idempotent_noop": true,
+          "additional_revision_increment": 0
+        }
+      },
+      {
+        "test_id": "TRANSITION-T010",
+        "description": "A committed event identity is reused with modified content.",
+        "input": {
+          "event_identity_matches": true,
+          "event_content_matches": false
+        },
+        "expected": {
+          "event_conflict_detected": true,
+          "overwrite_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T011",
+        "description": "A deferred certificate is submitted for activation.",
+        "input": {
+          "certificate_decision_status": "deferred",
+          "authorized_reuse_mode": "none"
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T012",
+        "description": "An expired certificate is submitted for activation.",
+        "input": {
+          "evaluation_at": "2027-12-16T06:00:00Z",
+          "review_due_at": "2027-12-16T06:00:00Z"
+        },
+        "expected": {
+          "activation_allowed": false,
+          "review_required": true
+        }
+      },
+      {
+        "test_id": "TRANSITION-T013",
+        "description": "An applicable blocking restriction remains open.",
+        "input": {
+          "blocking_restriction_open": true,
+          "current_validity_score": 0.95
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T014",
+        "description": "A mandatory runtime dependency is ineligible.",
+        "input": {
+          "required_dependency_ready": false
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T015",
+        "description": "The activation actor has no authorization.",
+        "input": {
+          "actor_authorized": false
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T016",
+        "description": "Normal reuse permission is silently enabled during activation.",
+        "input": {
+          "previous_normal_reuse_permission": false,
+          "new_normal_reuse_permission": true,
+          "event_type": "activation",
+          "authorized_permission_change_available": false
+        },
+        "expected": {
+          "permission_escalation_allowed": false,
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T017",
+        "description": "Bootstrap current validity is substituted for standard current validity.",
+        "input": {
+          "bootstrap_current_validity_score": 0.790875,
+          "standard_current_validity_score": null,
+          "score_substitution_requested": true
+        },
+        "expected": {
+          "score_substitution_allowed": false,
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T018",
+        "description": "Finalized reasoning content is changed during activation.",
+        "input": {
+          "content_finalized": true,
+          "substantive_content_changed": true
+        },
+        "expected": {
+          "transition_allowed": false,
+          "new_content_version_required": true
+        }
+      },
+      {
+        "test_id": "TRANSITION-T019",
+        "description": "A critical finding is recorded without required protection.",
+        "input": {
+          "critical_falsification_confirmed": true,
+          "assumed_finding_basis": "empirical",
+          "matching_protective_event_available": false
+        },
+        "expected": {
+          "transaction_commit_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T020",
+        "description": "The event insert succeeds but the projection update fails.",
+        "input": {
+          "event_insert_succeeded": true,
+          "projection_update_succeeded": false
+        },
+        "expected": {
+          "transaction_commit_allowed": false,
+          "transaction_rollback_required": true
+        }
+      },
+      {
+        "test_id": "TRANSITION-T021",
+        "description": "A synthetic certificate is presented for operational activation.",
+        "input": {
+          "evaluation_basis": "simulation",
+          "requested_environment": "operational"
+        },
+        "expected": {
+          "operational_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "TRANSITION-T022",
+        "description": "A rejected transition attempts to consume a state revision.",
+        "input": {
+          "transition_accepted": false,
+          "previous_state_revision": 3
+        },
+        "expected": {
+          "final_state_revision": 3,
+          "state_revision_increment": 0
+        }
+      },
+      {
+        "test_id": "TRANSITION-T023",
+        "description": "A valid dormant asset satisfies all current activation requirements.",
+        "input": {
+          "previous_validation_status": "verified",
+          "previous_metabolic_status": "dormant",
+          "new_metabolic_status": "active",
+          "evaluation_mode": "standard",
+          "evaluation_basis": "empirical",
+          "normal_reuse_permission": true,
+          "all_mandatory_gates_passed": true,
+          "current_certificate_eligible": true,
+          "authorization_granted": true,
+          "supporting_validation_event_available": true,
+          "previous_state_revision": 3,
+          "new_state_revision": 4
+        },
+        "expected": {
+          "activation_transition_candidate": true,
+          "atomic_commit_required": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "fail",
+      "lifecycle_validation": "fail",
+      "authorization_validation": "fail",
+      "certificate_eligibility": "fail",
+      "permission_validation": "fail",
+      "score_integrity": "fail",
+      "operational_activation_allowed": false,
+      "event_commit_allowed": false,
+      "state_projection_changed": false,
+      "final_state_revision": 3,
+      "negative_test_expected_result": "rejected",
+      "negative_test_passes_when_rejected": true
+    }
+  }
+}
