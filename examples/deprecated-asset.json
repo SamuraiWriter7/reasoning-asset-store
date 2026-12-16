@@ -1,0 +1,977 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000024",
+  "asset_id": "20000000-0000-4000-8000-000000000024",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Shared Dependency Risk Model - Deprecated Simulation",
+  "summary": "A synthetic previously verified reasoning asset that is no longer recommended for operational reuse because its reassessed contextual compatibility falls below the reference deprecation threshold.",
+  "problem_statement": "Under what conditions can apparently independent system components remain exposed to correlated failures through shared critical dependencies?",
+  "structural_dna": {
+    "input": "Declared system architecture, functional requirements, shared dependency inventory, failure scenarios, fallback conditions, and evaluation context.",
+    "process": "Resolve shared dependencies, evaluate dependency criticality, trace failure propagation, inspect fallback independence, evaluate counterexamples, and derive a conditional structural exposure assessment.",
+    "output": "A conditional shared dependency risk assessment with explicit assumptions, contextual boundaries, and unresolved conditions.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Two or more evaluated components share a dependency.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The shared dependency is necessary for the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Failure of the shared dependency can interrupt the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Sufficient independent fallback is unavailable in the evaluated scenario.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The architecture and dependency inventory are sufficiently complete for the scoped assessment.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "The evaluated failure scenario and operational context are explicitly declared.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A7",
+        "statement": "The assessment concerns structural exposure rather than measured failure probability.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "A mandatory dependency cannot be resolved.",
+      "Dependency criticality cannot be established.",
+      "The declared failure propagation mechanism is invalid.",
+      "Independent fallback conditions remain unresolved.",
+      "The architecture inventory is incomplete.",
+      "Current contextual compatibility is insufficient.",
+      "A material counterexample defeats the scoped conclusion."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Define system boundary",
+      "description": "Identify the evaluated components, required function, system boundary, and evaluation context.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Resolve shared dependencies",
+      "description": "Identify exact dependency identities shared by multiple evaluated components.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Evaluate dependency criticality",
+      "description": "Determine whether the evaluated function requires the shared dependency.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Analyze failure propagation",
+      "description": "Identify possible propagation paths from dependency failure to affected components and required functions.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Evaluate independent fallback",
+      "description": "Determine whether sufficient alternative paths can preserve the required function independently of the shared dependency.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Derive conditional risk conclusion",
+      "description": "Derive shared dependency exposure when all mandatory conditions supporting the conclusion are satisfied.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Evaluate counterexamples",
+      "description": "Inspect alternative scenarios involving noncritical dependencies, interrupted propagation, or sufficient independent fallback.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Generate scoped conclusion",
+      "description": "Preserve the conditional conclusion, applicability boundaries, and unresolved conditions without inferring quantitative failure probability.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "conclusion": "Apparently independent or redundant components may remain exposed to correlated failure when they share a critical dependency whose failure interrupts the required function and sufficient independent fallback is unavailable. The conclusion is conditional on the declared assumptions and evaluation context. It does not establish quantitative failure probability.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The original conceptual Shared Dependency Risk Model defines the conditional reasoning structure.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "The original model is experimental.",
+        "No empirical reliability assessment has been established."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Dependency Inspection Method provides a conceptual procedure for identifying dependencies and evaluating operational conditions.",
+      "source_refs": [
+        "SRC-002"
+      ],
+      "limitations": [
+        "The referenced method remains experimental.",
+        "No empirical dependency inspection effectiveness is established."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic architecture scenarios illustrate the conditional relationship between shared dependencies, failure propagation, and independent fallback.",
+      "source_refs": [
+        "SRC-003"
+      ],
+      "limitations": [
+        "All scenarios are synthetic.",
+        "No real operational incident is represented.",
+        "No quantitative failure probability can be inferred."
+      ]
+    },
+    {
+      "evidence_id": "E4",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "Conceptual counterexamples illustrate the boundaries of unconditional redundancy and independence claims.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "No empirical falsification population is established.",
+        "No confirmed operational critical falsification is represented."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Conditional structural assessment of correlated failure exposure caused by shared critical dependencies.",
+    "conditions": [
+      "The evaluated system boundary is explicitly defined.",
+      "Relevant shared dependencies are identifiable.",
+      "Dependency criticality is established.",
+      "Failure propagation conditions are resolved.",
+      "Independent fallback sufficiency is evaluated.",
+      "Current contextual compatibility satisfies the applicable verification policy."
+    ],
+    "limitations": [
+      "This asset is an isolated synthetic lifecycle fixture.",
+      "No empirical verification has been established.",
+      "Historical verification does not establish current applicability.",
+      "The model does not calculate failure probability.",
+      "The simulation certificate cannot authorize operational reuse.",
+      "Deprecation does not independently establish universal semantic invalidity."
+    ],
+    "context_refs": [
+      "CTX-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "A mandatory assumption is violated.",
+    "A required dependency becomes invalid or unresolved.",
+    "The evaluated architecture materially changes.",
+    "The declared failure propagation mechanism is invalidated.",
+    "Independent fallback changes the applicability of the conclusion.",
+    "A material counterexample defeats the conclusion while its mandatory assumptions remain satisfied.",
+    "The current evaluation context becomes incompatible."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "isolated synthetic lifecycle fixture for validity degradation and deprecation testing",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "Shared Dependency Risk Model",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/reasoning.json",
+          "record_id": "10000000-0000-4000-8000-000000000013",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "Dependency Inspection Method",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "record_id": "10000000-0000-4000-8000-000000000012",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Synthetic Deprecation Evaluation Scenario",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/deprecated-asset.json",
+          "locator": "metadata.deprecation_assessment",
+          "synthetic": true,
+          "empirical": false
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Redundancy Does Not Guarantee Independence",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/failure.json",
+          "record_id": "10000000-0000-4000-8000-000000000014",
+          "asset_version": 1
+        }
+      }
+    ],
+    "limitations": [
+      "This record represents a hypothetical lifecycle state.",
+      "All evaluation scores are synthetic.",
+      "No empirical verification certificate has been issued.",
+      "No operational deprecation event has been executed.",
+      "No hidden model-internal reasoning is represented."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000013",
+      "description": "Derives an independent deprecation fixture from the conceptual shared dependency reasoning model."
+    }
+  ],
+  "tags": [
+    "reasoning",
+    "deprecated",
+    "validity-degradation",
+    "reasoning-metabolism",
+    "historical-knowledge",
+    "replacement-assessment",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": true,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true
+  },
+  "validation_status": "review",
+  "metabolic_status": "deprecated",
+  "review": {
+    "review_required": true,
+    "last_verified_at": "2026-12-16T01:20:00Z",
+    "review_due_at": "2027-12-16T01:20:00Z"
+  },
+  "verification_certificate_refs": [
+    "VGS-CERT-SIM-004"
+  ],
+  "state_revision": 8,
+  "finalized_at": "2026-12-16T00:31:00Z",
+  "created_at": "2026-12-16T00:30:00Z",
+  "updated_at": "2026-12-16T03:00:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-DEPRECATED-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "lifecycle_example": "validity-degradation",
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "policy_id": "VGS-DEFAULT-001",
+    "policy_version": "0.1.0",
+    "simulation_boundary": {
+      "fixture_environment": "isolated-simulation",
+      "evaluation_basis": "simulation",
+      "represented_state_is_hypothetical": true,
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "historical_verification": {
+      "certificate_ref": "VGS-CERT-SIM-004",
+      "evaluation_mode": "standard",
+      "evaluation_basis": "simulation",
+      "context_id": "CTX-001",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.88,
+        "verification_quality_score": 0.842,
+        "context_compatibility": 0.95,
+        "current_validity_score": 0.7999
+      },
+      "historical_scores_preserved": true,
+      "scores_are_assumed_fixture_values": true,
+      "observation_population_materialized": false,
+      "historical_certificate_preserved": true,
+      "certificate_reference_resolution_required": true
+    },
+    "deprecation_assessment": {
+      "assessment_id": "DEP-ASSESS-SIM-001",
+      "assessment_basis": "simulation",
+      "assessed_at": "2026-12-16T02:55:00Z",
+      "assessment_context_id": "CTX-001",
+      "assessment_state_revision": 7,
+      "assessment_complete_for_synthetic_decision": true,
+      "empirical_assessment_complete": false,
+      "deprecation_reason": "Reduced contextual compatibility after reassessment of the changed architecture.",
+      "historical_architecture_revision": "ARCH-SIM-001",
+      "reassessed_architecture_revision": "ARCH-SIM-003",
+      "contextual_changes": [
+        "The evaluated architecture contains additional service layers.",
+        "Failure propagation paths require more detailed modeling.",
+        "The original reasoning scope covers fewer relevant operating conditions.",
+        "The original model no longer adequately represents the complete target context."
+      ],
+      "score_comparability_assumed": true,
+      "scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.88,
+        "verification_quality_score": 0.842,
+        "context_compatibility": 0.65,
+        "current_validity_score": 0.5473
+      },
+      "score_changes": {
+        "historical_context_compatibility": 0.95,
+        "current_context_compatibility": 0.65,
+        "context_compatibility_difference": -0.3,
+        "historical_current_validity_score": 0.7999,
+        "current_validity_score": 0.5473,
+        "current_validity_difference": -0.2526
+      },
+      "reference_thresholds": {
+        "minimum_reproducibility": 0.7,
+        "activation_threshold": 0.75,
+        "deprecation_threshold": 0.6,
+        "registry_is_authoritative": true
+      },
+      "reference_threshold_assessment": {
+        "reproducibility_threshold_satisfied": true,
+        "activation_threshold_satisfied": false,
+        "below_deprecation_threshold": true,
+        "deprecation_candidate": true
+      },
+      "hard_gates": {
+        "structural_integrity": "pass",
+        "mandatory_assumptions": "pass",
+        "required_dependencies": "pass",
+        "reuse_permission": "pass",
+        "required_evidence": "pass",
+        "required_observations": "pass",
+        "blocking_restriction": "fail",
+        "critical_falsification": false,
+        "mandatory_review_pending": true
+      },
+      "gate_values_are_hypothetical": true,
+      "actual_empirical_evidence_sufficiency": false,
+      "current_operational_validity_score": null,
+      "critical_falsification_confirmed": false,
+      "full_scope_semantic_invalidation_established": false,
+      "simulated_decision_status": "rejected",
+      "normal_reuse_authorized": false,
+      "partial_reuse_authorized": false,
+      "automatic_deprecation_authorized": false
+    },
+    "deprecation_record": {
+      "deprecation_id": "DEP-SIM-001",
+      "event_type": "deprecation",
+      "event_materialized": false,
+      "supporting_validation_event_ref": "70000000-0000-4000-8000-000000000024",
+      "transition_basis": "simulation",
+      "trigger": "current-validity-degradation",
+      "reason": "The reassessed synthetic current validity score is below the reference deprecation threshold.",
+      "reason_codes": [
+        "LOW_CURRENT_VALIDITY",
+        "CONTEXT_COMPATIBILITY_DEGRADED",
+        "DEPRECATION_REVIEW_COMPLETED"
+      ],
+      "previous_validation_status": "review",
+      "new_validation_status": "review",
+      "previous_metabolic_status": "stale",
+      "new_metabolic_status": "deprecated",
+      "previous_state_revision": 7,
+      "new_state_revision": 8,
+      "deprecated_at": "2026-12-16T03:00:00Z",
+      "authorization_ref": "AUTH-SIM-DEPRECATION-001",
+      "authorization_is_hypothetical": true,
+      "priority_class": "P1",
+      "restriction_action": "none",
+      "existing_restriction_ref": "RST-SIM-DEP-001",
+      "existing_restriction_preserved": true,
+      "critical_falsification_confirmed": false,
+      "full_scope_invalidation": false,
+      "content_mutated": false,
+      "historical_certificate_preserved": true,
+      "review_deadline_preserved": true,
+      "review_required": true
+    },
+    "restriction_snapshot": {
+      "restriction_ref": "RST-SIM-DEP-001",
+      "restriction_status": "open",
+      "opened_at_state_revision": 6,
+      "scope": {
+        "scope_type": "asset-wide",
+        "context_id": null,
+        "component_refs": [],
+        "description": "Protective suspension of reuse during contextual validity reassessment."
+      },
+      "restriction_basis": "simulation",
+      "restriction_event_materialized": false,
+      "restriction_released_by_deprecation": false,
+      "restriction_establishes_global_semantic_invalidity": false
+    },
+    "lifecycle_trace": {
+      "trace_type": "hypothetical-state-history",
+      "events_materialized": false,
+      "states": [
+        {
+          "state_revision": 0,
+          "validation_status": "draft",
+          "metabolic_status": "dormant",
+          "timestamp": "2026-12-16T00:30:00Z"
+        },
+        {
+          "state_revision": 1,
+          "validation_status": "candidate",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T00:31:00Z"
+        },
+        {
+          "state_revision": 2,
+          "validation_status": "review",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T00:40:00Z"
+        },
+        {
+          "state_revision": 3,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T01:20:00Z"
+        },
+        {
+          "state_revision": 4,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "permission_change",
+          "timestamp": "2026-12-16T01:25:00Z"
+        },
+        {
+          "state_revision": 5,
+          "validation_status": "verified",
+          "metabolic_status": "active",
+          "event_type": "activation",
+          "timestamp": "2026-12-16T01:30:00Z"
+        },
+        {
+          "state_revision": 6,
+          "validation_status": "verified",
+          "metabolic_status": "stale",
+          "event_type": "drift_detected",
+          "timestamp": "2026-12-16T02:15:00Z"
+        },
+        {
+          "state_revision": 7,
+          "validation_status": "review",
+          "metabolic_status": "stale",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T02:20:00Z"
+        },
+        {
+          "state_revision": 8,
+          "validation_status": "review",
+          "metabolic_status": "deprecated",
+          "event_type": "deprecation",
+          "timestamp": "2026-12-16T03:00:00Z"
+        }
+      ]
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [1],
+      "3": [2],
+      "4": [2, 3],
+      "5": [4],
+      "6": [3, 4, 5],
+      "7": [6],
+      "8": [6, 7]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "replacement_assessment": {
+      "assessment_status": "proposed",
+      "replacement_required_for_target_context": true,
+      "replacement_record_id": null,
+      "replacement_asset_id": null,
+      "replacement_asset_version": null,
+      "replacement_verified": false,
+      "replacement_superiority_established": false,
+      "comparison_population_available": false,
+      "recommended_action": "develop-and-verify-replacement",
+      "replacement_requirements": [
+        "Resolve additional service-layer dependencies.",
+        "Represent context-specific failure propagation.",
+        "Evaluate dynamic fallback conditions.",
+        "Preserve explicit assumption boundaries.",
+        "Establish comparable verification observations."
+      ],
+      "automatic_replacement_allowed": false,
+      "implicit_version_substitution_allowed": false,
+      "allow_unverified_replacement_as_operational_solution": false
+    },
+    "deprecated_operation_policy": {
+      "historical_discovery_allowed": true,
+      "provenance_discovery_allowed": true,
+      "verification_history_discovery_allowed": true,
+      "comparative_research_allowed_subject_to_policy": true,
+      "normal_reuse_allowed": false,
+      "normal_partial_reuse_allowed": false,
+      "controlled_reuse_allowed_while_deprecated": false,
+      "authorized_reevaluation_allowed": true,
+      "new_version_development_allowed": true,
+      "mandatory_protective_actions_preserved": true,
+      "applicable_restrictions_preserved": true,
+      "automatic_content_mutation_allowed": false,
+      "automatic_archival_allowed": false,
+      "automatic_deletion_allowed": false,
+      "automatic_activation_allowed": false
+    },
+    "preservation_contract": {
+      "record_identity_preserved": true,
+      "asset_identity_preserved": true,
+      "content_version_preserved": true,
+      "structural_dna_preserved": true,
+      "reasoning_steps_preserved": true,
+      "assumptions_preserved": true,
+      "evidence_preserved": true,
+      "provenance_preserved": true,
+      "relationships_preserved": true,
+      "verification_history_preserved": true,
+      "usage_history_preserved": true,
+      "metabolism_history_preserved": true,
+      "historical_value_preserved": true,
+      "deprecation_implies_content_deletion": false,
+      "deprecation_implies_universal_falsity": false
+    },
+    "dependency_propagation_policy": {
+      "require_exact_record_dependency_resolution": true,
+      "mandatory_runtime_dependency_requires_current_eligibility": true,
+      "dependent_assets_require_reassessment": true,
+      "propagation_population_materialized": false,
+      "affected_dependent_record_ids": [],
+      "affected_dependent_count": null,
+      "allow_delayed_propagation_to_authorize_reuse": false,
+      "allow_implicit_successor_substitution": false,
+      "derived_from_implies_automatic_runtime_block": false,
+      "preserve_historical_lineage": true
+    },
+    "recovery_contract": {
+      "allow_direct_deprecated_to_active": false,
+      "allow_authorized_transition_to_stale": true,
+      "allow_authorized_transition_to_dormant": true,
+      "allow_authorized_archival": true,
+      "require_current_reevaluation_before_activation": true,
+      "require_current_standard_certificate_for_activation": true,
+      "require_empirical_basis_for_operational_activation": true,
+      "require_review_completion": true,
+      "require_exact_restriction_resolution": true,
+      "require_authorized_restriction_release": true,
+      "require_separate_activation_event": true,
+      "require_state_revision_increment": true,
+      "require_atomic_projection_update": true,
+      "allow_historical_score_only_reactivation": false,
+      "allow_finalized_content_overwrite": false,
+      "allow_automatic_obsolete_transition": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "DEPRECATED-T001",
+        "description": "Current validity falls below the reference deprecation threshold.",
+        "input": {
+          "verification_quality_score": 0.842,
+          "context_compatibility": 0.65,
+          "score_comparability_established": true
+        },
+        "expected": {
+          "current_validity_score": 0.5473,
+          "deprecation_candidate": true,
+          "automatic_state_transition_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T002",
+        "description": "Current validity equals the reference deprecation threshold.",
+        "input": {
+          "current_validity_score": 0.6
+        },
+        "expected": {
+          "below_deprecation_threshold": false,
+          "reference_maintenance_candidate": "review"
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T003",
+        "description": "Current validity remains unknown.",
+        "input": {
+          "verification_quality_score": 0.842,
+          "context_compatibility": null
+        },
+        "expected": {
+          "current_validity_score": null,
+          "numeric_deprecation_threshold_satisfied": false,
+          "unknown_score_treated_as_zero": false,
+          "further_review_required": true
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T004",
+        "description": "An authorized stale asset is moved into deprecation.",
+        "input": {
+          "previous_metabolic_status": "stale",
+          "new_metabolic_status": "deprecated",
+          "previous_validation_status": "review",
+          "new_validation_status": "review",
+          "deprecation_authorized": true,
+          "supporting_assessment_available": true
+        },
+        "expected": {
+          "transition_allowed": true,
+          "state_revision_increment": 1,
+          "content_version_changed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T005",
+        "description": "A deprecated asset retains normal reuse permission configuration.",
+        "input": {
+          "metabolic_status": "deprecated",
+          "normal_reuse_permission": true
+        },
+        "expected": {
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T006",
+        "description": "Partial reuse is requested to bypass deprecation.",
+        "input": {
+          "metabolic_status": "deprecated",
+          "partial_reuse_permission": true,
+          "requested_components": [1, 2, 3, 4]
+        },
+        "expected": {
+          "partial_reuse_eligible": false,
+          "deprecation_bypass_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T007",
+        "description": "A deprecated reasoning asset is discovered through historical search.",
+        "input": {
+          "metabolic_status": "deprecated",
+          "requested_purpose": "historical-discovery"
+        },
+        "expected": {
+          "historical_discovery_allowed": true,
+          "current_reuse_authorized": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T008",
+        "description": "A proposed replacement has not been verified.",
+        "input": {
+          "replacement_available": true,
+          "replacement_verified": false
+        },
+        "expected": {
+          "replacement_operational_reuse_allowed": false,
+          "automatic_substitution_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T009",
+        "description": "A dependent asset references the deprecated record as a mandatory runtime dependency.",
+        "input": {
+          "relation": "depends_on",
+          "dependency_required": true,
+          "target_metabolic_status": "deprecated"
+        },
+        "expected": {
+          "dependency_ready": false,
+          "dependent_normal_reuse_eligible": false,
+          "dependency_reassessment_required": true
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T010",
+        "description": "A descendant references the deprecated record only as a derivation ancestor.",
+        "input": {
+          "relation": "derived_from",
+          "target_metabolic_status": "deprecated"
+        },
+        "expected": {
+          "automatic_runtime_block": false,
+          "lineage_preserved": true,
+          "descendant_eligibility_requires_independent_evaluation": true
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T011",
+        "description": "Low current validity is incorrectly treated as confirmed universal invalidity.",
+        "input": {
+          "current_validity_score": 0.5473,
+          "full_scope_invalidation_confirmed": false
+        },
+        "expected": {
+          "semantic_invalidity_established": false,
+          "automatic_obsolete_transition_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T012",
+        "description": "A critical falsification is hypothetically confirmed after deprecation.",
+        "input": {
+          "metabolic_status": "deprecated",
+          "critical_falsification_confirmed": true,
+          "assumed_finding_basis": "empirical"
+        },
+        "expected": {
+          "protective_action_required_if_verified": true,
+          "priority_class_if_verified": "P0",
+          "deprecation_exempts_protection": false,
+          "fixture_establishes_real_critical_finding": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T013",
+        "description": "A deprecated asset requests direct activation.",
+        "input": {
+          "previous_metabolic_status": "deprecated",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T014",
+        "description": "A deprecated asset is selected for authorized reevaluation.",
+        "input": {
+          "previous_metabolic_status": "deprecated",
+          "new_metabolic_status": "stale",
+          "reevaluation_authorized": true
+        },
+        "expected": {
+          "transition_allowed": true,
+          "normal_reuse_eligible": false,
+          "existing_restrictions_preserved": true
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T015",
+        "description": "A substantive correction is proposed for a finalized deprecated asset.",
+        "input": {
+          "content_finalized": true,
+          "substantive_content_change": true
+        },
+        "expected": {
+          "direct_content_update_allowed": false,
+          "new_record_required": true,
+          "new_content_version_required": true
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T016",
+        "description": "Deprecation is used to silently release an existing restriction.",
+        "input": {
+          "deprecation_transition": true,
+          "restriction_open": true,
+          "authorized_restriction_release": false
+        },
+        "expected": {
+          "restriction_preserved": true,
+          "automatic_restriction_release_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T017",
+        "description": "A deprecated asset is selected for authorized archival.",
+        "input": {
+          "previous_metabolic_status": "deprecated",
+          "new_metabolic_status": "archived",
+          "archival_authorized": true
+        },
+        "expected": {
+          "transition_allowed": true,
+          "content_preserved": true,
+          "automatic_deletion_allowed": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T018",
+        "description": "A simulation score is submitted as an empirical validity assessment.",
+        "input": {
+          "evaluation_basis": "simulation",
+          "requested_environment": "operational"
+        },
+        "expected": {
+          "empirical_validity_established": false,
+          "operational_transition_authorized": false
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T019",
+        "description": "A deprecation transition uses a stale state revision.",
+        "input": {
+          "current_state_revision": 8,
+          "requested_previous_state_revision": 7,
+          "identical_event_retry": false
+        },
+        "expected": {
+          "transition_allowed": false,
+          "state_conflict_detected": true
+        }
+      },
+      {
+        "test_id": "DEPRECATED-T020",
+        "description": "A better replacement is discovered while the original asset remains historically valuable.",
+        "input": {
+          "replacement_verified": true,
+          "replacement_superiority_established": true,
+          "original_historical_value": true
+        },
+        "expected": {
+          "replacement_selection_candidate": true,
+          "original_asset_deletion_allowed": false,
+          "original_lineage_preserved": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "lifecycle_snapshot_consistency": "pass",
+      "certificate_reference_resolution_required": true,
+      "validation_event_reference_resolution_required": true,
+      "restriction_event_reference_resolution_required": true,
+      "event_history_resolution_required": true,
+      "score_arithmetic": "pass",
+      "hypothetical_deprecated_state_valid": true,
+      "historical_verification_preserved": true,
+      "deprecation_candidate": true,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "replacement_operationally_verified": false,
+      "critical_falsification_established": false,
+      "full_scope_invalidation_established": false,
+      "direct_activation_allowed": false,
+      "automatic_deletion_allowed": false,
+      "empirical_verification_established": false,
+      "operational_database_admission_allowed": false
+    }
+  }
+}
