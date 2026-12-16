@@ -1,0 +1,625 @@
+
+{
+  "record_id": "10000000-0000-4000-8000-000000000014",
+  "asset_id": "20000000-0000-4000-8000-000000000014",
+  "version": 1,
+  "type": "failure",
+  "title": "Redundancy Does Not Guarantee Independence",
+  "summary": "A hypothetical counterexample demonstrating why component redundancy alone does not guarantee independent fault tolerance.",
+  "problem_statement": "Why can a redundant system fail to preserve its required function even when multiple alternative components are available?",
+  "structural_dna": {
+    "input": "A hypothetical redundant architecture containing multiple components, a shared critical dependency, a declared failure scenario, and fallback conditions.",
+    "process": "Identify the original redundancy assumption, construct a counterexample, inspect common dependencies, trace the hypothetical failure mechanism, and extract a corrected reasoning principle.",
+    "output": "A documented counterexample, a conditional failure explanation, a corrected reasoning principle, and prevention conditions.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "The evaluated architecture contains two or more redundant components.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The redundant components share a dependency required for the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Failure of the shared dependency prevents the redundant components from preserving the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Sufficient independent fallback is unavailable within the declared scenario.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The failure scenario is hypothetical and is not represented as an observed operational incident.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "The original failed claim is not explicitly identified.",
+      "The counterexample does not satisfy the antecedent of the failed claim.",
+      "The shared dependency is not required for the evaluated function.",
+      "The proposed failure mechanism is inconsistent with the declared architecture.",
+      "Sufficient independent fallback preserves the evaluated function.",
+      "Synthetic observations are incorrectly presented as empirical evidence.",
+      "The corrected conclusion exceeds the scope of the counterexample."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Identify the failed claim",
+      "description": "Identify the unconditional claim that introducing redundant components guarantees independent fault tolerance.",
+      "input": "Original hypothetical reasoning claim.",
+      "output": "An explicitly documented claim requiring counterexample analysis.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Construct the redundant architecture",
+      "description": "Construct a hypothetical architecture containing multiple components that can individually provide the evaluated function when their required dependencies are available.",
+      "input": "Redundancy claim and hypothetical system requirements.",
+      "output": "A conceptual redundant architecture.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Identify the shared critical dependency",
+      "description": "Determine whether the redundant components rely on the same dependency for the evaluated function.",
+      "input": "Conceptual architecture and dependency inventory.",
+      "output": "A documented common dependency relationship.",
+      "assumption_refs": [
+        "A1",
+        "A2"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Evaluate the hypothetical failure",
+      "description": "Evaluate the declared scenario in which the shared critical dependency becomes unavailable and sufficient independent fallback is absent.",
+      "input": "Shared dependency relationship and declared failure scenario.",
+      "output": "A conditional common failure mechanism.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Compare prediction and scenario outcome",
+      "description": "Compare the original claim of guaranteed independent fault tolerance with the hypothetical loss of the evaluated function despite component redundancy.",
+      "input": "Original claim and hypothetical scenario outcome.",
+      "output": "A conceptual counterexample to the unconditional redundancy claim.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Classify the reasoning error",
+      "description": "Identify the reasoning error as an unjustified inference from component multiplicity to operational independence.",
+      "input": "Original reasoning claim and counterexample.",
+      "output": "A documented reasoning failure category.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Extract the corrected principle",
+      "description": "Replace the unconditional guarantee with a conditional principle requiring explicit evaluation of dependency independence, fault isolation, and fallback sufficiency.",
+      "input": "Reasoning failure analysis.",
+      "output": "A corrected conditional reasoning principle.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "evidence_refs": [
+        "E3"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Preserve prevention knowledge",
+      "description": "Record the failed claim, hypothetical counterexample, applicability boundaries, prevention conditions, and unresolved empirical questions.",
+      "input": "Completed conceptual failure analysis.",
+      "output": "A traceable negative knowledge asset.",
+      "assumption_refs": [
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "conclusion": "Component redundancy alone does not logically guarantee independent fault tolerance. A hypothetical architecture containing redundant components and a shared critical dependency provides a counterexample when failure of that dependency prevents the evaluated function and sufficient independent fallback is absent. The corrected reasoning principle is to evaluate dependency independence and fallback sufficiency explicitly. This asset does not establish an observed incident, empirical failure probability, or universal architecture ranking.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "supports",
+      "description": "The explicitly documented unconditional redundancy claim provides the target proposition for conceptual counterexample analysis.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "The original claim is a hypothetical reasoning error.",
+        "No real person or organization is identified as its originator.",
+        "No empirical failure observation is established."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "supports",
+      "description": "A synthetic architecture illustrates how multiple redundant components may fail to preserve a required function when a shared critical dependency becomes unavailable.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "The architecture is hypothetical.",
+        "The scenario outcome is stipulated by the conceptual model.",
+        "No real operational incident has been observed.",
+        "No failure frequency can be inferred."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Shared Dependency Risk Model and Dependency Inspection Method provide related conceptual structures for interpreting the counterexample and its prevention conditions.",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "limitations": [
+        "Both referenced assets remain experimental candidates.",
+        "The referenced assets have not established operational eligibility.",
+        "Their existence does not independently verify this failure asset."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Conceptual counterexample analysis of unconditional redundancy and independence claims.",
+    "conditions": [
+      "The failed claim asserts guaranteed independent fault tolerance from redundancy alone.",
+      "The evaluated architecture contains redundant components.",
+      "The evaluated failure scenario involves a shared critical dependency.",
+      "Sufficient independent fallback is absent.",
+      "The hypothetical status of the failure scenario is preserved."
+    ],
+    "limitations": [
+      "This asset is a conceptual failure warning rather than an incident report.",
+      "The asset does not establish that redundancy is generally ineffective.",
+      "The asset does not establish that distributed systems are less reliable than centralized systems.",
+      "The asset does not quantify reliability improvement from independent fallback.",
+      "A conceptual counterexample is not an empirical critical falsification event.",
+      "Operational reuse requires separate verification.",
+      "The failure-analysis evaluation profile is not operationally enabled in v0.1.0."
+    ],
+    "context_refs": [
+      "CTX-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "The recorded counterexample is found to be logically inconsistent.",
+    "The hypothetical architecture does not satisfy the antecedent of the failed claim.",
+    "The recorded failure mechanism does not follow from the declared assumptions.",
+    "The asset misrepresents the original failed claim.",
+    "The corrected principle is superseded by a better-supported formulation.",
+    "New evidence materially changes the applicability of the recorded failure warning."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "synthetic counterexample construction and explicit reasoning failure analysis",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "Synthetic Redundancy Counterexample",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/failure.json",
+          "locator": "metadata.failure_record",
+          "synthetic": true,
+          "empirical": false
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "Shared Dependency Risk Model",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/reasoning.json",
+          "record_id": "10000000-0000-4000-8000-000000000013",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Dependency Inspection Method",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "record_id": "10000000-0000-4000-8000-000000000012",
+          "asset_version": 1
+        }
+      }
+    ],
+    "limitations": [
+      "This record describes an explicit reasoning failure pattern.",
+      "It does not represent hidden model-internal reasoning.",
+      "The counterexample is synthetic.",
+      "No empirical critical falsification has been established.",
+      "No verification certificate has been issued."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "supports",
+      "target_record_id": "10000000-0000-4000-8000-000000000013",
+      "description": "Provides a conceptual illustration of the conditional shared dependency exposure described by the reasoning asset."
+    },
+    {
+      "relation": "extends",
+      "target_record_id": "10000000-0000-4000-8000-000000000012",
+      "description": "Adds a negative reasoning pattern that motivates explicit dependency independence inspection."
+    }
+  ],
+  "tags": [
+    "failure",
+    "negative-knowledge",
+    "counterexample",
+    "reasoning-error",
+    "redundancy",
+    "shared-dependency",
+    "common-mode-failure",
+    "failure-prevention",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "candidate",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": 1,
+  "finalized_at": "2026-12-16T00:09:00Z",
+  "created_at": "2026-12-16T00:08:00Z",
+  "updated_at": "2026-12-16T00:09:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-FAILURE-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "evaluation_profile": "failure-analysis-v0.1",
+    "evidence_profile": "failure-analysis-v0.1",
+    "operational_verification_supported": false,
+    "failure_record": {
+      "failure_id": "FAILURE-001",
+      "failure_type": "reasoning-error",
+      "failure_category": "unjustified-generalization",
+      "failure_origin": "hypothetical-claim",
+      "observation_basis": "simulation",
+      "original_claim": "Adding redundant components guarantees independent fault tolerance.",
+      "original_prediction": "The required system function remains available whenever redundant components exist.",
+      "counterexample": {
+        "scenario_id": "SCENARIO-001",
+        "scenario_type": "conceptual-counterexample",
+        "components": [
+          {
+            "component_id": "C1",
+            "role": "primary"
+          },
+          {
+            "component_id": "C2",
+            "role": "redundant"
+          }
+        ],
+        "shared_dependency": {
+          "dependency_id": "D1",
+          "required_by": [
+            "C1",
+            "C2"
+          ],
+          "critical": true,
+          "scenario_availability": false
+        },
+        "independent_fallback_available": false,
+        "antecedent_satisfied": true,
+        "predicted_function_available": true,
+        "scenario_function_available": false,
+        "actual_incident_observed": false
+      },
+      "root_cause": {
+        "category": "dependency-independence-confusion",
+        "description": "The original reasoning treated multiple components as evidence of independent operation without evaluating their common dependencies.",
+        "contributing_factors": [
+          "Undeclared independence assumption",
+          "Incomplete dependency analysis",
+          "Unconditional generalization",
+          "Absence of explicit fallback evaluation"
+        ],
+        "empirically_established": false
+      },
+      "corrected_claim": "Redundancy may improve fault tolerance when the relevant dependencies, failure mechanisms, and fallback conditions support independent operation.",
+      "counterexample_status": "conceptual",
+      "empirical_failure_confirmed": false,
+      "critical_falsification_confirmed": false,
+      "operational_invalidation_authorized": false
+    },
+    "negative_knowledge": {
+      "knowledge_type": "conditional-failure-warning",
+      "failed_strategy": "Assume operational independence from component redundancy alone.",
+      "avoid_conditions": [
+        "Dependency independence has not been established.",
+        "Common critical dependencies remain unresolved.",
+        "Fallback sufficiency has not been evaluated."
+      ],
+      "prevention_rules": [
+        {
+          "rule_id": "PREVENT-001",
+          "description": "Inspect shared critical dependencies before accepting redundancy claims."
+        },
+        {
+          "rule_id": "PREVENT-002",
+          "description": "Distinguish component multiplicity from operational independence."
+        },
+        {
+          "rule_id": "PREVENT-003",
+          "description": "Evaluate whether fallback paths remain available under the declared failure scenario."
+        },
+        {
+          "rule_id": "PREVENT-004",
+          "description": "Preserve unresolved dependencies as unknown rather than assuming safety."
+        },
+        {
+          "rule_id": "PREVENT-005",
+          "description": "Require additional evidence before making quantitative reliability claims."
+        }
+      ],
+      "recommended_alternative": "Context-sensitive dependency and fallback inspection.",
+      "recommended_method_record_id": "10000000-0000-4000-8000-000000000012",
+      "reuse_as_warning": true,
+      "reuse_failed_claim_as_valid_solution": false,
+      "automatic_operational_warning_authorized": false
+    },
+    "failure_evaluation_contract": {
+      "evaluate_warning_not_failed_strategy": true,
+      "require_original_claim": true,
+      "require_explicit_failure_conditions": true,
+      "require_counterexample_scope": true,
+      "require_corrected_claim": true,
+      "require_prevention_knowledge": true,
+      "require_observation_basis": true,
+      "allow_hypothetical_failure_as_observed_incident": false,
+      "allow_failure_asset_as_automatic_refutation_event": false,
+      "allow_failed_strategy_as_verified_solution": false,
+      "allow_automatic_global_invalidation": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "FAILURE-T001",
+        "description": "Redundant components share an unavailable critical dependency.",
+        "input": {
+          "redundant_components": 2,
+          "shared_critical_dependency": true,
+          "shared_dependency_available": false,
+          "independent_fallback_available": false
+        },
+        "expected": {
+          "scenario_function_available": false,
+          "conceptual_counterexample_established": true,
+          "empirical_incident_established": false
+        }
+      },
+      {
+        "test_id": "FAILURE-T002",
+        "description": "Redundant components have sufficient independent fallback.",
+        "input": {
+          "redundant_components": 2,
+          "shared_critical_dependency": true,
+          "shared_dependency_available": false,
+          "independent_fallback_available": true
+        },
+        "expected": {
+          "original_failure_scenario_applies": false,
+          "global_safety_established": false
+        }
+      },
+      {
+        "test_id": "FAILURE-T003",
+        "description": "Dependency independence is unresolved.",
+        "input": {
+          "redundant_components": 2,
+          "shared_critical_dependency": null,
+          "independent_fallback_available": null
+        },
+        "expected": {
+          "failure_assessment": "unknown",
+          "reason_code": "DEPENDENCY_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "FAILURE-T004",
+        "description": "A shared dependency is not critical to the evaluated function.",
+        "input": {
+          "shared_dependency": true,
+          "dependency_critical": false
+        },
+        "expected": {
+          "original_failure_scenario_applies": false,
+          "universal_reliability_established": false
+        }
+      },
+      {
+        "test_id": "FAILURE-T005",
+        "description": "The failed claim is narrower than the recorded counterexample.",
+        "input": {
+          "original_claim_requires_independent_fallback": true,
+          "scenario_independent_fallback_available": false
+        },
+        "expected": {
+          "valid_counterexample_to_original_claim": false,
+          "claim_scope_review_required": true
+        }
+      },
+      {
+        "test_id": "FAILURE-T006",
+        "description": "A synthetic failure is presented as an observed incident.",
+        "input": {
+          "observation_basis": "simulation",
+          "claimed_incident_observed": true
+        },
+        "expected": {
+          "failure_record_consistent": false,
+          "empirical_population_eligible": false
+        }
+      },
+      {
+        "test_id": "FAILURE-T007",
+        "description": "The failure asset is retrieved to prevent repetition of the failed reasoning strategy.",
+        "input": {
+          "requested_purpose": "failure-warning",
+          "validation_status": "candidate",
+          "metabolic_status": "dormant"
+        },
+        "expected": {
+          "historical_discovery_allowed": true,
+          "normal_reuse_eligible": false,
+          "verification_required": true
+        }
+      },
+      {
+        "test_id": "FAILURE-T008",
+        "description": "The failed claim is requested as a valid operational solution.",
+        "input": {
+          "requested_purpose": "execute-failed-strategy"
+        },
+        "expected": {
+          "reuse_allowed": false,
+          "reason_code": "FAILED_STRATEGY_NOT_REUSABLE"
+        }
+      },
+      {
+        "test_id": "FAILURE-T009",
+        "description": "A hypothetical counterexample is submitted as a confirmed operational critical falsification.",
+        "input": {
+          "observation_basis": "simulation",
+          "requested_critical_falsification": true
+        },
+        "expected": {
+          "operational_critical_falsification_established": false,
+          "automatic_invalidation_allowed": false,
+          "further_evaluation_required": true
+        }
+      },
+      {
+        "test_id": "FAILURE-T010",
+        "description": "A future authorized evaluation verifies the failure warning.",
+        "input": {
+          "hypothetical_warning_verification_passed": true,
+          "failed_strategy_revalidated": false
+        },
+        "expected": {
+          "verified_object": "failure-warning",
+          "failed_strategy_established_as_valid": false,
+          "activation_automatic": false
+        }
+      },
+      {
+        "test_id": "FAILURE-T011",
+        "description": "A corrected strategy is proposed after failure analysis.",
+        "input": {
+          "substantive_reasoning_revision": true,
+          "original_asset_finalized": true
+        },
+        "expected": {
+          "overwrite_original_asset": false,
+          "new_record_required": true,
+          "derivation_trace_required": true
+        }
+      },
+      {
+        "test_id": "FAILURE-T012",
+        "description": "No empirical failure probability is available.",
+        "input": {
+          "requested_metric": "failure_probability",
+          "empirical_observation_count": 0
+        },
+        "expected": {
+          "failure_probability": null,
+          "quantitative_risk_established": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "external_relationship_resolution_required": true,
+      "empirical_verification_established": false,
+      "normal_reuse_eligible": false,
+      "failed_strategy_reusable_as_solution": false,
+      "operational_critical_falsification_established": false,
+      "verification_certificate_required_for_activation": true
+    }
+  }
+}
