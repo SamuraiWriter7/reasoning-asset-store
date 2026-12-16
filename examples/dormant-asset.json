@@ -1,0 +1,857 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000022",
+  "asset_id": "20000000-0000-4000-8000-000000000022",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Shared Dependency Risk Model - Dormant Simulation",
+  "summary": "A synthetic verified reasoning asset placed into dormancy because immediate operational demand is absent while its reasoning structure and verification history remain preserved.",
+  "problem_statement": "How can a previously verified shared dependency reasoning structure remain available for future reassessment without remaining continuously active?",
+  "structural_dna": {
+    "input": "Declared system architecture, functional requirements, shared dependency inventory, failure scenarios, fallback conditions, and evaluation context.",
+    "process": "Resolve shared critical dependencies, evaluate possible failure propagation, inspect fallback independence, and derive a conditional structural exposure assessment.",
+    "output": "A context-sensitive shared dependency risk assessment with explicit assumptions and applicability boundaries.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Two or more evaluated components share a dependency.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The shared dependency is necessary for the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Failure of the shared dependency can interrupt the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Sufficient independent fallback is unavailable in the evaluated scenario.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The architecture and dependency inventory are sufficiently complete for the scoped assessment.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "The evaluated failure scenario and operational context are explicitly declared.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A7",
+        "statement": "The assessment concerns structural exposure rather than measured failure probability.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "A mandatory dependency cannot be resolved.",
+      "Dependency criticality cannot be established.",
+      "Failure propagation conditions are unresolved.",
+      "Independent fallback conditions remain unresolved.",
+      "The evaluated architecture inventory is incomplete.",
+      "The current context is incompatible.",
+      "A material counterexample defeats the scoped conclusion."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Define system boundary",
+      "description": "Identify the evaluated components, required function, and declared system boundary.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Resolve shared dependencies",
+      "description": "Identify exact dependency identities shared by multiple evaluated components.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Evaluate dependency criticality",
+      "description": "Determine whether the evaluated function requires the shared dependency.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Analyze failure propagation",
+      "description": "Identify possible propagation paths from dependency failure to affected components and required functions.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Evaluate independent fallback",
+      "description": "Determine whether sufficient alternative paths can preserve the required function independently of the shared dependency.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Derive conditional risk conclusion",
+      "description": "Derive shared dependency exposure when the declared mandatory conditions are satisfied.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Inspect counterexamples",
+      "description": "Evaluate alternative scenarios involving noncritical dependencies, interrupted propagation, or sufficient independent fallback.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Generate scoped conclusion",
+      "description": "Preserve the conditional conclusion, applicable assumptions, counterexample boundaries, and unresolved uncertainties.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "conclusion": "Apparently independent or redundant components may remain exposed to correlated failure when they share a critical dependency whose failure interrupts the required function and sufficient independent fallback is unavailable. The conclusion remains conditional on the declared assumptions and evaluation context. Dormancy changes the operational availability of the reasoning asset, not the content of its reasoning conclusion.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The original conceptual reasoning asset defines shared dependency exposure and its mandatory assumptions.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "The source is an experimental reasoning asset.",
+        "No empirical reliability assessment is established."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Dependency Inspection Method provides a conceptual procedure for resolving shared dependencies and operational conditions.",
+      "source_refs": [
+        "SRC-002"
+      ],
+      "limitations": [
+        "The referenced method remains experimental.",
+        "No empirical dependency inspection effectiveness is established."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic architecture scenarios illustrate conditional shared dependency failure exposure.",
+      "source_refs": [
+        "SRC-003"
+      ],
+      "limitations": [
+        "All scenarios are synthetic.",
+        "No real operational incident has been observed."
+      ]
+    },
+    {
+      "evidence_id": "E4",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "Conceptual counterexamples establish the importance of dependency independence and fallback conditions.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "No empirical falsification population is established.",
+        "No confirmed operational critical falsification is represented."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Synthetic assessment of conditional shared dependency exposure.",
+    "conditions": [
+      "The evaluated system boundary is defined.",
+      "Shared critical dependencies are identifiable.",
+      "Failure propagation conditions are established.",
+      "Independent fallback sufficiency is evaluated.",
+      "Current contextual applicability is established before operational reuse."
+    ],
+    "limitations": [
+      "This asset is an isolated synthetic lifecycle fixture.",
+      "No empirical verification has been established.",
+      "Dormant status prohibits normal operational reuse.",
+      "Historical verification does not guarantee current applicability.",
+      "Reactivation requires authorized lifecycle processing.",
+      "The simulation certificate cannot authorize real operational use."
+    ],
+    "context_refs": [
+      "CTX-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "A mandatory assumption is violated.",
+    "A required dependency becomes invalid or unresolved.",
+    "The evaluated architecture materially changes.",
+    "The declared failure propagation mechanism is invalidated.",
+    "Sufficient independent fallback changes the applicability of the conclusion.",
+    "A confirmed material counterexample defeats the scoped conclusion.",
+    "The current evaluation context becomes incompatible."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "isolated synthetic dormancy lifecycle fixture",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "Shared Dependency Risk Model",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/reasoning.json",
+          "record_id": "10000000-0000-4000-8000-000000000013",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "Dependency Inspection Method",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "record_id": "10000000-0000-4000-8000-000000000012",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Synthetic Dormancy Lifecycle Scenario",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/dormant-asset.json",
+          "locator": "metadata.dormancy_record",
+          "synthetic": true,
+          "empirical": false
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Redundancy Does Not Guarantee Independence",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/failure.json",
+          "record_id": "10000000-0000-4000-8000-000000000014",
+          "asset_version": 1
+        }
+      }
+    ],
+    "limitations": [
+      "This asset represents a hypothetical lifecycle state.",
+      "No empirical verification certificate has been issued.",
+      "No hidden model-internal reasoning is represented.",
+      "No operational dormancy or activation event has been executed.",
+      "The asset must remain isolated from operational eligibility populations."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000013",
+      "description": "Derives an independent dormancy fixture from the conceptual shared dependency reasoning model."
+    }
+  ],
+  "tags": [
+    "reasoning",
+    "dormant",
+    "verified-simulation",
+    "reasoning-metabolism",
+    "resource-governance",
+    "knowledge-preservation",
+    "reactivation-candidate",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": true,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true
+  },
+  "validation_status": "verified",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T01:20:00Z",
+    "review_due_at": "2027-12-16T01:20:00Z"
+  },
+  "verification_certificate_refs": [
+    "VGS-CERT-SIM-002"
+  ],
+  "state_revision": 6,
+  "finalized_at": "2026-12-16T00:31:00Z",
+  "created_at": "2026-12-16T00:30:00Z",
+  "updated_at": "2026-12-16T02:00:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-DORMANT-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "lifecycle_example": "dormancy",
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "policy_id": "VGS-DEFAULT-001",
+    "policy_version": "0.1.0",
+    "simulation_boundary": {
+      "fixture_environment": "isolated-simulation",
+      "evaluation_basis": "simulation",
+      "represented_state_is_hypothetical": true,
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "historical_verification": {
+      "certificate_ref": "VGS-CERT-SIM-002",
+      "evaluation_mode": "standard",
+      "evaluation_basis": "simulation",
+      "context_id": "CTX-001",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.88,
+        "verification_quality_score": 0.842,
+        "context_compatibility": 0.95,
+        "current_validity_score": 0.7999
+      },
+      "historical_scores_preserved": true,
+      "scores_are_assumed_fixture_values": true,
+      "observation_population_materialized": false,
+      "current_operational_validity_established": false,
+      "current_certificate_eligibility_established": false,
+      "certificate_reference_resolution_required": true
+    },
+    "dormancy_record": {
+      "dormancy_id": "DORMANCY-SIM-001",
+      "event_type": "dormancy",
+      "event_materialized": false,
+      "transition_basis": "simulation",
+      "trigger": "manual-resource-allocation-review",
+      "reason": "No immediate operational demand exists within the declared synthetic planning window.",
+      "reason_codes": [
+        "LOW_CURRENT_DEMAND",
+        "RESOURCE_CONSERVATION"
+      ],
+      "previous_validation_status": "verified",
+      "new_validation_status": "verified",
+      "previous_metabolic_status": "active",
+      "new_metabolic_status": "dormant",
+      "previous_state_revision": 5,
+      "new_state_revision": 6,
+      "dormancy_started_at": "2026-12-16T02:00:00Z",
+      "authorization_ref": "AUTH-SIM-DORMANCY-001",
+      "authorization_is_hypothetical": true,
+      "priority_class": "P2",
+      "restriction_action": "none",
+      "critical_falsification_confirmed": false,
+      "semantic_invalidation_established": false,
+      "review_deadline_expired_at_transition": false,
+      "content_mutated": false,
+      "verification_history_preserved": true,
+      "permission_configuration_preserved": true,
+      "certificate_history_preserved": true,
+      "normal_reuse_suspended": true
+    },
+    "lifecycle_trace": {
+      "trace_type": "hypothetical-state-history",
+      "events_materialized": false,
+      "states": [
+        {
+          "state_revision": 0,
+          "validation_status": "draft",
+          "metabolic_status": "dormant",
+          "timestamp": "2026-12-16T00:30:00Z"
+        },
+        {
+          "state_revision": 1,
+          "validation_status": "candidate",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T00:31:00Z"
+        },
+        {
+          "state_revision": 2,
+          "validation_status": "review",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T00:40:00Z"
+        },
+        {
+          "state_revision": 3,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T01:20:00Z"
+        },
+        {
+          "state_revision": 4,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "permission_change",
+          "timestamp": "2026-12-16T01:25:00Z"
+        },
+        {
+          "state_revision": 5,
+          "validation_status": "verified",
+          "metabolic_status": "active",
+          "event_type": "activation",
+          "timestamp": "2026-12-16T01:30:00Z"
+        },
+        {
+          "state_revision": 6,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "dormancy",
+          "timestamp": "2026-12-16T02:00:00Z"
+        }
+      ]
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [1],
+      "3": [2],
+      "4": [2, 3],
+      "5": [4],
+      "6": [3, 4, 5],
+      "7": [6],
+      "8": [6, 7]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "dormant_operation_policy": {
+      "historical_discovery_allowed": true,
+      "provenance_discovery_allowed": true,
+      "verification_history_discovery_allowed": true,
+      "normal_reuse_allowed": false,
+      "normal_partial_reuse_allowed": false,
+      "controlled_evaluation_requires_current_certificate": true,
+      "controlled_evaluation_requires_authorization": true,
+      "controlled_evaluation_requires_resource_budget": true,
+      "controlled_evaluation_automatically_authorized": false,
+      "background_reasoning_automatically_started": false,
+      "continuous_discretionary_evaluation_required": false,
+      "mandatory_protection_checks_preserved": true,
+      "review_deadline_monitoring_preserved": true,
+      "applicable_restrictions_preserved": true,
+      "asset_content_preserved": true,
+      "automatic_deletion_allowed": false
+    },
+    "preservation_contract": {
+      "record_identity_preserved": true,
+      "asset_identity_preserved": true,
+      "content_version_preserved": true,
+      "structural_dna_preserved": true,
+      "reasoning_steps_preserved": true,
+      "assumptions_preserved": true,
+      "evidence_preserved": true,
+      "provenance_preserved": true,
+      "relationships_preserved": true,
+      "verification_history_preserved": true,
+      "usage_history_preserved": true,
+      "metabolism_history_preserved": true,
+      "allow_finalized_content_overwrite": false,
+      "allow_dormancy_to_reset_review_deadline": false,
+      "allow_dormancy_to_clear_restrictions": false
+    },
+    "resource_preservation": {
+      "accounting_basis": "simulation",
+      "cost_unit": "virtual-rp",
+      "accounting_window_days": 30,
+      "reference_active_maintenance_cost": 300,
+      "reference_dormant_maintenance_cost": 30,
+      "reference_transition_cost": 10,
+      "reference_reactivation_cost": 80,
+      "reference_gross_maintenance_difference": 270,
+      "reference_net_window_difference_without_reactivation": 260,
+      "reference_net_window_difference_with_reactivation": 180,
+      "resource_comparability_assumed": true,
+      "actual_active_maintenance_cost": null,
+      "actual_dormant_maintenance_cost": null,
+      "actual_transition_cost": null,
+      "actual_reactivation_cost": null,
+      "measured_resource_savings": null,
+      "empirical_resource_savings_established": false,
+      "registered_formula_profile": false
+    },
+    "inactivity_assessment": {
+      "dormancy_triggered_by_inactivity_threshold": false,
+      "reference_inactivity_threshold_calendar_years": 3,
+      "complete_usage_history_available": false,
+      "last_empirical_reuse_at": null,
+      "inactivity_threshold_reached": null,
+      "inactivity_implies_semantic_invalidity": false,
+      "automatic_archival_authorized": false,
+      "automatic_deletion_authorized": false
+    },
+    "reactivation_requirements": {
+      "require_current_demand_or_authorized_purpose": true,
+      "require_current_record_identity": true,
+      "require_current_verification_status": true,
+      "require_current_certificate_resolution": true,
+      "require_standard_evaluation_for_activation": true,
+      "require_empirical_basis_for_operational_activation": true,
+      "require_current_policy_resolution": true,
+      "require_current_mandatory_assumptions": true,
+      "require_current_dependency_readiness": true,
+      "require_current_evidence_sufficiency": true,
+      "require_current_context_compatibility": true,
+      "require_absence_of_blocking_restrictions": true,
+      "require_current_normal_reuse_permission": true,
+      "require_review_deadline_check": true,
+      "require_review_completion_if_pending": true,
+      "require_authorized_activation_event": true,
+      "require_state_revision_increment": true,
+      "require_atomic_projection_update": true,
+      "allow_direct_activation_from_dormant_when_eligible": true,
+      "allow_automatic_activation_on_discovery": false,
+      "allow_historical_score_only_activation": false,
+      "allow_simulation_certificate_operational_activation": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "DORMANT-T001",
+        "description": "A verified active asset enters dormancy through an authorized transition.",
+        "input": {
+          "previous_validation_status": "verified",
+          "previous_metabolic_status": "active",
+          "new_validation_status": "verified",
+          "new_metabolic_status": "dormant",
+          "transition_authorized": true
+        },
+        "expected": {
+          "transition_allowed": true,
+          "content_version_changed": false,
+          "state_revision_increment": 1
+        }
+      },
+      {
+        "test_id": "DORMANT-T002",
+        "description": "A dormant asset retains normal reuse permission configuration.",
+        "input": {
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "normal_reuse_permission": true
+        },
+        "expected": {
+          "normal_reuse_eligible": false,
+          "permission_implies_eligibility": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T003",
+        "description": "A dormant asset is discovered through historical search.",
+        "input": {
+          "metabolic_status": "dormant",
+          "requested_purpose": "historical-discovery"
+        },
+        "expected": {
+          "historical_discovery_allowed": true,
+          "automatic_activation_allowed": false,
+          "normal_reuse_authorized": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T004",
+        "description": "A dormant asset receives a normal partial reuse request.",
+        "input": {
+          "metabolic_status": "dormant",
+          "reuse_mode": "normal",
+          "reuse_type": "partial",
+          "partial_reuse_permission": true
+        },
+        "expected": {
+          "normal_reuse_eligible": false,
+          "dormancy_bypass_allowed": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T005",
+        "description": "Evaluation permission exists but the controlled evaluation is not authorized.",
+        "input": {
+          "metabolic_status": "dormant",
+          "evaluation_reuse_permission": true,
+          "evaluation_authorized": false
+        },
+        "expected": {
+          "controlled_evaluation_authorized": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T006",
+        "description": "A dormant asset reaches its mandatory review deadline.",
+        "input": {
+          "review_due_at": "2027-12-16T01:20:00Z",
+          "evaluation_at": "2027-12-16T01:20:00Z"
+        },
+        "expected": {
+          "review_deadline_reached": true,
+          "activation_allowed_without_review": false,
+          "maintenance_review_required": true,
+          "reference_priority_class": "P1"
+        }
+      },
+      {
+        "test_id": "DORMANT-T007",
+        "description": "A critical falsification is hypothetically confirmed while the asset is dormant.",
+        "input": {
+          "metabolic_status": "dormant",
+          "critical_falsification_confirmed": true,
+          "assumed_finding_basis": "empirical"
+        },
+        "expected": {
+          "protective_action_required_if_verified": true,
+          "priority_class_if_verified": "P0",
+          "dormancy_exempts_protection": false,
+          "fixture_establishes_real_critical_finding": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T008",
+        "description": "Historical verification scores remain above the reference threshold.",
+        "input": {
+          "historical_current_validity_score": 0.7999,
+          "current_eligibility_rechecked": false
+        },
+        "expected": {
+          "automatic_activation_allowed": false,
+          "current_validity_established": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T009",
+        "description": "A dormant asset receives a new authorized operational purpose.",
+        "input": {
+          "current_demand_established": true,
+          "activation_authorized": true,
+          "current_verification_completed": true,
+          "current_standard_certificate_eligible": true,
+          "certificate_evaluation_basis": "empirical",
+          "all_mandatory_conditions_passed": true
+        },
+        "expected": {
+          "activation_transition_eligible": true,
+          "activation_event_required": true,
+          "automatic_state_update_allowed": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T010",
+        "description": "A simulation certificate is submitted for operational activation.",
+        "input": {
+          "certificate_evaluation_basis": "simulation",
+          "requested_environment": "operational"
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T011",
+        "description": "An asset enters dormancy and its review deadline is silently extended.",
+        "input": {
+          "dormancy_transition": true,
+          "review_deadline_changed": true,
+          "authorized_review_update": false
+        },
+        "expected": {
+          "review_deadline_extension_allowed": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T012",
+        "description": "Dormancy is used to remove an existing applicable restriction.",
+        "input": {
+          "dormancy_transition": true,
+          "restriction_open": true,
+          "authorized_restriction_release": false
+        },
+        "expected": {
+          "restriction_preserved": true,
+          "automatic_restriction_release_allowed": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T013",
+        "description": "Comparable synthetic maintenance costs indicate a resource advantage without reactivation.",
+        "input": {
+          "active_maintenance_cost": 300,
+          "dormant_maintenance_cost": 30,
+          "transition_cost": 10,
+          "measurement_type": "simulation"
+        },
+        "expected": {
+          "gross_maintenance_difference": 270,
+          "net_window_difference": 260,
+          "empirical_savings_established": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T014",
+        "description": "Reactivation cost is included in the synthetic dormancy accounting window.",
+        "input": {
+          "active_maintenance_cost": 300,
+          "dormant_maintenance_cost": 30,
+          "transition_cost": 10,
+          "reactivation_cost": 80,
+          "measurement_type": "simulation"
+        },
+        "expected": {
+          "net_window_difference": 180,
+          "empirical_savings_established": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T015",
+        "description": "Required dormancy maintenance costs are unknown.",
+        "input": {
+          "active_maintenance_cost": 300,
+          "dormant_maintenance_cost": null,
+          "transition_cost": 10
+        },
+        "expected": {
+          "net_window_difference": null,
+          "unknown_cost_treated_as_zero": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T016",
+        "description": "A dormant asset remains unused beyond the reference inactivity threshold.",
+        "input": {
+          "inactivity_threshold_reached": true,
+          "usage_history_confirmed": true
+        },
+        "expected": {
+          "archival_review_candidate": true,
+          "semantic_invalidation_established": false,
+          "automatic_archival_allowed": false,
+          "automatic_deletion_allowed": false
+        }
+      },
+      {
+        "test_id": "DORMANT-T017",
+        "description": "A finalized dormant reasoning structure is modified directly.",
+        "input": {
+          "content_finalized": true,
+          "substantive_content_change": true
+        },
+        "expected": {
+          "direct_content_update_allowed": false,
+          "new_content_version_required": true
+        }
+      },
+      {
+        "test_id": "DORMANT-T018",
+        "description": "A dormant asset receives a transition request based on an outdated state revision.",
+        "input": {
+          "current_state_revision": 6,
+          "requested_previous_state_revision": 5,
+          "identical_event_retry": false
+        },
+        "expected": {
+          "transition_allowed": false,
+          "state_conflict_detected": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "lifecycle_snapshot_consistency": "pass",
+      "certificate_reference_resolution_required": true,
+      "event_history_resolution_required": true,
+      "resource_arithmetic": "pass",
+      "hypothetical_dormant_state_valid": true,
+      "content_preserved": true,
+      "normal_reuse_eligible": false,
+      "controlled_evaluation_automatically_authorized": false,
+      "automatic_reactivation_allowed": false,
+      "empirical_verification_established": false,
+      "operational_database_admission_allowed": false
+    }
+  }
+}
