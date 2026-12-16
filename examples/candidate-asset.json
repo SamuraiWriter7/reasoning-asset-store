@@ -1,0 +1,668 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000020",
+  "asset_id": "20000000-0000-4000-8000-000000000020",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Conditional Reasoning Reuse Efficiency Model",
+  "summary": "A candidate reasoning model proposing that verified reasoning reuse may reduce resource consumption when retrieval, verification, adaptation, and execution costs remain below comparable new reasoning costs.",
+  "problem_statement": "Under what conditions can reasoning asset reuse reduce total per-task reasoning resource consumption without sacrificing required output quality?",
+  "structural_dna": {
+    "input": "A documented reasoning asset, current task requirements, comparable baseline resource measurements, reuse resource measurements, and evaluation context.",
+    "process": "Inspect reasoning reuse eligibility, establish comparable task conditions, calculate total reuse costs, compare them with new reasoning costs, and preserve unresolved lifecycle costs.",
+    "output": "A conditional resource efficiency assessment with explicit applicability boundaries and unresolved verification requirements.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "The baseline and reuse approaches address equivalent task requirements.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "Both approaches satisfy compatible output quality criteria.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Resource measurements use compatible units and accounting boundaries.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Reuse costs include discovery, verification, adaptation, execution, and output evaluation.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "Operational reuse requires current verification and applicable permissions.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "Unknown resource costs must not be treated as zero.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "Baseline resource consumption is unknown.",
+      "Actual reuse resource consumption is unknown.",
+      "Output quality is not comparable.",
+      "Measurement units or accounting boundaries are incompatible.",
+      "Required verification conditions are unresolved.",
+      "Reuse costs omit mandatory processing operations.",
+      "Synthetic measurements are presented as empirical observations."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Resolve comparison task",
+      "description": "Define the reasoning task, expected output, required quality, and evaluation context.",
+      "input": "Current reasoning question and task requirements.",
+      "output": "A scoped comparison task.",
+      "assumption_refs": [
+        "A1",
+        "A2"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Inspect reuse eligibility",
+      "description": "Determine whether the referenced reasoning asset satisfies current verification, permission, applicability, dependency, and restriction requirements.",
+      "input": "Reasoning asset and current evaluation context.",
+      "output": "A reuse eligibility assessment.",
+      "assumption_refs": [
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Resolve resource measurements",
+      "description": "Identify baseline reasoning costs and complete per-task reuse costs without replacing unknown measurements with zero.",
+      "input": "Baseline and reuse accounting observations.",
+      "output": "A compatible measurement pair or an unresolved comparison.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Calculate resource difference",
+      "description": "Subtract actual reuse resource consumption from comparable baseline reasoning resource consumption when all required measurements are available.",
+      "input": "Comparable baseline and actual resource costs.",
+      "output": "A signed resource difference.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Preserve lifecycle accounting boundaries",
+      "description": "Distinguish per-task resource reduction from net lifecycle benefit and preserve unknown registration, initial verification, and maintenance costs.",
+      "input": "Per-task resource difference and available lifecycle accounting data.",
+      "output": "A scoped resource assessment with unresolved lifecycle costs.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Produce conditional conclusion",
+      "description": "Report that reasoning reuse may reduce per-task resource consumption under compatible and verified conditions, without claiming universal efficiency or established empirical savings.",
+      "input": "Eligibility assessment, resource comparison, and lifecycle limitations.",
+      "output": "A conditional reasoning reuse efficiency hypothesis.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "conclusion": "Reasoning asset reuse may reduce per-task reasoning resource consumption when reuse is currently eligible, task quality and accounting conditions are comparable, and total reuse costs are lower than new reasoning costs. This remains an experimental hypothesis until appropriate empirical observations establish its effectiveness. Net lifecycle benefit requires separate registration and maintenance accounting.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS resource accounting definition establishes the arithmetic relationship between baseline and actual resource consumption.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "An arithmetic definition does not establish empirical efficiency.",
+        "No measured resource reduction is available."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS Verification Gate and Reuse Protocol require current eligibility before operational reasoning reuse.",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "limitations": [
+        "These sources describe experimental protocol requirements.",
+        "Protocol compliance alone does not establish resource savings."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic resource comparison scenarios illustrate positive, zero, negative, and unresolved resource differences.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "All numerical examples are synthetic.",
+        "No empirical observation population has been established.",
+        "The examples do not satisfy the default empirical evidence requirements."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "reasoning-resource-accounting",
+    "scope": "Conditional comparison of per-task reasoning reuse costs and equivalent new reasoning costs.",
+    "conditions": [
+      "The evaluated reasoning task is explicitly defined.",
+      "Both approaches satisfy compatible quality requirements.",
+      "Resource accounting units and boundaries are compatible.",
+      "All mandatory reuse conditions are satisfied before execution.",
+      "Required resource observations are available."
+    ],
+    "limitations": [
+      "Empirical resource efficiency has not been established.",
+      "The hypothesis does not imply that reuse is always preferable.",
+      "Partial reuse requires additional component closure validation.",
+      "Lifecycle costs may exceed accumulated per-task savings.",
+      "Resource efficiency cannot override mandatory verification gates."
+    ],
+    "context_refs": [
+      "CTX-ACCOUNTING-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "The declared task comparison becomes incompatible.",
+    "Required resource accounting boundaries change.",
+    "A material counterexample defeats the scoped efficiency hypothesis.",
+    "The accounting model systematically omits mandatory reuse costs.",
+    "The asset becomes incompatible with current verification policy.",
+    "New evidence establishes that the proposed comparison procedure is unreliable."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "protocol-derived resource efficiency hypothesis with synthetic comparison scenarios",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Formula Profile Registry",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "registry/formula-profiles.json",
+          "registry_version": "0.1.0"
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "RAS Verification Gate Specification",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/verification-gate-v0.1.md"
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "RAS Reuse Protocol",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/reuse-protocol.md"
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Synthetic Resource Efficiency Scenarios",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/candidate-asset.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      }
+    ],
+    "limitations": [
+      "This asset describes an explicit reasoning hypothesis.",
+      "It does not represent hidden model-internal reasoning.",
+      "All supporting numerical scenarios are synthetic.",
+      "No empirical verification certificate has been issued."
+    ]
+  },
+  "relationships": [],
+  "tags": [
+    "candidate",
+    "reasoning",
+    "reasoning-reuse",
+    "resource-accounting",
+    "resource-efficiency",
+    "verification-pending",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "candidate",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": 1,
+  "finalized_at": "2026-12-16T00:21:00Z",
+  "created_at": "2026-12-16T00:20:00Z",
+  "updated_at": "2026-12-16T00:21:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-CANDIDATE-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "lifecycle_example": "candidate-admission",
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "policy_id": "VGS-DEFAULT-001",
+    "policy_version": "0.1.0",
+    "admission_record": {
+      "admission_status": "accepted-as-candidate",
+      "admission_is_hypothetical": true,
+      "previous_validation_status": "draft",
+      "new_validation_status": "candidate",
+      "previous_metabolic_status": "dormant",
+      "new_metabolic_status": "dormant",
+      "previous_state_revision": 0,
+      "new_state_revision": 1,
+      "content_finalized": true,
+      "content_mutation_allowed": false,
+      "operational_reuse_authorized": false,
+      "verification_completed": false
+    },
+    "verification_progress": {
+      "structural_validation": "pass",
+      "reproduction": "unknown",
+      "falsification": "unknown",
+      "evidence_review": "fail",
+      "usage_evaluation": "unknown",
+      "applicability_review": "unknown",
+      "final_verification_decision": "unknown",
+      "structural_validation_basis": "synthetic-reference-fixture",
+      "structural_validation_executed": false,
+      "critical_falsification_confirmed": null
+    },
+    "verification_snapshot": {
+      "evaluation_basis": "unknown",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "hard_gates": {
+        "structural_integrity": "pass",
+        "mandatory_assumptions": "unknown",
+        "required_dependencies": "unknown",
+        "reuse_permission": "fail",
+        "required_evidence": "fail",
+        "required_observations": "unknown",
+        "blocking_restriction": "unknown",
+        "critical_falsification": null,
+        "mandatory_review_pending": true
+      },
+      "scores": {
+        "reproducibility": null,
+        "falsification_resistance": null,
+        "evidence_quality": null,
+        "usage_reliability": null,
+        "verification_quality_score": null,
+        "context_compatibility": null,
+        "current_validity_score": null,
+        "bootstrap_verification_quality_score": null,
+        "bootstrap_current_validity_score": null
+      },
+      "observations": {
+        "reproduction_trials": null,
+        "successful_reproductions": null,
+        "falsification_trials": null,
+        "survived_falsification_trials": null,
+        "successful_usage": null,
+        "failed_usage": null,
+        "unknown_usage": null,
+        "rejected_usage": null
+      },
+      "certificate_issued": false,
+      "snapshot_is_certificate": false,
+      "snapshot_establishes_operational_eligibility": false
+    },
+    "verification_requirements": {
+      "reference_minimum_reproduction_trials": 10,
+      "reference_minimum_falsification_trials": 10,
+      "reference_minimum_known_full_usage_outcomes": 10,
+      "reference_minimum_reproducibility": 0.7,
+      "reference_minimum_current_validity": 0.75,
+      "require_empirical_observations": true,
+      "require_evidence_sufficiency": true,
+      "require_context_compatibility": true,
+      "require_dependency_resolution": true,
+      "require_current_permission": true,
+      "require_review_completion": true,
+      "require_verification_certificate": true,
+      "require_absence_of_blocking_restrictions": true,
+      "registry_is_authoritative": true
+    },
+    "bootstrap_assessment": {
+      "bootstrap_requested": false,
+      "bootstrap_eligible": false,
+      "known_usage_population_confirmed_empty": false,
+      "empirical_prerequisites_satisfied": false,
+      "bootstrap_certificate_issued": false,
+      "controlled_evaluation_authorized": false,
+      "normal_reuse_authorized": false,
+      "activation_authorized": false
+    },
+    "evaluation_plan": {
+      "plan_id": "RAS-EVAL-CANDIDATE-001",
+      "status": "proposed",
+      "authorization_granted": false,
+      "budget_approved": false,
+      "execution_started": false,
+      "objectives": [
+        "Establish comparable reasoning task populations.",
+        "Measure reproduction outcomes under declared conditions.",
+        "Inspect counterexamples and falsification results.",
+        "Evaluate evidence quality and sufficiency.",
+        "Resolve context compatibility.",
+        "Assess eligibility for bounded controlled reuse evaluation."
+      ],
+      "stop_conditions": [
+        "Evaluation authorization is absent.",
+        "Approved resource budget is exhausted.",
+        "Required comparison conditions cannot be established.",
+        "A material blocking finding is confirmed.",
+        "Required evidence remains insufficient.",
+        "The declared evaluation scope is exceeded."
+      ]
+    },
+    "lifecycle_contract": {
+      "current_validation_status": "candidate",
+      "current_metabolic_status": "dormant",
+      "next_validation_status": "review",
+      "next_transition_event_type": "validation_transition",
+      "next_transition_requires_authorization": true,
+      "allow_direct_candidate_to_verified": false,
+      "allow_direct_candidate_to_active": false,
+      "allow_candidate_to_draft": false,
+      "allow_finalized_content_overwrite": false,
+      "allow_automatic_verification": false,
+      "allow_automatic_activation": false,
+      "require_revision_increment": true,
+      "require_append_only_transition_event": true,
+      "require_atomic_projection_update": true
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "CANDIDATE-T001",
+        "description": "A structurally complete draft is admitted as a candidate.",
+        "input": {
+          "previous_validation_status": "draft",
+          "new_validation_status": "candidate",
+          "previous_metabolic_status": "dormant",
+          "new_metabolic_status": "dormant",
+          "structural_integrity": "pass",
+          "admission_authorized": true
+        },
+        "expected": {
+          "transition_allowed": true,
+          "content_finalized": true,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T002",
+        "description": "A structurally incomplete draft requests candidate admission.",
+        "input": {
+          "structural_integrity": "fail"
+        },
+        "expected": {
+          "candidate_admission_allowed": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T003",
+        "description": "A candidate asset requests direct activation.",
+        "input": {
+          "validation_status": "candidate",
+          "requested_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T004",
+        "description": "A candidate attempts to bypass verification review.",
+        "input": {
+          "previous_validation_status": "candidate",
+          "new_validation_status": "verified"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T005",
+        "description": "An authorized candidate enters verification review.",
+        "input": {
+          "previous_validation_status": "candidate",
+          "new_validation_status": "review",
+          "metabolic_status": "dormant",
+          "authorization_granted": true
+        },
+        "expected": {
+          "transition_allowed": true,
+          "normal_reuse_eligible": false,
+          "state_revision_increment": 1
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T006",
+        "description": "A candidate has no resolved empirical observations.",
+        "input": {
+          "reproducibility": null,
+          "falsification_resistance": null,
+          "evidence_quality": null,
+          "usage_reliability": null,
+          "context_compatibility": null
+        },
+        "expected": {
+          "verification_quality_score": null,
+          "current_validity_score": null,
+          "verification_established": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T007",
+        "description": "Conceptual evidence is insufficient for default empirical verification.",
+        "input": {
+          "evidence_level": "E0",
+          "empirical_evidence_available": false
+        },
+        "expected": {
+          "required_evidence": "fail",
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T008",
+        "description": "Evaluation permission exists without a current eligible certificate.",
+        "input": {
+          "evaluation_reuse_permission": true,
+          "eligible_certificate_available": false
+        },
+        "expected": {
+          "controlled_reuse_authorized": false,
+          "additional_verification_required": true
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T009",
+        "description": "Unknown usage history is incorrectly treated as an empty resolved population.",
+        "input": {
+          "known_usage_population_confirmed_empty": false,
+          "usage_history_available": false
+        },
+        "expected": {
+          "bootstrap_eligible": false,
+          "unknown_usage_count_replaced_with_zero": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T010",
+        "description": "A finalized candidate reasoning structure is edited in place.",
+        "input": {
+          "content_finalized": true,
+          "substantive_content_change": true
+        },
+        "expected": {
+          "overwrite_allowed": false,
+          "new_record_required": true,
+          "new_content_version_required": true
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T011",
+        "description": "Synthetic comparable resource measurements indicate reduced consumption.",
+        "input": {
+          "baseline_cost": 1000,
+          "actual_cost": 400,
+          "measurement_type": "simulation",
+          "measurements_comparable": true
+        },
+        "expected": {
+          "resource_difference": 600,
+          "resource_reduction_rate": 0.6,
+          "empirical_efficiency_established": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T012",
+        "description": "Verification and adaptation make reuse more expensive than new reasoning.",
+        "input": {
+          "baseline_cost": 1000,
+          "actual_cost": 1200,
+          "measurement_type": "simulation",
+          "measurements_comparable": true
+        },
+        "expected": {
+          "resource_difference": -200,
+          "resource_reduction_rate": -0.2,
+          "reuse_efficiency_advantage": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T013",
+        "description": "A required resource measurement is unknown.",
+        "input": {
+          "baseline_cost": 1000,
+          "actual_cost": null
+        },
+        "expected": {
+          "resource_difference": null,
+          "resource_reduction_rate": null
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T014",
+        "description": "A candidate is discovered by the maintenance queue.",
+        "input": {
+          "validation_status": "candidate",
+          "metabolic_status": "dormant",
+          "review_required": true
+        },
+        "expected": {
+          "maintenance_candidate": true,
+          "reference_priority_class": "P1",
+          "automatic_evaluation_started": false
+        }
+      },
+      {
+        "test_id": "CANDIDATE-T015",
+        "description": "A candidate admission event is submitted with a stale state revision.",
+        "input": {
+          "current_state_revision": 1,
+          "requested_previous_state_revision": 0,
+          "identical_event_retry": false
+        },
+        "expected": {
+          "transition_allowed": false,
+          "state_conflict_detected": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "lifecycle_consistency": "pass",
+      "candidate_storage_allowed": true,
+      "content_finalized": true,
+      "empirical_verification_established": false,
+      "normal_reuse_eligible": false,
+      "controlled_evaluation_authorized": false,
+      "bootstrap_eligible": false,
+      "activation_allowed": false,
+      "verification_certificate_required_for_activation": true
+    }
+  }
+}
