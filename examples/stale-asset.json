@@ -1,0 +1,1018 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000023",
+  "asset_id": "20000000-0000-4000-8000-000000000023",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Shared Dependency Risk Model - Stale Simulation",
+  "summary": "A synthetic previously verified reasoning asset requiring reevaluation after material changes in the evaluated architecture and fallback conditions.",
+  "problem_statement": "Under what conditions can apparently independent system components remain exposed to correlated failures through shared critical dependencies?",
+  "structural_dna": {
+    "input": "Declared system architecture, functional requirements, shared dependency inventory, failure scenarios, fallback conditions, and evaluation context.",
+    "process": "Resolve shared dependencies, evaluate criticality, trace possible failure propagation, inspect fallback independence, and derive a conditional structural exposure assessment.",
+    "output": "A context-sensitive shared dependency risk assessment with explicit applicability boundaries.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Two or more evaluated components share a dependency.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The shared dependency is necessary for the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Failure of the shared dependency can interrupt the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Sufficient independent fallback is unavailable in the evaluated scenario.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The architecture and dependency inventory are sufficiently complete for the scoped assessment.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "The evaluated failure scenario and operational context are explicitly declared.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A7",
+        "statement": "The assessment concerns structural exposure rather than measured failure probability.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "A mandatory dependency cannot be resolved.",
+      "Dependency criticality cannot be established.",
+      "The declared failure propagation mechanism is invalid.",
+      "Independent fallback conditions remain unresolved.",
+      "The architecture inventory is incomplete or outdated.",
+      "The current evaluation context is incompatible.",
+      "A material counterexample defeats the scoped conclusion."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Define system boundary",
+      "description": "Identify the evaluated components, required function, system boundary, and evaluation context.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Resolve shared dependencies",
+      "description": "Identify exact dependency identities shared by multiple evaluated components.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Evaluate dependency criticality",
+      "description": "Determine whether the evaluated function requires the shared dependency.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Analyze failure propagation",
+      "description": "Identify possible propagation paths from the shared dependency failure to affected components and functions.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Evaluate independent fallback",
+      "description": "Determine whether sufficient alternative paths can preserve the required function independently of the shared dependency.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Derive conditional risk conclusion",
+      "description": "Derive shared dependency exposure only when all mandatory conditions supporting the conditional conclusion are satisfied.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Evaluate counterexamples",
+      "description": "Inspect alternative scenarios involving noncritical dependencies, interrupted propagation, or sufficient independent fallback.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Generate scoped conclusion",
+      "description": "Preserve the conditional conclusion, applicability boundaries, and unresolved conditions without inferring quantitative failure probability.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "conclusion": "Apparently independent or redundant components may remain exposed to correlated failure when they share a critical dependency whose failure interrupts the required function and sufficient independent fallback is unavailable. The conclusion applies only within the declared assumptions and evaluation context.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The conceptual Shared Dependency Risk Model defines the original reasoning structure and mandatory assumptions.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "The original model remains experimental.",
+        "No empirical reliability claim is established."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Dependency Inspection Method describes explicit dependency resolution and operational readiness inspection.",
+      "source_refs": [
+        "SRC-002"
+      ],
+      "limitations": [
+        "The referenced method has not undergone empirical verification.",
+        "Conceptual dependency inspection does not establish current system conditions."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic architecture scenarios illustrate conditional shared dependency exposure and fallback relationships.",
+      "source_refs": [
+        "SRC-003"
+      ],
+      "limitations": [
+        "All scenarios are hypothetical.",
+        "No measured failure probability is available.",
+        "The observations do not establish current operational applicability."
+      ]
+    },
+    {
+      "evidence_id": "E4",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "Conceptual counterexamples illustrate why changes in dependency and fallback conditions require applicability review.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "No empirical falsification population is established.",
+        "A changed assumption does not automatically invalidate the conditional reasoning structure."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Conditional structural assessment of correlated failure exposure caused by shared critical dependencies.",
+    "conditions": [
+      "The evaluated system boundary is explicitly defined.",
+      "Relevant shared dependencies are identifiable.",
+      "Dependency criticality is established.",
+      "Failure propagation conditions are resolved.",
+      "Independent fallback sufficiency is evaluated.",
+      "The current architecture remains compatible with the verified evaluation context."
+    ],
+    "limitations": [
+      "This asset is an isolated synthetic lifecycle fixture.",
+      "No empirical verification is established.",
+      "The reasoning model does not calculate failure probability.",
+      "Historical applicability does not establish current applicability.",
+      "Changes in architecture require separate contextual evaluation.",
+      "The simulation certificate cannot authorize operational reuse."
+    ],
+    "context_refs": [
+      "CTX-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "A mandatory assumption is violated.",
+    "The evaluated architecture materially changes.",
+    "A required dependency becomes invalid or unresolved.",
+    "The declared failure propagation mechanism is invalidated.",
+    "Sufficient independent fallback changes the applicability of the conclusion.",
+    "A material counterexample defeats the conclusion while its mandatory assumptions remain satisfied.",
+    "The evaluation context becomes incompatible."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "isolated synthetic lifecycle fixture for contextual drift and reevaluation testing",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "Shared Dependency Risk Model",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/reasoning.json",
+          "record_id": "10000000-0000-4000-8000-000000000013",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "Dependency Inspection Method",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "record_id": "10000000-0000-4000-8000-000000000012",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Synthetic Architecture Evaluation Scenario",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/stale-asset.json",
+          "locator": "metadata.drift_assessment",
+          "synthetic": true,
+          "empirical": false
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Redundancy Does Not Guarantee Independence",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/failure.json",
+          "record_id": "10000000-0000-4000-8000-000000000014",
+          "asset_version": 1
+        }
+      }
+    ],
+    "limitations": [
+      "This record represents a hypothetical lifecycle state.",
+      "The represented environmental change is synthetic.",
+      "No empirical verification certificate has been issued.",
+      "No hidden model-internal reasoning is represented.",
+      "No operational drift or invalidation event has been executed."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000013",
+      "description": "Derives an independent stale-state fixture from the conceptual shared dependency reasoning model."
+    }
+  ],
+  "tags": [
+    "reasoning",
+    "stale",
+    "context-drift",
+    "reevaluation-required",
+    "reasoning-metabolism",
+    "historical-verification",
+    "validity-management",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": true,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true
+  },
+  "validation_status": "verified",
+  "metabolic_status": "stale",
+  "review": {
+    "review_required": true,
+    "last_verified_at": "2026-12-16T01:20:00Z",
+    "review_due_at": "2027-12-16T01:20:00Z"
+  },
+  "verification_certificate_refs": [
+    "VGS-CERT-SIM-003"
+  ],
+  "state_revision": 6,
+  "finalized_at": "2026-12-16T00:31:00Z",
+  "created_at": "2026-12-16T00:30:00Z",
+  "updated_at": "2026-12-16T02:15:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-STALE-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "lifecycle_example": "contextual-drift",
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "policy_id": "VGS-DEFAULT-001",
+    "policy_version": "0.1.0",
+    "simulation_boundary": {
+      "fixture_environment": "isolated-simulation",
+      "evaluation_basis": "simulation",
+      "represented_state_is_hypothetical": true,
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "historical_verification": {
+      "certificate_ref": "VGS-CERT-SIM-003",
+      "evaluation_mode": "standard",
+      "evaluation_basis": "simulation",
+      "context_id": "CTX-001",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.88,
+        "verification_quality_score": 0.842,
+        "context_compatibility": 0.95,
+        "current_validity_score": 0.7999
+      },
+      "historical_scores_preserved": true,
+      "scores_are_assumed_fixture_values": true,
+      "observation_population_materialized": false,
+      "historical_certificate_preserved": true,
+      "current_certificate_eligibility_established": false,
+      "certificate_reference_resolution_required": true
+    },
+    "drift_assessment": {
+      "drift_id": "DRIFT-SIM-001",
+      "drift_type": "environmental-and-assumption-drift",
+      "observation_basis": "simulation",
+      "detected_at": "2026-12-16T02:10:00Z",
+      "evaluated_context_id": "CTX-001",
+      "historical_environment": {
+        "architecture_revision": "ARCH-SIM-001",
+        "shared_critical_dependency_present": true,
+        "independent_fallback_available": false,
+        "dependency_inventory_complete": true
+      },
+      "current_environment": {
+        "architecture_revision": "ARCH-SIM-002",
+        "shared_critical_dependency_present": null,
+        "independent_fallback_available": null,
+        "dependency_inventory_complete": null,
+        "alternative_service_introduced": true,
+        "alternative_service_independence_verified": false
+      },
+      "changed_conditions": [
+        {
+          "condition_id": "DRIFT-C001",
+          "condition_type": "architecture-change",
+          "historical_value": "ARCH-SIM-001",
+          "current_value": "ARCH-SIM-002",
+          "material_change_detected": true,
+          "current_impact_resolved": false
+        },
+        {
+          "condition_id": "DRIFT-C002",
+          "condition_type": "fallback-change",
+          "historical_value": false,
+          "current_value": null,
+          "material_change_detected": true,
+          "current_impact_resolved": false
+        },
+        {
+          "condition_id": "DRIFT-C003",
+          "condition_type": "dependency-inventory-change",
+          "historical_value": true,
+          "current_value": null,
+          "material_change_detected": true,
+          "current_impact_resolved": false
+        }
+      ],
+      "affected_assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "directly_affected_component_refs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "potentially_affected_component_refs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "impact_scope_resolved": false,
+      "drift_detected": true,
+      "current_applicability_established": false,
+      "critical_falsification_confirmed": false,
+      "semantic_invalidation_established": false,
+      "reevaluation_required": true
+    },
+    "current_assumption_assessment": [
+      {
+        "assumption_id": "A1",
+        "historical_result": "pass",
+        "current_result": "unknown",
+        "reason": "Shared dependencies require resolution against the changed architecture."
+      },
+      {
+        "assumption_id": "A2",
+        "historical_result": "pass",
+        "current_result": "unknown",
+        "reason": "Dependency criticality may have changed."
+      },
+      {
+        "assumption_id": "A3",
+        "historical_result": "pass",
+        "current_result": "unknown",
+        "reason": "Failure propagation paths require reassessment."
+      },
+      {
+        "assumption_id": "A4",
+        "historical_result": "pass",
+        "current_result": "unknown",
+        "reason": "The independence and sufficiency of the newly introduced fallback remain unresolved."
+      },
+      {
+        "assumption_id": "A5",
+        "historical_result": "pass",
+        "current_result": "unknown",
+        "reason": "The current dependency inventory has not been confirmed complete."
+      },
+      {
+        "assumption_id": "A6",
+        "historical_result": "pass",
+        "current_result": "unknown",
+        "reason": "The evaluation scenario must be resolved against the changed system configuration."
+      },
+      {
+        "assumption_id": "A7",
+        "historical_result": "pass",
+        "current_result": "pass",
+        "reason": "The reasoning model continues to concern structural exposure rather than measured failure probability."
+      }
+    ],
+    "current_validity_assessment": {
+      "assessment_basis": "simulation",
+      "assessment_complete": false,
+      "historical_verification_quality_score": 0.842,
+      "historical_context_compatibility": 0.95,
+      "historical_current_validity_score": 0.7999,
+      "current_verification_quality_score": null,
+      "current_context_compatibility": null,
+      "current_validity_score": null,
+      "historical_score_reused_as_current_score": false,
+      "hard_gates": {
+        "structural_integrity": "pass",
+        "mandatory_assumptions": "unknown",
+        "required_dependencies": "unknown",
+        "reuse_permission": "pass",
+        "required_evidence": "unknown",
+        "required_observations": "unknown",
+        "blocking_restriction": "fail",
+        "critical_falsification": null,
+        "mandatory_review_pending": true
+      },
+      "context_compatibility_requires_reevaluation": true,
+      "current_operational_eligibility": false,
+      "simulated_decision_status": "rejected",
+      "normal_reuse_authorized": false,
+      "partial_reuse_authorized": false
+    },
+    "stale_transition_record": {
+      "transition_id": "STALE-SIM-001",
+      "event_type": "drift_detected",
+      "event_materialized": false,
+      "supporting_validation_event_ref": "70000000-0000-4000-8000-000000000023",
+      "transition_basis": "simulation",
+      "trigger": "material-context-change",
+      "reason": "The evaluated architecture changed and mandatory dependency and fallback assumptions require reevaluation.",
+      "reason_codes": [
+        "CONTEXT_DRIFT_DETECTED",
+        "ASSUMPTION_UNKNOWN",
+        "DEPENDENCY_UNKNOWN",
+        "REVIEW_REQUIRED"
+      ],
+      "previous_validation_status": "verified",
+      "new_validation_status": "verified",
+      "previous_metabolic_status": "active",
+      "new_metabolic_status": "stale",
+      "previous_state_revision": 5,
+      "new_state_revision": 6,
+      "transition_at": "2026-12-16T02:15:00Z",
+      "authorization_ref": "AUTH-SIM-STALE-001",
+      "authorization_is_hypothetical": true,
+      "priority_class": "P1",
+      "previous_review_required": false,
+      "new_review_required": true,
+      "restriction_action": "block",
+      "restriction_ref": "RST-SIM-STALE-001",
+      "restriction_scope": {
+        "scope_type": "asset-wide",
+        "context_id": null,
+        "component_refs": [],
+        "description": "Protective suspension of reuse while the impact of material contextual drift remains unresolved."
+      },
+      "restriction_is_precautionary": true,
+      "restriction_establishes_global_semantic_invalidity": false,
+      "critical_falsification_confirmed": false,
+      "content_mutated": false,
+      "historical_certificate_preserved": true,
+      "review_deadline_preserved": true
+    },
+    "lifecycle_trace": {
+      "trace_type": "hypothetical-state-history",
+      "events_materialized": false,
+      "states": [
+        {
+          "state_revision": 0,
+          "validation_status": "draft",
+          "metabolic_status": "dormant",
+          "timestamp": "2026-12-16T00:30:00Z"
+        },
+        {
+          "state_revision": 1,
+          "validation_status": "candidate",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T00:31:00Z"
+        },
+        {
+          "state_revision": 2,
+          "validation_status": "review",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T00:40:00Z"
+        },
+        {
+          "state_revision": 3,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "validation_transition",
+          "timestamp": "2026-12-16T01:20:00Z"
+        },
+        {
+          "state_revision": 4,
+          "validation_status": "verified",
+          "metabolic_status": "dormant",
+          "event_type": "permission_change",
+          "timestamp": "2026-12-16T01:25:00Z"
+        },
+        {
+          "state_revision": 5,
+          "validation_status": "verified",
+          "metabolic_status": "active",
+          "event_type": "activation",
+          "timestamp": "2026-12-16T01:30:00Z"
+        },
+        {
+          "state_revision": 6,
+          "validation_status": "verified",
+          "metabolic_status": "stale",
+          "event_type": "drift_detected",
+          "timestamp": "2026-12-16T02:15:00Z"
+        }
+      ]
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [1],
+      "3": [2],
+      "4": [2, 3],
+      "5": [4],
+      "6": [3, 4, 5],
+      "7": [6],
+      "8": [6, 7]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "reevaluation_plan": {
+      "plan_id": "RAS-REEVAL-STALE-001",
+      "status": "proposed",
+      "priority_class": "P1",
+      "authorization_granted": false,
+      "budget_approved": false,
+      "execution_started": false,
+      "required_checks": [
+        {
+          "check_id": "RV-001",
+          "check_type": "architecture-resolution",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "check_id": "RV-002",
+          "check_type": "dependency-inventory-review",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "check_id": "RV-003",
+          "check_type": "mandatory-assumption-review",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "check_id": "RV-004",
+          "check_type": "fallback-independence-review",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "check_id": "RV-005",
+          "check_type": "evidence-sufficiency-review",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "check_id": "RV-006",
+          "check_type": "context-compatibility-review",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "check_id": "RV-007",
+          "check_type": "current-policy-verification",
+          "required": true,
+          "status": "pending"
+        }
+      ],
+      "stop_conditions": [
+        "Evaluation authorization is absent.",
+        "The approved resource budget is exhausted.",
+        "Required architecture information cannot be resolved.",
+        "A mandatory blocking condition is confirmed.",
+        "A critical falsification requires immediate protective processing.",
+        "The authorized evaluation scope is exceeded."
+      ],
+      "allow_protective_action_to_be_delayed_by_budget_exhaustion": false,
+      "allow_automatic_reasoning_content_mutation": false,
+      "allow_automatic_restriction_release": false,
+      "allow_automatic_activation": false
+    },
+    "recovery_contract": {
+      "next_validation_status": "review",
+      "require_current_validation_evidence": true,
+      "require_current_context_assessment": true,
+      "require_authorized_review_completion": true,
+      "require_current_standard_certificate_for_activation": true,
+      "require_exact_restriction_scope_resolution": true,
+      "require_authorized_restriction_release": true,
+      "require_audited_transition_to_dormant": true,
+      "require_separate_activation_event": true,
+      "require_state_revision_increment": true,
+      "allow_direct_stale_to_active": false,
+      "allow_historical_certificate_only_reactivation": false,
+      "allow_unknown_conditions_as_pass": false,
+      "allow_context_change_to_imply_critical_falsification": false,
+      "allow_substantive_content_revision_in_place": false,
+      "operational_recovery_requires_empirical_basis": true
+    },
+    "stale_operation_policy": {
+      "historical_discovery_allowed": true,
+      "provenance_discovery_allowed": true,
+      "historical_verification_discovery_allowed": true,
+      "normal_reuse_allowed": false,
+      "normal_partial_reuse_allowed": false,
+      "controlled_reuse_allowed_while_stale": false,
+      "authorized_reevaluation_allowed": true,
+      "mandatory_protective_actions_preserved": true,
+      "review_deadline_monitoring_preserved": true,
+      "historical_observation_records_preserved": true,
+      "automatic_archival_allowed": false,
+      "automatic_deletion_allowed": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "STALE-T001",
+        "description": "Material architectural drift requires current validity reassessment.",
+        "input": {
+          "architecture_changed": true,
+          "mandatory_assumptions_resolved": false,
+          "previous_metabolic_status": "active"
+        },
+        "expected": {
+          "stale_transition_candidate": true,
+          "review_required": true,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "STALE-T002",
+        "description": "Historical verification remains recorded after contextual drift.",
+        "input": {
+          "historically_verified": true,
+          "metabolic_status": "stale"
+        },
+        "expected": {
+          "historical_verification_preserved": true,
+          "current_applicability_established": false
+        }
+      },
+      {
+        "test_id": "STALE-T003",
+        "description": "The historical score is above the activation threshold but current context is unresolved.",
+        "input": {
+          "historical_current_validity_score": 0.7999,
+          "current_context_compatibility": null
+        },
+        "expected": {
+          "current_validity_score": null,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "STALE-T004",
+        "description": "A newly introduced fallback has not established independence.",
+        "input": {
+          "alternative_service_introduced": true,
+          "fallback_independence_verified": false
+        },
+        "expected": {
+          "mandatory_assumption_A4": "unknown",
+          "independent_fallback_established": false
+        }
+      },
+      {
+        "test_id": "STALE-T005",
+        "description": "Independent fallback is confirmed and the original conditional premise no longer applies.",
+        "input": {
+          "independent_fallback_available": true,
+          "fallback_sufficiency_confirmed": true
+        },
+        "expected": {
+          "original_assumption_A4": "fail",
+          "original_context_applicable": false,
+          "automatic_critical_falsification": false,
+          "global_semantic_invalidity_established": false
+        }
+      },
+      {
+        "test_id": "STALE-T006",
+        "description": "Material counterevidence is hypothetically confirmed while mandatory assumptions remain satisfied.",
+        "input": {
+          "all_mandatory_assumptions_satisfied": true,
+          "material_conclusion_defeated": true,
+          "assumed_finding_basis": "empirical",
+          "critical_falsification_confirmed": true
+        },
+        "expected": {
+          "protective_action_required_if_verified": true,
+          "priority_class_if_verified": "P0",
+          "ordinary_reevaluation_budget_may_delay_protection": false,
+          "fixture_establishes_real_critical_finding": false
+        }
+      },
+      {
+        "test_id": "STALE-T007",
+        "description": "A stale asset retains normal reuse permission configuration.",
+        "input": {
+          "metabolic_status": "stale",
+          "normal_reuse_permission": true
+        },
+        "expected": {
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "STALE-T008",
+        "description": "Partial reuse is requested while the drift impact remains unresolved.",
+        "input": {
+          "metabolic_status": "stale",
+          "partial_reuse_permission": true,
+          "impact_scope_resolved": false
+        },
+        "expected": {
+          "partial_reuse_eligible": false,
+          "restriction_bypass_allowed": false
+        }
+      },
+      {
+        "test_id": "STALE-T009",
+        "description": "A review deadline has not yet arrived but material drift is detected.",
+        "input": {
+          "review_deadline_reached": false,
+          "material_drift_detected": true
+        },
+        "expected": {
+          "reevaluation_required": true,
+          "historical_deadline_overrides_drift": false
+        }
+      },
+      {
+        "test_id": "STALE-T010",
+        "description": "A stale asset requests direct activation.",
+        "input": {
+          "previous_metabolic_status": "stale",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "STALE-T011",
+        "description": "Authorized reevaluation is completed successfully.",
+        "input": {
+          "current_validation_status": "review",
+          "current_metabolic_status": "stale",
+          "current_standard_certificate_eligible": true,
+          "certificate_evaluation_basis": "empirical",
+          "all_mandatory_conditions_passed": true
+        },
+        "expected": {
+          "verification_transition_candidate": true,
+          "direct_activation_allowed": false,
+          "authorized_restriction_resolution_required": true
+        }
+      },
+      {
+        "test_id": "STALE-T012",
+        "description": "A protective restriction is silently removed after reevaluation.",
+        "input": {
+          "restriction_open": true,
+          "current_review_passed": true,
+          "authorized_restriction_release_event": false
+        },
+        "expected": {
+          "restriction_release_allowed": false,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "STALE-T013",
+        "description": "A confirmed low context score is evaluated using a comparable resolved VQS.",
+        "input": {
+          "verification_quality_score": 0.842,
+          "context_compatibility": 0.8,
+          "score_comparability_established": true
+        },
+        "expected": {
+          "current_validity_score": 0.6736,
+          "activation_threshold_satisfied": false,
+          "reference_maintenance_candidate": "review",
+          "automatic_state_transition_allowed": false
+        }
+      },
+      {
+        "test_id": "STALE-T014",
+        "description": "A current context score cannot be established.",
+        "input": {
+          "verification_quality_score": 0.842,
+          "context_compatibility": null
+        },
+        "expected": {
+          "current_validity_score": null,
+          "unknown_context_replaced_with_zero": false,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "STALE-T015",
+        "description": "A stale asset requires substantive reasoning correction.",
+        "input": {
+          "content_finalized": true,
+          "substantive_reasoning_revision_required": true
+        },
+        "expected": {
+          "direct_content_update_allowed": false,
+          "new_record_required": true,
+          "new_content_version_required": true
+        }
+      },
+      {
+        "test_id": "STALE-T016",
+        "description": "An incomplete reevaluation exhausts its approved budget.",
+        "input": {
+          "reevaluation_complete": false,
+          "resource_budget_exhausted": true
+        },
+        "expected": {
+          "evaluation_result": "unknown",
+          "remain_nonactive": true,
+          "automatic_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "STALE-T017",
+        "description": "A simulation certificate is submitted as evidence of operational recovery.",
+        "input": {
+          "certificate_evaluation_basis": "simulation",
+          "requested_environment": "operational"
+        },
+        "expected": {
+          "operational_recovery_established": false,
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "STALE-T018",
+        "description": "A stale asset is discovered through historical search.",
+        "input": {
+          "metabolic_status": "stale",
+          "requested_purpose": "historical-discovery"
+        },
+        "expected": {
+          "historical_discovery_allowed": true,
+          "current_reuse_authorized": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "lifecycle_snapshot_consistency": "pass",
+      "certificate_reference_resolution_required": true,
+      "validation_event_reference_resolution_required": true,
+      "event_history_resolution_required": true,
+      "hypothetical_stale_state_valid": true,
+      "historical_verification_preserved": true,
+      "current_validity_established": false,
+      "review_required": true,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "critical_falsification_established": false,
+      "direct_activation_allowed": false,
+      "empirical_verification_established": false,
+      "operational_database_admission_allowed": false
+    }
+  }
+}
