@@ -1,0 +1,770 @@
+
+{
+  "record_id": "10000000-0000-4000-8000-000000000013",
+  "asset_id": "20000000-0000-4000-8000-000000000013",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Shared Dependency Risk Model",
+  "summary": "A conditional reasoning structure explaining how shared critical dependencies can create correlated failure exposure across apparently independent systems.",
+  "problem_statement": "Why can apparently independent or redundant systems remain vulnerable to correlated failures when they share critical dependencies?",
+  "structural_dna": {
+    "input": "Declared system architecture, component relationships, critical dependency inventory, failure scenarios, fallback conditions, and evaluation context.",
+    "process": "Identify shared dependencies, evaluate dependency criticality, inspect failure propagation paths, assess fallback independence, and derive a conditional correlated failure risk assessment.",
+    "output": "A scoped reasoning result describing shared dependency exposure, possible failure propagation, mitigation conditions, and unresolved uncertainties.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Two or more system components share a dependency.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The shared dependency is necessary for the evaluated system function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Failure of the shared dependency can prevent the evaluated function from operating.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Independent and sufficient fallback is absent or unavailable within the evaluated scenario.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The relevant architecture and dependency inventory are sufficiently complete for the scoped assessment.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "The evaluated failure scenario and operational context are explicitly declared.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A7",
+        "statement": "The analysis concerns structural failure exposure rather than a measured probability of failure.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "The shared dependency cannot be resolved.",
+      "Dependency criticality is unknown.",
+      "The failure propagation path is not established.",
+      "Independent fallback conditions remain unresolved.",
+      "The architecture inventory is incomplete.",
+      "The evaluation context is incompatible.",
+      "Mandatory dependency inspection cannot be completed.",
+      "A material counterexample invalidates the proposed causal relationship."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Identify the evaluated system",
+      "description": "Define the system boundary, relevant components, required operational function, and evaluation context.",
+      "input": "Declared system architecture and evaluation context.",
+      "output": "A scoped system representation.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Resolve shared dependencies",
+      "description": "Identify dependencies used by multiple components and distinguish exact shared dependency identities from merely similar components.",
+      "input": "Scoped system representation and dependency inventory.",
+      "output": "A resolved set of shared dependencies.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Evaluate dependency criticality",
+      "description": "Determine whether the evaluated system function requires the shared dependency and whether dependency failure can interrupt that function.",
+      "input": "Resolved shared dependencies and functional requirements.",
+      "output": "A conditional dependency criticality assessment.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Trace possible failure propagation",
+      "description": "Identify the components and functions that may become unavailable under the declared shared dependency failure scenario.",
+      "input": "Dependency criticality assessment and failure scenario.",
+      "output": "A possible correlated failure propagation structure.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Evaluate fallback independence",
+      "description": "Determine whether alternative components or services can preserve the required function without relying on the failed shared dependency.",
+      "input": "Failure propagation structure and fallback inventory.",
+      "output": "An assessment of independent fallback sufficiency.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Derive conditional failure exposure",
+      "description": "Conclude that correlated failure exposure exists within the declared scenario when a critical dependency is shared, its failure interrupts the required function, and sufficient independent fallback is absent.",
+      "input": "Dependency criticality, failure propagation, and fallback assessment.",
+      "output": "A conditional structural risk conclusion.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Evaluate counterexamples",
+      "description": "Inspect scenarios in which the dependency is noncritical, failure propagation is interrupted, or sufficient independent fallback preserves the required function.",
+      "input": "Conditional risk conclusion and alternative scenarios.",
+      "output": "A set of applicability boundaries and potential counterexamples.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Generate scoped reasoning conclusion",
+      "description": "Preserve the conditional risk conclusion, mitigation possibilities, unresolved assumptions, and applicability boundaries. Do not infer failure probability or universal superiority of distributed architecture.",
+      "input": "Risk assessment, fallback conditions, and counterexample review.",
+      "output": "A traceable and context-dependent shared dependency risk assessment.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "conclusion": "Apparently independent or redundant components may remain exposed to correlated failure when they share a critical dependency whose failure interrupts the required function and sufficient independent fallback is unavailable. This conclusion describes conditional structural exposure rather than measured failure probability. Dependency diversification, fault isolation, and independent fallback may reduce the evaluated exposure when their effectiveness is established.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS data model and reasoning object specification define exact-version dependency relationships and explicit assumptions.",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "limitations": [
+        "Protocol definitions do not establish empirical system reliability.",
+        "Declared dependency relationships may not represent every real-world dependency."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Dependency Inspection Method provides a proposed procedure for resolving mandatory dependencies and inspecting unresolved operational conditions.",
+      "source_refs": [
+        "SRC-003"
+      ],
+      "limitations": [
+        "The referenced method is an experimental candidate asset.",
+        "No operational verification certificate has been issued.",
+        "The method does not independently establish causal validity."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic architecture scenarios illustrate how multiple components can become unavailable when a necessary shared service fails and independent fallback is absent.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "All architecture scenarios are hypothetical.",
+        "No real incident or measured failure frequency is represented.",
+        "The scenarios do not establish empirical failure probability."
+      ]
+    },
+    {
+      "evidence_id": "E4",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "Synthetic boundary cases illustrate how noncritical dependencies, fault isolation, and sufficient independent fallback can prevent the proposed failure propagation.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "These are hypothetical applicability tests.",
+        "A boundary case does not automatically falsify the original conditional claim.",
+        "No confirmed empirical critical falsification is established."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Conditional structural assessment of correlated failure exposure caused by shared critical dependencies.",
+    "conditions": [
+      "The evaluated system function is explicitly defined.",
+      "Relevant components and dependencies can be identified.",
+      "A shared dependency is critical to the evaluated function.",
+      "The declared failure scenario can interrupt that function.",
+      "Sufficient independent fallback is absent within the evaluated scenario.",
+      "The mandatory dependency inventory is sufficiently complete.",
+      "The evaluation context remains compatible."
+    ],
+    "limitations": [
+      "The model does not calculate failure probability.",
+      "The model does not calculate expected financial loss.",
+      "The model does not establish universal superiority of centralized or distributed architecture.",
+      "The model does not establish that component duplication is always ineffective.",
+      "The model does not independently establish fallback effectiveness.",
+      "Multiple failure mechanisms may interact.",
+      "Undeclared dependencies may remain undiscovered.",
+      "Empirical validation is required before operational reuse."
+    ],
+    "context_refs": [
+      "CTX-001"
+    ],
+    "metadata": {
+      "unsupported_inference_categories": [
+        "quantitative_failure_probability",
+        "universal_architecture_ranking",
+        "unconditional_failure_prediction"
+      ]
+    }
+  },
+  "invalidation_conditions": [
+    "The shared dependency is removed from the evaluated architecture.",
+    "The dependency is no longer critical to the evaluated function.",
+    "The assumed failure propagation path is invalidated.",
+    "Sufficient independent fallback is established.",
+    "The evaluated system boundary materially changes.",
+    "A mandatory dependency becomes invalid or unresolved.",
+    "A mandatory assumption is violated.",
+    "A confirmed material counterexample defeats the conditional conclusion while its mandatory assumptions remain satisfied."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "explicit conditional reasoning with synthetic architecture scenarios",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Reasoning Object Specification",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/reasoning-object.md"
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "RAS Data Model",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/data-model.md"
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Dependency Inspection Method",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "record_id": "10000000-0000-4000-8000-000000000012",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Synthetic Shared Dependency Scenarios",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/reasoning.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      }
+    ],
+    "limitations": [
+      "This record describes an explicit reasoning structure.",
+      "It does not represent hidden model-internal reasoning.",
+      "The supporting scenarios are synthetic.",
+      "No empirical reproduction population has been established.",
+      "No empirical verification certificate has been issued."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "depends_on",
+      "target_record_id": "10000000-0000-4000-8000-000000000012",
+      "description": "Requires the exact Dependency Inspection Method record for mandatory dependency inspection.",
+      "metadata": {
+        "required": true,
+        "target_asset_version": 1
+      }
+    }
+  ],
+  "tags": [
+    "reasoning",
+    "dependency-analysis",
+    "shared-dependency",
+    "correlated-failure",
+    "system-resilience",
+    "causal-reasoning",
+    "context-validity",
+    "reasoning-reuse",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true
+  },
+  "validation_status": "candidate",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": 1,
+  "finalized_at": "2026-12-16T00:05:00Z",
+  "created_at": "2026-12-16T00:04:00Z",
+  "updated_at": "2026-12-16T00:05:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-REASONING-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "reasoning_type": "conditional-causal-reasoning",
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "causal_model": {
+      "model_id": "shared-dependency-risk-v0.1",
+      "model_type": "conditional-structural-exposure",
+      "status": "experimental",
+      "nodes": [
+        {
+          "node_id": "N1",
+          "label": "Shared dependency"
+        },
+        {
+          "node_id": "N2",
+          "label": "Dependency criticality"
+        },
+        {
+          "node_id": "N3",
+          "label": "Dependency failure scenario"
+        },
+        {
+          "node_id": "N4",
+          "label": "Failure propagation"
+        },
+        {
+          "node_id": "N5",
+          "label": "Independent fallback sufficiency"
+        },
+        {
+          "node_id": "N6",
+          "label": "Correlated failure exposure"
+        }
+      ],
+      "edges": [
+        {
+          "source": "N1",
+          "target": "N4",
+          "relation": "enables_shared_exposure"
+        },
+        {
+          "source": "N2",
+          "target": "N4",
+          "relation": "establishes_functional_relevance"
+        },
+        {
+          "source": "N3",
+          "target": "N4",
+          "relation": "initiates_conditional_failure"
+        },
+        {
+          "source": "N4",
+          "target": "N6",
+          "relation": "contributes_to_exposure"
+        },
+        {
+          "source": "N5",
+          "target": "N6",
+          "relation": "mitigates_when_sufficient"
+        }
+      ],
+      "causal_relationships_empirically_verified": false,
+      "probability_model": false
+    },
+    "logical_model": {
+      "variables": {
+        "S": "A dependency is shared.",
+        "K": "The shared dependency is critical.",
+        "F": "Its failure can interrupt the evaluated function.",
+        "I": "Sufficient independent fallback exists.",
+        "M": "The architecture inventory is sufficiently complete.",
+        "C": "The evaluation context is compatible.",
+        "X": "The specified shared-dependency exposure exists."
+      },
+      "conditional_rule": "S AND K AND F AND NOT I AND M AND C IMPLIES X",
+      "rule_type": "proposed-sufficient-condition",
+      "logic_model": "three-valued",
+      "unknown_value": null,
+      "false_condition_means_global_safety": false,
+      "rule_is_empirically_verified": false,
+      "allow_probability_inference": false,
+      "allow_unconditional_generalization": false
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [1],
+      "3": [2],
+      "4": [2, 3],
+      "5": [4],
+      "6": [3, 4, 5],
+      "7": [6],
+      "8": [6, 7]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "component_dependency_closure_required": true,
+    "falsification_contract": {
+      "require_mandatory_assumption_resolution": true,
+      "require_declared_failure_scenario": true,
+      "require_counterexample_traceability": true,
+      "require_affected_scope": true,
+      "boundary_violation_is_automatically_critical": false,
+      "material_counterexample_under_satisfied_assumptions_requires_review": true,
+      "confirmed_critical_falsification_requires_restriction": true,
+      "allow_synthetic_counterexample_as_operational_critical_finding": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "REASONING-T001",
+        "description": "Shared critical dependency without independent fallback.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": false,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "triggered",
+          "shared_dependency_exposure": true,
+          "failure_probability": null
+        }
+      },
+      {
+        "test_id": "REASONING-T002",
+        "description": "No shared dependency exists in the evaluated structure.",
+        "input": {
+          "S": false,
+          "K": true,
+          "F": true,
+          "I": false,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null,
+          "global_safety_established": false
+        }
+      },
+      {
+        "test_id": "REASONING-T003",
+        "description": "The shared dependency is noncritical.",
+        "input": {
+          "S": true,
+          "K": false,
+          "F": false,
+          "I": false,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null,
+          "global_safety_established": false
+        }
+      },
+      {
+        "test_id": "REASONING-T004",
+        "description": "The declared failure does not propagate to the required function.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": false,
+          "I": false,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null
+        }
+      },
+      {
+        "test_id": "REASONING-T005",
+        "description": "Sufficient independent fallback is established.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": true,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null,
+          "original_assumption_A4_satisfied": false,
+          "global_safety_established": false
+        }
+      },
+      {
+        "test_id": "REASONING-T006",
+        "description": "Fallback independence is unresolved.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": null,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "unknown",
+          "shared_dependency_exposure": null,
+          "reason_code": "ASSUMPTION_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "REASONING-T007",
+        "description": "The dependency inventory is incomplete.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": false,
+          "M": false,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null,
+          "complete_assessment_established": false
+        }
+      },
+      {
+        "test_id": "REASONING-T008",
+        "description": "The current context is incompatible.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": false,
+          "M": true,
+          "C": false
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null,
+          "reason_code": "CONTEXT_MISMATCH"
+        }
+      },
+      {
+        "test_id": "REASONING-T009",
+        "description": "The required Dependency Inspection Method is not operationally verified.",
+        "input": {
+          "dependency_record_id": "10000000-0000-4000-8000-000000000012",
+          "dependency_validation_status": "candidate",
+          "dependency_metabolic_status": "dormant"
+        },
+        "expected": {
+          "operational_dependency_ready": false,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "REASONING-T010",
+        "description": "A hypothetical counterexample challenges the conclusion while all declared assumptions remain satisfied.",
+        "input": {
+          "all_mandatory_assumptions_satisfied": true,
+          "observed_conclusion": false,
+          "observation_basis": "simulation"
+        },
+        "expected": {
+          "counterexample_review_required": true,
+          "operational_critical_falsification_established": false,
+          "automatic_global_invalidation_allowed": false
+        }
+      },
+      {
+        "test_id": "REASONING-T011",
+        "description": "A hypothetical operational finding represents confirmed material counterevidence under satisfied assumptions.",
+        "input": {
+          "all_mandatory_assumptions_satisfied": true,
+          "counterevidence_confirmed": true,
+          "material_conclusion_defeated": true,
+          "affected_scope": "context",
+          "context_id": "CTX-001",
+          "assumed_observation_basis": "empirical"
+        },
+        "expected": {
+          "required_operational_action_if_verified": "block",
+          "atomic_protection_required_if_verified": true,
+          "priority_class_if_verified": "P0",
+          "fixture_itself_establishes_critical_falsification": false
+        }
+      },
+      {
+        "test_id": "REASONING-T012",
+        "description": "A quantitative failure probability is requested without an empirical probability model.",
+        "input": {
+          "requested_metric": "failure_probability",
+          "empirical_failure_population_available": false,
+          "probability_model_available": false
+        },
+        "expected": {
+          "failure_probability": null,
+          "quantitative_prediction_supported": false
+        }
+      },
+      {
+        "test_id": "REASONING-T013",
+        "description": "Only the final conclusion component is selected without its required predecessors.",
+        "input": {
+          "requested_components": [8],
+          "required_component_closure": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "component_closure_validated": false
+        },
+        "expected": {
+          "partial_reuse_eligible": false,
+          "reason_code": "COMPONENT_DEPENDENCY_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "REASONING-T014",
+        "description": "The reasoning structure has only conceptual evidence.",
+        "input": {
+          "evidence_level": "E0",
+          "empirical_observation_count": 0,
+          "evidence_quality": null
+        },
+        "expected": {
+          "required_evidence": "fail",
+          "standard_vqs": null,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "REASONING-T015",
+        "description": "A distributed architecture still contains a common critical dependency.",
+        "input": {
+          "architecture_type": "distributed",
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": false,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "triggered",
+          "shared_dependency_exposure": true,
+          "distributed_architecture_implies_safety": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "external_dependency_resolution_required": true,
+      "empirical_verification_established": false,
+      "normal_reuse_eligible": false,
+      "partial_reuse_automatically_authorized": false,
+      "verification_certificate_required_for_activation": true
+    }
+  }
+}
