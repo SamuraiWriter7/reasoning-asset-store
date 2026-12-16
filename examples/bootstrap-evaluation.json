@@ -1,0 +1,722 @@
+{
+  "certificate_id": "VGS-CERT-SIM-009",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_version": 1,
+  "evaluation_mode": "bootstrap",
+  "evaluation_basis": "simulation",
+  "evaluation_profile": "empirical-default-v0.1",
+  "formula_profile": "vqs-bootstrap-v0.1",
+  "formula_version": "0.1.0",
+  "evidence_profile": "empirical-default-v0.1",
+  "evidence_profile_version": "0.1.0",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "context_id": "CTX-BOOTSTRAP-001",
+  "validation_status": "verified",
+  "metabolic_status": "dormant",
+  "evaluated_state_revision": 3,
+  "hard_gates": {
+    "structural_integrity": "pass",
+    "mandatory_assumptions": "pass",
+    "required_dependencies": "pass",
+    "reuse_permission": "pass",
+    "required_evidence": "pass",
+    "required_observations": "pass",
+    "blocking_restriction": "pass",
+    "critical_falsification": false,
+    "mandatory_review_pending": false
+  },
+  "scores": {
+    "reproducibility": 0.84,
+    "falsification_resistance": 0.78,
+    "evidence_quality": 0.9,
+    "usage_reliability": null,
+    "verification_quality_score": null,
+    "context_compatibility": 0.95,
+    "current_validity_score": null,
+    "bootstrap_verification_quality_score": 0.8325,
+    "bootstrap_current_validity_score": 0.790875
+  },
+  "observations": {
+    "reproduction_trials": 100,
+    "successful_reproductions": 84,
+    "falsification_trials": 100,
+    "survived_falsification_trials": 78,
+    "successful_usage": 0,
+    "failed_usage": 0,
+    "unknown_usage": 0,
+    "rejected_usage": 0
+  },
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Bounded evaluation of a conditional shared dependency reasoning model before standard reuse reliability has been established.",
+    "context_id": "CTX-BOOTSTRAP-001",
+    "assumptions": [
+      "The evaluation task is explicitly defined.",
+      "Mandatory reasoning assumptions are satisfied.",
+      "Required runtime dependencies are resolved.",
+      "Evidence sufficiency is established within the hypothetical evaluation scenario.",
+      "The eligible usage population is known to be empty at initial issuance.",
+      "Evaluation execution is limited to the authorized cohort."
+    ],
+    "assumption_refs": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "component_refs": [],
+    "invalidation_conditions": [
+      "A mandatory assumption becomes invalid or unresolved.",
+      "A required dependency becomes ineligible.",
+      "An applicable blocking restriction is opened.",
+      "A material critical finding requires protective assessment.",
+      "The authorized evaluation scope is exceeded.",
+      "The evaluation budget is exhausted.",
+      "The authorized evaluation period ends.",
+      "The authorized cohort reaches its termination condition."
+    ],
+    "limitations": [
+      "This certificate represents an isolated synthetic evaluation scenario.",
+      "Bootstrap does not establish standard usage reliability.",
+      "Bootstrap scores must not be interpreted as standard VQS or CVS.",
+      "Normal reuse and normal activation are prohibited.",
+      "All positive gate results are hypothetical.",
+      "The supporting observation records have not been materialized.",
+      "This certificate cannot authorize operational evaluation or reuse."
+    ]
+  },
+  "review": {
+    "last_verified_at": "2026-12-16T06:00:00Z",
+    "review_due_at": "2027-12-16T06:00:00Z",
+    "review_required": false
+  },
+  "decision": {
+    "verification_result": "pass",
+    "status": "eligible",
+    "authorized_reuse_mode": "evaluation",
+    "scope": {
+      "scope_type": "context",
+      "context_id": "CTX-BOOTSTRAP-001",
+      "component_refs": [],
+      "description": "Hypothetical eligibility for a bounded controlled evaluation cohort only."
+    },
+    "reason_codes": [
+      "BOOTSTRAP_SCORE_THRESHOLD_SATISFIED",
+      "BOOTSTRAP_OBSERVATION_REQUIREMENTS_SATISFIED",
+      "KNOWN_EMPTY_USAGE_POPULATION",
+      "CONTROLLED_EVALUATION_ONLY",
+      "NORMAL_ACTIVATION_PROHIBITED",
+      "SIMULATION_ONLY"
+    ],
+    "recommended_validation_status": "verified",
+    "recommended_metabolic_status": "dormant"
+  },
+  "provenance": {
+    "evaluation_method": "Synthetic bootstrap assessment with resolved hypothetical nonusage verification metrics and a known empty eligible usage population.",
+    "evaluators": [
+      "ras-simulation-bootstrap-evaluator-001"
+    ],
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "validation_event_refs": [
+      "70000000-0000-4000-8000-000000000031",
+      "70000000-0000-4000-8000-000000000032",
+      "70000000-0000-4000-8000-000000000033",
+      "70000000-0000-4000-8000-000000000034"
+    ],
+    "usage_event_refs": [],
+    "observation_population": {
+      "population_id": "POP-BOOTSTRAP-SIM-001",
+      "evaluation_basis": "simulation",
+      "population_cutoff_at": "2026-12-16T06:00:00Z",
+      "reproduction_population_materialized": false,
+      "falsification_population_materialized": false,
+      "evidence_review_event_materialized": false,
+      "applicability_review_event_materialized": false,
+      "usage_population_known_empty": true,
+      "resolved_usage_outcomes": 0,
+      "population_complete_in_hypothetical_scenario": true,
+      "actual_population_complete": false,
+      "population_independence_established": false,
+      "empirical_population_eligible": false
+    },
+    "supersedes_certificate_refs": [],
+    "resource_event_refs": [],
+    "external_refs": [],
+    "limitations": [
+      "All numerical observations are synthetic fixture values.",
+      "The referenced asset and validation events are reserved but not materialized.",
+      "Evidence quality and contextual compatibility are assumed for the scenario.",
+      "No empirical verification has been completed.",
+      "No actual controlled evaluation authorization exists.",
+      "No operational bootstrap certificate has been issued."
+    ]
+  },
+  "evaluated_at": "2026-12-16T06:00:00Z",
+  "issued_at": "2026-12-16T06:00:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-BOOTSTRAP-001",
+    "fixture_type": "valid-verification-certificate",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "certificate_kind": "bootstrap-evaluation",
+    "simulation_boundary": {
+      "hypothetical_bootstrap_eligibility": true,
+      "empirical_verification_established": false,
+      "operational_evaluation_authorized": false,
+      "operational_normal_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "empirical_population_eligible": false
+    },
+    "asset_reference": {
+      "record_id": "10000000-0000-4000-8000-000000000028",
+      "asset_version": 1,
+      "reference_asset_materialized": false,
+      "conceptual_reference": {
+        "repository_path": "examples/reasoning.json",
+        "record_id": "10000000-0000-4000-8000-000000000013"
+      },
+      "hypothetical_permissions": {
+        "normal_reuse": false,
+        "evaluation_reuse": true,
+        "partial_reuse": false,
+        "attribution_required": true
+      }
+    },
+    "bootstrap_entry_assessment": {
+      "structural_integrity_established_in_scenario": true,
+      "mandatory_assumptions_satisfied_in_scenario": true,
+      "required_dependencies_resolved_in_scenario": true,
+      "required_evidence_satisfied_in_scenario": true,
+      "evaluation_permission_granted_in_scenario": true,
+      "normal_permission_required_for_bootstrap": false,
+      "reproduction_observations_sufficient": true,
+      "falsification_observations_sufficient": true,
+      "evidence_quality_resolved": true,
+      "context_compatibility_resolved": true,
+      "usage_population_known_empty": true,
+      "resolved_usage_outcomes": 0,
+      "usage_reliability_resolved": false,
+      "blocking_restriction_present_in_scenario": false,
+      "critical_falsification_confirmed_in_scenario": false,
+      "mandatory_review_pending_in_scenario": false,
+      "bootstrap_entry_eligible_in_scenario": true,
+      "operational_bootstrap_entry_eligible": false
+    },
+    "score_calculation": {
+      "reproducibility": {
+        "function_id": "calculate_rs",
+        "numerator": 84,
+        "denominator": 100,
+        "result": 0.84
+      },
+      "falsification_resistance": {
+        "function_id": "calculate_fr",
+        "numerator": 78,
+        "denominator": 100,
+        "result": 0.78
+      },
+      "usage_reliability": {
+        "function_id": "calculate_ur",
+        "numerator": 0,
+        "denominator": 0,
+        "result": null,
+        "population_known_empty": true,
+        "zero_denominator_treated_as_zero_score": false
+      },
+      "standard_verification_quality": {
+        "function_id": "calculate_vqs",
+        "result": null,
+        "calculation_status": "unresolved",
+        "missing_inputs": ["UR"],
+        "weights_renormalized_as_standard_score": false
+      },
+      "standard_current_validity": {
+        "function_id": "calculate_cvs",
+        "result": null,
+        "calculation_status": "unresolved"
+      },
+      "bootstrap_verification_quality": {
+        "function_id": "calculate_bootstrap_vqs",
+        "formula": "(0.3 * RS + 0.3 * FR + 0.2 * EV) / 0.8",
+        "required_inputs": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": 0.9
+        },
+        "weighted_sum": 0.666,
+        "weight_denominator": 0.8,
+        "result": 0.8325,
+        "calculation_status": "resolved",
+        "score_basis": "simulation"
+      },
+      "bootstrap_current_validity": {
+        "function_id": "calculate_bootstrap_cvs",
+        "formula": "BVQS * C",
+        "required_inputs": {
+          "BVQS": 0.8325,
+          "C": 0.95
+        },
+        "result": 0.790875,
+        "calculation_status": "resolved",
+        "score_basis": "simulation"
+      },
+      "precision_policy": {
+        "registry_is_authoritative": true,
+        "compare_before_snapshot_rounding": true,
+        "snapshot_decimal_places": 12,
+        "snapshot_rounding": "ROUND_HALF_EVEN"
+      }
+    },
+    "reference_threshold_assessment": {
+      "minimum_reproduction_trials": 10,
+      "minimum_falsification_trials": 10,
+      "minimum_reproducibility": 0.7,
+      "reference_bootstrap_current_validity_threshold": 0.75,
+      "minimum_resolved_usage_outcomes_for_standard": 10,
+      "reproduction_count_satisfied": true,
+      "falsification_count_satisfied": true,
+      "reproducibility_threshold_satisfied": true,
+      "bootstrap_validity_threshold_satisfied_in_scenario": true,
+      "standard_usage_observation_requirement_satisfied": false,
+      "registry_is_authoritative": true
+    },
+    "controlled_evaluation_cohort": {
+      "cohort_id": "BOOT-COHORT-SIM-001",
+      "certificate_ref": "VGS-CERT-SIM-009",
+      "cohort_status": "proposed",
+      "cohort_basis": "simulation",
+      "authorization_ref": "AUTH-SIM-BOOTSTRAP-001",
+      "authorization_materialized": false,
+      "operational_authorization_granted": false,
+      "context_id": "CTX-BOOTSTRAP-001",
+      "reuse_mode": "evaluation",
+      "allowed_reuse_type": "full",
+      "partial_reuse_allowed": false,
+      "normal_reuse_allowed": false,
+      "activation_allowed": false,
+      "predeclared_cohort_required": true,
+      "cohort_parameters_are_illustrative": true,
+      "limits": {
+        "maximum_evaluation_attempts": 12,
+        "target_resolved_usage_outcomes": 10,
+        "maximum_resource_budget": 1000,
+        "resource_unit": "virtual-rp",
+        "evaluation_start_at": "2026-12-16T06:10:00Z",
+        "evaluation_end_at": "2026-12-23T06:10:00Z",
+        "maximum_concurrent_evaluations": 1
+      },
+      "progress": {
+        "attempted_evaluations": 0,
+        "successful_usage": 0,
+        "failed_usage": 0,
+        "unknown_usage": 0,
+        "rejected_usage": 0,
+        "resolved_usage_outcomes": 0,
+        "resource_consumed": 0,
+        "resource_remaining": 1000,
+        "usage_event_refs": []
+      },
+      "outcome_contract": {
+        "success_requires_declared_quality_criteria": true,
+        "failure_requires_resolved_outcome": true,
+        "unknown_outcomes_count_toward_resolved_target": false,
+        "rejected_requests_count_toward_resolved_target": false,
+        "simulation_outcomes_count_as_empirical": false,
+        "authorized_empirical_evaluation_outcomes_may_contribute_to_standard": true,
+        "standard_policy_must_permit_evaluation_outcomes": true,
+        "duplicate_outcome_counting_allowed": false
+      },
+      "stop_conditions": [
+        "The target number of resolved outcomes is reached.",
+        "The maximum number of evaluation attempts is reached.",
+        "The approved resource budget is exhausted.",
+        "The cohort evaluation deadline is reached.",
+        "The certificate review deadline is reached.",
+        "Evaluation authorization is withdrawn.",
+        "A mandatory gate fails or becomes unknown.",
+        "An applicable blocking restriction is opened.",
+        "A material critical finding requires protective processing.",
+        "The authorized evaluation scope is exceeded."
+      ],
+      "automatic_cohort_extension_allowed": false,
+      "automatic_budget_increase_allowed": false,
+      "automatic_normal_reuse_allowed": false,
+      "ordinary_budget_may_delay_mandatory_protection": false
+    },
+    "bootstrap_continuation_contract": {
+      "initial_issuance_requires_known_empty_resolved_usage_population": true,
+      "existing_cohort_may_collect_resolved_outcomes": true,
+      "first_resolved_outcome_automatically_revokes_existing_cohort": false,
+      "continuation_requires_current_bootstrap_certificate": true,
+      "continuation_requires_original_cohort_authorization": true,
+      "continuation_requires_remaining_budget": true,
+      "continuation_requires_remaining_attempt_allowance": true,
+      "continuation_requires_unexpired_evaluation_period": true,
+      "continuation_requires_current_mandatory_gates": true,
+      "new_bootstrap_issuance_allowed_after_resolved_usage_exists": false,
+      "reset_usage_population_to_enable_bootstrap_allowed": false,
+      "discard_failed_outcomes_to_enable_bootstrap_allowed": false,
+      "continuation_allowed_after_target_reached": false,
+      "continuation_allowed_after_termination": false,
+      "standard_activation_authorized_by_continuation": false
+    },
+    "illustrative_cohort_completion": {
+      "illustration_only": true,
+      "actual_cohort_executed": false,
+      "successful_usage": 8,
+      "failed_usage": 2,
+      "unknown_usage": 0,
+      "rejected_usage": 0,
+      "resolved_usage_outcomes": 10,
+      "usage_reliability": 0.8,
+      "assumed_standard_scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.8,
+        "verification_quality_score": 0.826,
+        "context_compatibility": 0.95,
+        "current_validity_score": 0.7847
+      },
+      "standard_observation_count_satisfied_in_scenario": true,
+      "standard_numeric_threshold_satisfied_in_scenario": true,
+      "observation_population_materialized": false,
+      "empirical_standard_verification_established": false,
+      "standard_certificate_issued": false,
+      "activation_authorized": false
+    },
+    "standard_transition_contract": {
+      "require_completed_eligible_usage_population": true,
+      "require_current_policy_resolution": true,
+      "require_current_evidence_assessment": true,
+      "require_current_context_assessment": true,
+      "require_current_assumption_and_dependency_checks": true,
+      "require_current_restriction_check": true,
+      "require_current_review_deadline_check": true,
+      "require_empirical_basis_for_operational_standard_verification": true,
+      "require_standard_reuse_permission": true,
+      "require_standard_formula_profile": true,
+      "require_new_standard_certificate_id": true,
+      "require_preservation_of_bootstrap_certificate_history": true,
+      "require_separate_activation_event": true,
+      "allow_bootstrap_certificate_overwrite": false,
+      "allow_bootstrap_score_as_standard_score": false,
+      "allow_automatic_permission_escalation": false,
+      "allow_automatic_activation": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "BOOTSTRAP-T001",
+        "description": "Calculate the bootstrap verification quality score.",
+        "input": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": 0.9
+        },
+        "expected": {
+          "BVQS": 0.8325
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T002",
+        "description": "Calculate bootstrap current validity.",
+        "input": {
+          "BVQS": 0.8325,
+          "C": 0.95
+        },
+        "expected": {
+          "BCVS": 0.790875
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T003",
+        "description": "The resolved usage population is known to be empty.",
+        "input": {
+          "successful_usage": 0,
+          "failed_usage": 0,
+          "population_known_empty": true
+        },
+        "expected": {
+          "UR": null,
+          "bootstrap_population_condition_satisfied": true
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T004",
+        "description": "The usage population is unknown.",
+        "input": {
+          "successful_usage": null,
+          "failed_usage": null,
+          "population_known_empty": false
+        },
+        "expected": {
+          "bootstrap_eligible": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T005",
+        "description": "Evidence quality remains unresolved.",
+        "input": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": null
+        },
+        "expected": {
+          "BVQS": null,
+          "bootstrap_eligible": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T006",
+        "description": "Context compatibility remains unresolved.",
+        "input": {
+          "BVQS": 0.8325,
+          "C": null
+        },
+        "expected": {
+          "BCVS": null,
+          "bootstrap_eligible": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T007",
+        "description": "Evaluation permission is absent.",
+        "input": {
+          "evaluation_reuse_permission": false,
+          "BCVS": 0.95
+        },
+        "expected": {
+          "controlled_evaluation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T008",
+        "description": "A bootstrap certificate is used for normal activation.",
+        "input": {
+          "evaluation_mode": "bootstrap",
+          "requested_metabolic_status": "active"
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T009",
+        "description": "The first eligible outcome is recorded within an authorized existing cohort.",
+        "input": {
+          "resolved_usage_outcomes": 1,
+          "target_resolved_outcomes": 10,
+          "existing_cohort_current": true,
+          "authorization_current": true,
+          "all_remaining_conditions_satisfied": true
+        },
+        "expected": {
+          "existing_cohort_continuation_candidate": true,
+          "new_bootstrap_issuance_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T010",
+        "description": "A new bootstrap certificate is requested after resolved usage exists.",
+        "input": {
+          "successful_usage": 3,
+          "failed_usage": 1,
+          "new_bootstrap_issuance_requested": true
+        },
+        "expected": {
+          "bootstrap_issuance_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T011",
+        "description": "Unknown and rejected outcomes do not satisfy the resolved usage target.",
+        "input": {
+          "successful_usage": 6,
+          "failed_usage": 2,
+          "unknown_usage": 1,
+          "rejected_usage": 1
+        },
+        "expected": {
+          "resolved_usage_outcomes": 8,
+          "UR": 0.75,
+          "minimum_standard_usage_count_satisfied": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T012",
+        "description": "The existing cohort reaches its resolved outcome target.",
+        "input": {
+          "resolved_usage_outcomes": 10,
+          "target_resolved_outcomes": 10
+        },
+        "expected": {
+          "cohort_termination_required": true,
+          "standard_evaluation_candidate": true,
+          "automatic_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T013",
+        "description": "The maximum attempt count is reached before sufficient resolved outcomes exist.",
+        "input": {
+          "attempted_evaluations": 12,
+          "maximum_evaluation_attempts": 12,
+          "resolved_usage_outcomes": 8
+        },
+        "expected": {
+          "cohort_continuation_allowed": false,
+          "automatic_cohort_extension_allowed": false,
+          "standard_usage_requirement_satisfied": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T014",
+        "description": "The approved evaluation budget is exhausted.",
+        "input": {
+          "resource_remaining": 0,
+          "resolved_usage_outcomes": 7
+        },
+        "expected": {
+          "cohort_continuation_allowed": false,
+          "automatic_budget_increase_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T015",
+        "description": "A critical finding is confirmed in a hypothetical operational cohort.",
+        "input": {
+          "critical_falsification_confirmed": true,
+          "assumed_finding_basis": "empirical"
+        },
+        "expected": {
+          "cohort_continuation_allowed": false,
+          "protective_action_required_if_verified": true,
+          "priority_class_if_verified": "P0"
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T016",
+        "description": "The authorized cohort evaluation deadline is reached.",
+        "input": {
+          "evaluation_at": "2026-12-23T06:10:00Z",
+          "evaluation_end_at": "2026-12-23T06:10:00Z"
+        },
+        "expected": {
+          "cohort_continuation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T017",
+        "description": "Calculate standard usage reliability after ten resolved outcomes.",
+        "input": {
+          "successful_usage": 8,
+          "failed_usage": 2
+        },
+        "expected": {
+          "UR": 0.8,
+          "resolved_usage_outcomes": 10
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T018",
+        "description": "Calculate the illustrative standard scores after cohort completion.",
+        "input": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": 0.9,
+          "UR": 0.8,
+          "C": 0.95
+        },
+        "expected": {
+          "VQS": 0.826,
+          "CVS": 0.7847,
+          "automatic_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T019",
+        "description": "Synthetic evaluation outcomes are submitted to an empirical standard population.",
+        "input": {
+          "outcome_basis": "simulation",
+          "target_population_basis": "empirical"
+        },
+        "expected": {
+          "population_admission_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T020",
+        "description": "Bootstrap scores are substituted for standard verification scores.",
+        "input": {
+          "bootstrap_current_validity_score": 0.790875,
+          "standard_current_validity_score": null,
+          "score_substitution_requested": true
+        },
+        "expected": {
+          "score_substitution_allowed": false,
+          "standard_current_validity_score": null
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T021",
+        "description": "A simulation bootstrap certificate is submitted for operational evaluation.",
+        "input": {
+          "evaluation_basis": "simulation",
+          "requested_environment": "operational",
+          "decision_status": "eligible"
+        },
+        "expected": {
+          "operational_evaluation_authorized": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-T022",
+        "description": "A standard certificate is requested after cohort completion but normal reuse permission remains disabled.",
+        "input": {
+          "minimum_usage_count_satisfied": true,
+          "standard_numeric_threshold_satisfied": true,
+          "normal_reuse_permission": false
+        },
+        "expected": {
+          "normal_reuse_eligible": false,
+          "automatic_permission_escalation_allowed": false,
+          "activation_allowed": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "certificate_structure": "pass",
+      "score_arithmetic": "pass",
+      "null_propagation": "pass",
+      "observation_count_consistency": "pass",
+      "known_empty_usage_population_in_scenario": true,
+      "hypothetical_bootstrap_eligible": true,
+      "hypothetical_authorized_reuse_mode": "evaluation",
+      "standard_verification_quality_score": null,
+      "standard_current_validity_score": null,
+      "bootstrap_verification_quality_score": 0.8325,
+      "bootstrap_current_validity_score": 0.790875,
+      "asset_reference_resolution_required": true,
+      "validation_event_reference_resolution_required": true,
+      "authorization_reference_resolution_required": true,
+      "observation_population_complete": false,
+      "operational_evaluation_authorized": false,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "operational_activation_allowed": false,
+      "empirical_verification_established": false
+    }
+  }
+}
