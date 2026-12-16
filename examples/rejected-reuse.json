@@ -1,0 +1,490 @@
+{
+  "event_id": "40000000-0000-4000-8000-000000000013",
+  "record_id": "10000000-0000-4000-8000-000000000021",
+  "asset_id": "20000000-0000-4000-8000-000000000021",
+  "asset_version": 1,
+  "context_id": "CTX-002",
+  "actor": "ras-simulation-consumer-001",
+  "reuse_mode": "normal",
+  "reuse_type": "rejected",
+  "outcome": "unknown",
+  "outcome_basis": "simulation",
+  "outcome_criteria": null,
+  "outcome_details": "The proposed reasoning reuse was rejected before execution. No reasoning execution outcome exists.",
+  "component_refs": [],
+  "decision_reason": "An applicable context-specific restriction prevents reuse. The existing certificate does not establish eligibility in the requested context.",
+  "reason_codes": [
+    "ACTIVE_RESTRICTION",
+    "CONTEXT_MISMATCH"
+  ],
+  "certificate_ref": null,
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "decision_state_revision": 6,
+  "baseline_cost": null,
+  "actual_cost": 30,
+  "cost_unit": "virtual-rp",
+  "measurement_type": "simulation",
+  "accounting_context": {
+    "task_ref": "TASK-SIM-REJECTED-001",
+    "resource_boundary": "Resource consumption incurred during reasoning asset discovery and reuse eligibility assessment before execution.",
+    "baseline_method": "No comparable execution baseline has been established.",
+    "comparison_criteria": "Decision overhead is recorded separately from reasoning execution costs. No execution-level resource reduction is calculated.",
+    "quality_criteria": "Detect applicable restrictions and prevent unauthorized reasoning reuse.",
+    "actual_measurement_type": "simulation",
+    "accounting_profile": "ras-reuse-accounting-v0.1",
+    "accounting_profile_version": "0.1.0",
+    "baseline_ref": null,
+    "resource_event_refs": [],
+    "included_operations": [
+      "question_interpretation",
+      "asset_discovery",
+      "certificate_resolution",
+      "context_validation",
+      "restriction_check",
+      "decision_recording"
+    ],
+    "excluded_operations": [
+      "reasoning_execution",
+      "reasoning_adaptation",
+      "execution_output_evaluation",
+      "new_reasoning_generation",
+      "asset_registration",
+      "asset_maintenance"
+    ],
+    "limitations": [
+      "All resource values are synthetic.",
+      "Only pre-execution decision overhead is represented.",
+      "No equivalent execution baseline is available.",
+      "No empirical resource savings are established.",
+      "No physical energy consumption has been measured."
+    ]
+  },
+  "request_id": "50000000-0000-4000-8000-000000000013",
+  "supersedes_event_id": null,
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Synthetic rejected-reuse reference scenario",
+    "source_refs": [
+      "SIM-REUSE-REJECTED-001"
+    ],
+    "question_refs": [
+      "QUESTION-SIM-REJECTED-001"
+    ],
+    "model_refs": [],
+    "external_refs": [],
+    "circulation_event_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "This event is a synthetic reference fixture.",
+      "The restriction is hypothetical.",
+      "No operational reasoning execution occurred.",
+      "No empirical critical falsification is established.",
+      "No real operational authorization is granted."
+    ]
+  },
+  "decided_at": "2026-12-16T01:50:00Z",
+  "occurred_at": "2026-12-16T01:50:00Z",
+  "recorded_at": "2026-12-16T01:50:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-REJECTED-REUSE-001",
+    "fixture_type": "valid-reuse-event",
+    "synthetic": true,
+    "decision_status": "rejected",
+    "decision_is_hypothetical": true,
+    "operational_execution_authorized": false,
+    "reasoning_question": "Can the shared dependency risk model be reused in a context that has not established current applicability?",
+    "requested_reuse": {
+      "requested_reuse_mode": "normal",
+      "requested_reuse_type": "full",
+      "requested_component_refs": [],
+      "requested_context_id": "CTX-002",
+      "requested_asset_version": 1,
+      "implicit_version_substitution_allowed": false
+    },
+    "simulated_asset_state": {
+      "validation_status": "verified",
+      "metabolic_status": "active",
+      "state_revision": 6,
+      "normal_reuse_permission": true,
+      "partial_reuse_permission": true,
+      "review_required": false,
+      "asset_wide_restriction_present": false,
+      "context_specific_restriction_present": true
+    },
+    "certificate_assessment": {
+      "inspected_certificate_ref": "VGS-CERT-SIM-001",
+      "certificate_context_id": "CTX-001",
+      "requested_context_id": "CTX-002",
+      "certificate_evaluation_mode": "standard",
+      "certificate_evaluation_basis": "simulation",
+      "certificate_record_identity_matches": true,
+      "certificate_policy_matches": true,
+      "certificate_context_matches": false,
+      "certificate_scope_compatible": false,
+      "certificate_authorizes_requested_reuse": false,
+      "certificate_global_revocation_established": false
+    },
+    "historical_score_snapshot": {
+      "reproducibility": 0.84,
+      "falsification_resistance": 0.78,
+      "evidence_quality": 0.9,
+      "usage_reliability": 0.88,
+      "verification_quality_score": 0.842,
+      "context_compatibility": 0.95,
+      "current_validity_score": 0.7999,
+      "score_context_id": "CTX-001",
+      "score_basis": "simulation",
+      "reference_activation_threshold": 0.75,
+      "historical_score_exceeds_reference_threshold": true,
+      "historical_score_applies_to_requested_context": false,
+      "requested_context_current_validity_score": null,
+      "score_overrides_blocking_restriction": false
+    },
+    "restriction_assessment": {
+      "restriction_ref": "RST-SIM-CTX-002",
+      "restriction_status": "open",
+      "restriction_origin": "synthetic-reference-scenario",
+      "scope": {
+        "scope_type": "context",
+        "context_id": "CTX-002",
+        "component_refs": [],
+        "description": "Reuse is blocked pending resolution of applicability in the alternative context."
+      },
+      "restriction_applies_to_requested_context": true,
+      "restriction_applies_to_all_contexts": false,
+      "restriction_blocks_full_reuse": true,
+      "restriction_blocks_partial_reuse": true,
+      "restriction_check_result": "fail",
+      "critical_falsification_confirmed": false,
+      "automatic_global_invalidation_required": false
+    },
+    "simulated_gate_result": {
+      "structural_integrity": "pass",
+      "mandatory_assumptions": "unknown",
+      "required_dependencies": "unknown",
+      "reuse_permission": "pass",
+      "required_evidence": "unknown",
+      "required_observations": "unknown",
+      "blocking_restriction": "fail",
+      "critical_falsification": null,
+      "mandatory_review_pending": null
+    },
+    "decision_trace": [
+      {
+        "step": 1,
+        "check": "record_resolution",
+        "result": "pass",
+        "description": "The exact reasoning record is resolved."
+      },
+      {
+        "step": 2,
+        "check": "local_operational_state",
+        "result": "pass",
+        "description": "The simulated asset is active and has normal reuse permission."
+      },
+      {
+        "step": 3,
+        "check": "certificate_context",
+        "result": "fail",
+        "description": "The inspected certificate covers CTX-001 rather than CTX-002."
+      },
+      {
+        "step": 4,
+        "check": "restriction_resolution",
+        "result": "fail",
+        "description": "An open context-specific restriction applies to CTX-002."
+      },
+      {
+        "step": 5,
+        "check": "remaining_mandatory_conditions",
+        "result": "unknown",
+        "description": "Further checks are unnecessary for the current rejection decision."
+      },
+      {
+        "step": 6,
+        "check": "final_reuse_decision",
+        "result": "fail",
+        "description": "Reject the requested reuse without executing the reasoning structure."
+      }
+    ],
+    "termination": {
+      "termination_reason": "CONFIRMED_BLOCKING_CONDITION",
+      "evaluation_completed_for_decision": true,
+      "all_gate_checks_completed": false,
+      "early_termination_applied": true,
+      "reasoning_execution_started": false,
+      "reasoning_execution_completed": false,
+      "additional_reasoning_authorized": false,
+      "resource_budget_exhausted": false
+    },
+    "resource_breakdown": {
+      "baseline": null,
+      "actual": {
+        "question_interpretation": 5,
+        "asset_discovery": 5,
+        "certificate_resolution": 5,
+        "context_validation": 5,
+        "restriction_check": 5,
+        "decision_recording": 5,
+        "total": 30
+      },
+      "reasoning_execution_cost": 0,
+      "decision_overhead": 30,
+      "subsequent_new_reasoning_cost": null
+    },
+    "resource_calculation": {
+      "difference_formula_profile": "resource-difference-v0.1",
+      "reduction_formula_profile": "rrr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "expected_resource_difference": null,
+      "expected_resource_reduction_rate": null,
+      "expected_net_resource_benefit": null,
+      "execution_prevented": true,
+      "avoided_execution_cost": null,
+      "decision_overhead_recorded": true,
+      "lifecycle_accounting_complete": false,
+      "empirical_resource_savings_established": false
+    },
+    "usage_feedback": {
+      "execution_outcome": "unknown",
+      "execution_outcome_exists": false,
+      "outcome_resolved": false,
+      "decision_resolved": true,
+      "reasoning_structure_modified": false,
+      "new_asset_created": false,
+      "new_counterevidence_detected": false,
+      "new_metabolism_event_required": false,
+      "existing_restriction_preserved": true,
+      "eligible_for_simulation_execution_population": false,
+      "eligible_for_empirical_usage_population": false,
+      "eligible_for_default_full_reuse_ur_population": false
+    },
+    "follow_up_policy": {
+      "allow_retry_without_condition_change": false,
+      "allow_context_substitution_without_authorization": false,
+      "allow_partial_reuse_to_bypass_context_restriction": false,
+      "allow_restriction_release_by_reuse_consumer": false,
+      "require_current_state_recheck": true,
+      "require_context_specific_verification": true,
+      "require_authorized_restriction_resolution": true,
+      "new_reasoning_requires_separate_authorization": true,
+      "automatic_new_reasoning_started": false,
+      "recommended_action": "reevaluate"
+    },
+    "attribution": {
+      "required": true,
+      "origin_trace_preserved": true,
+      "origin_record_id": "10000000-0000-4000-8000-000000000021",
+      "origin_asset_version": 1,
+      "origin_organization": "Kazene Research Institute",
+      "reasoning_reuse_completed": false,
+      "successful_reuse_credit_assigned": false,
+      "monetary_settlement_performed": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "REJECTED-T001",
+        "description": "An applicable context-specific restriction prevents reuse.",
+        "input": {
+          "restriction_open": true,
+          "restriction_context": "CTX-002",
+          "requested_context": "CTX-002"
+        },
+        "expected": {
+          "decision_status": "rejected",
+          "execution_started": false,
+          "reason_code": "ACTIVE_RESTRICTION"
+        }
+      },
+      {
+        "test_id": "REJECTED-T002",
+        "description": "A high historical validity score cannot override an applicable restriction.",
+        "input": {
+          "historical_current_validity_score": 0.95,
+          "blocking_restriction": true
+        },
+        "expected": {
+          "decision_status": "rejected",
+          "score_override_allowed": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T003",
+        "description": "A certificate belongs to a different evaluation context.",
+        "input": {
+          "certificate_context": "CTX-001",
+          "requested_context": "CTX-002"
+        },
+        "expected": {
+          "certificate_scope_compatible": false,
+          "reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T004",
+        "description": "A rejected event incorrectly declares a successful execution outcome.",
+        "input": {
+          "reuse_type": "rejected",
+          "outcome": "success"
+        },
+        "expected": {
+          "schema": "fail"
+        }
+      },
+      {
+        "test_id": "REJECTED-T005",
+        "description": "A rejected event incorrectly declares a failed execution outcome.",
+        "input": {
+          "reuse_type": "rejected",
+          "outcome": "failure"
+        },
+        "expected": {
+          "schema": "fail"
+        }
+      },
+      {
+        "test_id": "REJECTED-T006",
+        "description": "Rejection is submitted to the usage reliability population.",
+        "input": {
+          "reuse_type": "rejected",
+          "outcome": "unknown"
+        },
+        "expected": {
+          "successful_usage_increment": 0,
+          "failed_usage_increment": 0,
+          "ur_denominator_increment": 0
+        }
+      },
+      {
+        "test_id": "REJECTED-T007",
+        "description": "A reuse decision incurs resource costs without execution.",
+        "input": {
+          "decision_overhead": 30,
+          "reasoning_execution_cost": 0,
+          "baseline_cost": null
+        },
+        "expected": {
+          "actual_cost": 30,
+          "resource_difference": null,
+          "resource_reduction_rate": null
+        }
+      },
+      {
+        "test_id": "REJECTED-T008",
+        "description": "Partial reuse is requested to bypass a context-wide restriction.",
+        "input": {
+          "requested_reuse_type": "partial",
+          "requested_component_refs": [1, 2, 3, 4],
+          "context_restriction_applies": true
+        },
+        "expected": {
+          "decision_status": "rejected",
+          "restriction_bypass_allowed": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T009",
+        "description": "A restriction belongs to an unrelated context.",
+        "input": {
+          "restriction_context": "CTX-002",
+          "requested_context": "CTX-001",
+          "restriction_scope": "context"
+        },
+        "expected": {
+          "restriction_blocks_requested_context": false,
+          "overall_eligibility_established": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T010",
+        "description": "Mandatory applicability conditions are unknown without a confirmed blocking condition.",
+        "input": {
+          "mandatory_assumptions": "unknown",
+          "confirmed_blocking_condition": false
+        },
+        "expected": {
+          "decision_status": "deferred",
+          "execution_started": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T011",
+        "description": "A confirmed blocker exists alongside unresolved conditions.",
+        "input": {
+          "blocking_restriction": "fail",
+          "mandatory_assumptions": "unknown",
+          "required_dependencies": "unknown"
+        },
+        "expected": {
+          "decision_status": "rejected",
+          "all_checks_must_complete_before_rejection": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T012",
+        "description": "A consumer attempts to release the restriction directly.",
+        "input": {
+          "actor_authorized_to_release": false,
+          "restriction_release_requested": true
+        },
+        "expected": {
+          "restriction_release_allowed": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T013",
+        "description": "A restriction is released through an authorized lifecycle event.",
+        "input": {
+          "restriction_release_authorized": true,
+          "restriction_currently_open": false,
+          "current_eligibility_rechecked": false
+        },
+        "expected": {
+          "automatic_reuse_allowed": false,
+          "new_eligibility_evaluation_required": true
+        }
+      },
+      {
+        "test_id": "REJECTED-T014",
+        "description": "Repeated rejected requests reference an unchanged blocked state.",
+        "input": {
+          "previous_decision_status": "rejected",
+          "state_revision_changed": false,
+          "relevant_conditions_changed": false
+        },
+        "expected": {
+          "previous_rejection_reusable_as_prefilter": true,
+          "unbounded_retry_allowed": false
+        }
+      },
+      {
+        "test_id": "REJECTED-T015",
+        "description": "Reuse is rejected and an alternative reasoning approach is proposed.",
+        "input": {
+          "reuse_decision": "rejected",
+          "new_reasoning_authorized": false
+        },
+        "expected": {
+          "automatic_new_reasoning_started": false,
+          "separate_authorization_required": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "reuse_event_structure": "pass",
+      "decision_outcome_consistency": "pass",
+      "reference_resolution_required": true,
+      "restriction_reference_resolution_required": true,
+      "reasoning_execution_performed": false,
+      "resource_arithmetic": "pass",
+      "empirical_ur_contribution": false,
+      "default_full_reuse_ur_contribution": false,
+      "operational_reuse_authorized": false,
+      "resource_reduction_available": false,
+      "net_resource_benefit_available": false
+    }
+  }
+}
