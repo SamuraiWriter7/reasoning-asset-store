@@ -1,0 +1,186 @@
+{
+  "event_id": "40000000-0000-4000-8000-000000000011",
+  "record_id": "10000000-0000-4000-8000-000000000021",
+  "asset_id": "20000000-0000-4000-8000-000000000021",
+  "asset_version": 1,
+  "context_id": "CTX-001",
+  "actor": "ras-simulation-consumer-001",
+  "reuse_mode": "normal",
+  "reuse_type": "full",
+  "outcome": "success",
+  "outcome_basis": "simulation",
+  "outcome_criteria": "The reused reasoning structure produces a conclusion satisfying the declared synthetic task requirements and preserves all mandatory assumptions and applicability boundaries.",
+  "outcome_details": "The complete reasoning structure was reused successfully within the synthetic evaluation scenario. No real operational execution or empirical resource reduction is claimed.",
+  "component_refs": [],
+  "decision_reason": "All required reuse conditions are assumed to pass within the isolated simulation scenario.",
+  "reason_codes": [
+    "REUSE_ELIGIBLE"
+  ],
+  "certificate_ref": "VGS-CERT-SIM-001",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "decision_state_revision": 5,
+  "baseline_cost": 1000,
+  "actual_cost": 250,
+  "cost_unit": "virtual-rp",
+  "measurement_type": "simulation",
+  "accounting_context": {
+    "task_ref": "TASK-SIM-FULL-001",
+    "resource_boundary": "Per-task reasoning resource consumption, including discovery, verification, adaptation, execution, and output evaluation.",
+    "baseline_method": "Generate an equivalent reasoning structure from the original question without reusing a stored reasoning asset.",
+    "comparison_criteria": "Both approaches must satisfy equivalent task requirements, output quality criteria, and accounting boundaries.",
+    "quality_criteria": "Equivalent conditional conclusion, preservation of mandatory assumptions, explicit uncertainty handling, and equivalent applicability boundaries.",
+    "baseline_measurement_type": "simulation",
+    "actual_measurement_type": "simulation",
+    "accounting_profile": "ras-reuse-accounting-v0.1",
+    "accounting_profile_version": "0.1.0",
+    "baseline_ref": "BASELINE-SIM-001",
+    "resource_event_refs": [],
+    "included_operations": [
+      "question_interpretation",
+      "asset_discovery",
+      "certificate_resolution",
+      "eligibility_check",
+      "context_validation",
+      "dependency_validation",
+      "reasoning_adaptation",
+      "reasoning_execution",
+      "output_evaluation"
+    ],
+    "excluded_operations": [
+      "original_asset_creation",
+      "asset_registration",
+      "historical_asset_verification",
+      "periodic_asset_maintenance",
+      "repository_infrastructure_maintenance"
+    ],
+    "limitations": [
+      "All resource values are synthetic.",
+      "The accounting boundary covers one reasoning task only.",
+      "Lifecycle costs are not included.",
+      "Resource comparability is assumed for this simulation.",
+      "No physical energy consumption has been measured."
+    ]
+  },
+  "request_id": "50000000-0000-4000-8000-000000000011",
+  "supersedes_event_id": null,
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Synthetic full-reuse reference scenario",
+    "source_refs": [
+      "SIM-REUSE-FULL-001"
+    ],
+    "question_refs": [
+      "QUESTION-SIM-001"
+    ],
+    "model_refs": [],
+    "external_refs": [],
+    "circulation_event_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "This event is a synthetic reference fixture.",
+      "No independent empirical evaluation has been performed.",
+      "The referenced certificate is a simulation certificate.",
+      "The event does not authorize operational reuse."
+    ]
+  },
+  "decided_at": "2026-12-16T01:40:00Z",
+  "occurred_at": "2026-12-16T01:40:10Z",
+  "recorded_at": "2026-12-16T01:40:11Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-FULL-REUSE-001",
+    "fixture_type": "valid-reuse-event",
+    "synthetic": true,
+    "decision_status": "eligible",
+    "decision_is_hypothetical": true,
+    "operational_execution_authorized": false,
+    "reasoning_question": "Can apparently independent systems remain exposed to correlated failure through a shared critical dependency?",
+    "reuse_scope": {
+      "scope_type": "full-asset",
+      "all_reasoning_components_selected": true,
+      "implicit_version_substitution": false,
+      "mandatory_assumptions_preserved": true,
+      "dependency_closure_assumed_valid": true,
+      "attribution_preserved": true
+    },
+    "simulated_gate_result": {
+      "structural_integrity": "pass",
+      "mandatory_assumptions": "pass",
+      "required_dependencies": "pass",
+      "reuse_permission": "pass",
+      "required_evidence": "pass",
+      "required_observations": "pass",
+      "blocking_restriction": "pass",
+      "critical_falsification": false,
+      "mandatory_review_pending": false
+    },
+    "simulated_asset_state": {
+      "validation_status": "verified",
+      "metabolic_status": "active",
+      "state_revision": 5,
+      "certificate_current": true,
+      "normal_reuse_permission": true
+    },
+    "resource_breakdown": {
+      "baseline": {
+        "question_interpretation": 50,
+        "knowledge_discovery": 150,
+        "reasoning_construction": 600,
+        "output_evaluation": 200,
+        "total": 1000
+      },
+      "actual": {
+        "question_interpretation": 20,
+        "asset_discovery": 30,
+        "certificate_resolution": 10,
+        "eligibility_check": 20,
+        "context_validation": 30,
+        "dependency_validation": 20,
+        "reasoning_adaptation": 40,
+        "reasoning_execution": 50,
+        "output_evaluation": 30,
+        "total": 250
+      }
+    },
+    "resource_calculation": {
+      "difference_formula_profile": "resource-difference-v0.1",
+      "reduction_formula_profile": "rrr-ratio-v0.1",
+      "formula_version": "0.1.0",
+      "expected_resource_difference": 750,
+      "expected_resource_reduction_rate": 0.75,
+      "expected_net_resource_benefit": null,
+      "registration_cost": null,
+      "maintenance_cost": null,
+      "lifecycle_accounting_complete": false,
+      "empirical_resource_savings_established": false
+    },
+    "usage_feedback": {
+      "execution_outcome": "success",
+      "outcome_resolved": true,
+      "reasoning_structure_modified": false,
+      "new_asset_created": false,
+      "counterevidence_detected": false,
+      "metabolism_event_required": false,
+      "eligible_for_simulation_usage_population": true,
+      "eligible_for_empirical_usage_population": false
+    },
+    "attribution": {
+      "required": true,
+      "preserved": true,
+      "origin_record_id": "10000000-0000-4000-8000-000000000021",
+      "origin_asset_version": 1,
+      "origin_organization": "Kazene Research Institute",
+      "monetary_settlement_performed": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "reuse_event_structure": "pass",
+      "reference_resolution_required": true,
+      "resource_arithmetic": "pass",
+      "empirical_ur_contribution": false,
+      "operational_reuse_authorized": false,
+      "net_resource_benefit_available": false
+    }
+  }
+}
