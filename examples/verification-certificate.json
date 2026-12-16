@@ -1,0 +1,726 @@
+{
+  "certificate_id": "VGS-CERT-SIM-001",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "asset_id": "20000000-0000-4000-8000-000000000021",
+  "record_id": "10000000-0000-4000-8000-000000000021",
+  "asset_version": 1,
+  "evaluation_mode": "standard",
+  "evaluation_basis": "simulation",
+  "evaluation_profile": "empirical-default-v0.1",
+  "formula_profile": "vqs-weighted-v0.1",
+  "formula_version": "0.1.0",
+  "evidence_profile": "empirical-default-v0.1",
+  "evidence_profile_version": "0.1.0",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "context_id": "CTX-001",
+  "validation_status": "review",
+  "metabolic_status": "dormant",
+  "evaluated_state_revision": 2,
+  "hard_gates": {
+    "structural_integrity": "unknown",
+    "mandatory_assumptions": "unknown",
+    "required_dependencies": "unknown",
+    "reuse_permission": "unknown",
+    "required_evidence": "unknown",
+    "required_observations": "fail",
+    "blocking_restriction": "unknown",
+    "critical_falsification": null,
+    "mandatory_review_pending": true
+  },
+  "scores": {
+    "reproducibility": 0.84,
+    "falsification_resistance": 0.78,
+    "evidence_quality": null,
+    "usage_reliability": null,
+    "verification_quality_score": null,
+    "context_compatibility": null,
+    "current_validity_score": null,
+    "bootstrap_verification_quality_score": null,
+    "bootstrap_current_validity_score": null
+  },
+  "observations": {
+    "reproduction_trials": 100,
+    "successful_reproductions": 84,
+    "falsification_trials": 100,
+    "survived_falsification_trials": 78,
+    "successful_usage": null,
+    "failed_usage": null,
+    "unknown_usage": null,
+    "rejected_usage": null
+  },
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Conditional structural assessment of correlated failure exposure caused by shared critical dependencies.",
+    "context_id": "CTX-001",
+    "assumptions": [
+      "Two or more evaluated components share a dependency.",
+      "The shared dependency is necessary for the evaluated system function.",
+      "Failure of the shared dependency can interrupt the evaluated function.",
+      "Sufficient independent fallback is unavailable in the evaluated scenario.",
+      "The architecture and dependency inventory are sufficiently complete.",
+      "The evaluated failure scenario and operational context are explicitly declared.",
+      "The assessment concerns conditional structural exposure rather than measured failure probability."
+    ],
+    "assumption_refs": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+    ],
+    "component_refs": [],
+    "invalidation_conditions": [
+      "A mandatory assumption is violated.",
+      "A required dependency becomes invalid or unresolved.",
+      "The evaluated architecture materially changes.",
+      "The declared failure propagation mechanism is invalidated.",
+      "Independent fallback changes the applicability of the conclusion.",
+      "A material counterexample defeats the scoped reasoning conclusion.",
+      "The current evaluation context becomes incompatible."
+    ],
+    "limitations": [
+      "The declared scope is an evaluation target, not an authorized reuse scope.",
+      "All resolved numerical observations are synthetic.",
+      "The individual observation populations have not been materialized.",
+      "Empirical evidence quality has not been established.",
+      "Usage reliability has not been established.",
+      "Current contextual compatibility has not been established.",
+      "This certificate does not authorize operational reuse."
+    ],
+    "excluded_contexts": [
+      "CTX-002"
+    ]
+  },
+  "review": {
+    "last_verified_at": null,
+    "review_due_at": null,
+    "review_required": true
+  },
+  "decision": {
+    "verification_result": "unknown",
+    "status": "deferred",
+    "authorized_reuse_mode": "none",
+    "scope": {
+      "scope_type": "context",
+      "context_id": "CTX-001",
+      "component_refs": [],
+      "description": "Deferred verification decision for the complete reasoning structure in the declared synthetic context."
+    },
+    "reason_codes": [
+      "INSUFFICIENT_VERIFICATION_OBSERVATIONS",
+      "EVIDENCE_QUALITY_UNRESOLVED",
+      "USAGE_RELIABILITY_UNRESOLVED",
+      "CONTEXT_COMPATIBILITY_UNRESOLVED",
+      "MANDATORY_GATES_UNRESOLVED",
+      "REVIEW_REQUIRED",
+      "SIMULATION_ONLY"
+    ],
+    "recommended_validation_status": "review",
+    "recommended_metabolic_status": "dormant"
+  },
+  "provenance": {
+    "evaluation_method": "Partial synthetic verification assessment using declared reproduction and falsification event aggregates without imputing missing evaluation metrics.",
+    "evaluators": [
+      "ras-simulation-evaluator-001",
+      "ras-simulation-evaluator-002"
+    ],
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "validation_event_refs": [
+      "70000000-0000-4000-8000-000000000021",
+      "70000000-0000-4000-8000-000000000022"
+    ],
+    "usage_event_refs": [],
+    "observation_population": {
+      "population_id": "POP-VGS-SIM-001",
+      "evaluation_basis": "simulation",
+      "population_cutoff_at": "2026-12-16T01:15:00Z",
+      "reproduction_population_ref": "POP-REPRO-SIM-001",
+      "falsification_population_ref": "POP-FALS-SIM-001",
+      "reproduction_aggregate_available": true,
+      "falsification_aggregate_available": true,
+      "individual_trial_records_available": false,
+      "evidence_review_available": false,
+      "applicability_review_available": false,
+      "usage_population_available": false,
+      "usage_population_known_empty": false,
+      "population_complete": false,
+      "population_independence_established": false,
+      "empirical_population_eligible": false,
+      "duplicate_trial_exclusion_verified": false,
+      "superseded_event_resolution_verified": false
+    },
+    "supersedes_certificate_refs": [],
+    "resource_event_refs": [],
+    "external_refs": [],
+    "limitations": [
+      "The certificate is an experimental synthetic assessment record.",
+      "Referenced reproduction and falsification observations are aggregate fixtures.",
+      "Individual trial observations are unavailable.",
+      "The listed evidence references identify conceptual evidence rather than verified empirical support.",
+      "No independent evidence quality assessment has been completed.",
+      "No complete eligible usage population is available.",
+      "No current applicability assessment has been completed.",
+      "The absence of critical falsification in a synthetic event does not establish its operational absence.",
+      "No empirical verification has been established.",
+      "This certificate is not a cryptographic attestation.",
+      "No operational activation or reuse is authorized."
+    ]
+  },
+  "evaluated_at": "2026-12-16T01:15:00Z",
+  "issued_at": "2026-12-16T01:15:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-CERTIFICATE-001",
+    "fixture_type": "valid-verification-certificate",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "certificate_kind": "deferred-verification-assessment",
+    "certificate_is_activation_authorization": false,
+    "certificate_is_empirical_attestation": false,
+    "cryptographic_signature_present": false,
+    "simulation_boundary": {
+      "operational_execution_authorized": false,
+      "operational_activation_allowed": false,
+      "empirical_verification_established": false,
+      "empirical_population_eligible": false,
+      "operational_database_activation_allowed": false
+    },
+    "related_asset": {
+      "repository_path": "examples/active-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000021",
+      "asset_version": 1,
+      "evaluated_state_revision": 2,
+      "hypothetical_active_snapshot_revision": 5,
+      "hypothetical_active_snapshot_supported_by_this_certificate": false,
+      "historical_state_resolution_required": true
+    },
+    "observation_resolution": {
+      "reproduction": {
+        "event_ref": "70000000-0000-4000-8000-000000000021",
+        "repository_path": "examples/validation-event.json",
+        "valid_trials": 100,
+        "successful_trials": 84,
+        "score": 0.84,
+        "aggregate_available": true,
+        "individual_trials_audited": false,
+        "empirical": false
+      },
+      "falsification": {
+        "event_ref": "70000000-0000-4000-8000-000000000022",
+        "repository_path": "examples/falsification-event.json",
+        "valid_trials": 100,
+        "survived_trials": 78,
+        "score": 0.78,
+        "aggregate_available": true,
+        "individual_trials_audited": false,
+        "simulated_critical_falsification": false,
+        "operational_criticality_resolved": false,
+        "empirical": false
+      },
+      "evidence_review": {
+        "event_ref": null,
+        "assessment_available": false,
+        "conceptual_evidence_level": "E0",
+        "evidence_quality": null
+      },
+      "usage_reliability": {
+        "eligible_usage_event_refs": [],
+        "population_complete": false,
+        "population_known_empty": false,
+        "successful_usage": null,
+        "failed_usage": null,
+        "usage_reliability": null
+      },
+      "applicability_review": {
+        "event_ref": null,
+        "assessment_available": false,
+        "context_compatibility": null
+      }
+    },
+    "score_calculation": {
+      "reproducibility": {
+        "function_id": "calculate_rs",
+        "numerator": 84,
+        "denominator": 100,
+        "result": 0.84,
+        "basis": "simulation"
+      },
+      "falsification_resistance": {
+        "function_id": "calculate_fr",
+        "numerator": 78,
+        "denominator": 100,
+        "result": 0.78,
+        "basis": "simulation"
+      },
+      "verification_quality": {
+        "function_id": "calculate_vqs",
+        "formula": "0.3 * RS + 0.3 * FR + 0.2 * EV + 0.2 * UR",
+        "required_inputs": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": null,
+          "UR": null
+        },
+        "known_weighted_contribution": 0.486,
+        "known_weight_sum": 0.6,
+        "result": null,
+        "calculation_status": "unresolved",
+        "missing_inputs": ["EV", "UR"],
+        "missing_inputs_imputed": false,
+        "weights_renormalized": false
+      },
+      "current_validity": {
+        "function_id": "calculate_cvs",
+        "formula": "VQS * C",
+        "required_inputs": {
+          "VQS": null,
+          "C": null
+        },
+        "result": null,
+        "calculation_status": "unresolved"
+      },
+      "precision_policy": {
+        "registry_is_authoritative": true,
+        "compare_before_snapshot_rounding": true,
+        "snapshot_decimal_places": 12,
+        "snapshot_rounding": "ROUND_HALF_EVEN"
+      }
+    },
+    "reference_threshold_assessment": {
+      "minimum_reproduction_trials": 10,
+      "minimum_falsification_trials": 10,
+      "minimum_resolved_usage_outcomes": 10,
+      "minimum_reproducibility": 0.7,
+      "minimum_current_validity": 0.75,
+      "synthetic_reproduction_count_satisfied": true,
+      "synthetic_falsification_count_satisfied": true,
+      "synthetic_reproducibility_threshold_satisfied": true,
+      "eligible_usage_observation_requirement_satisfied": false,
+      "current_validity_threshold_satisfied": null,
+      "all_operational_requirements_satisfied": false,
+      "registry_is_authoritative": true
+    },
+    "illustrative_complete_score": {
+      "illustration_only": true,
+      "authoritative_certificate_score": false,
+      "observation_population_materialized": false,
+      "scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.88,
+        "verification_quality_score": 0.842,
+        "context_compatibility": 0.95,
+        "current_validity_score": 0.7999
+      },
+      "assumed_usage_counts": {
+        "successful_usage": 88,
+        "failed_usage": 12
+      },
+      "assumed_values_used_for_certificate_decision": false,
+      "reference_purpose": "Preserve arithmetic compatibility with earlier hypothetical active-state examples.",
+      "activation_authorized": false
+    },
+    "bootstrap_assessment": {
+      "bootstrap_requested": false,
+      "usage_population_known_empty": false,
+      "evidence_quality_resolved": false,
+      "context_compatibility_resolved": false,
+      "bootstrap_eligible": false,
+      "bootstrap_verification_quality_score": null,
+      "bootstrap_current_validity_score": null,
+      "allow_unknown_usage_as_zero": false,
+      "allow_automatic_standard_to_bootstrap_conversion": false,
+      "allow_bootstrap_to_authorize_normal_activation": false
+    },
+    "temporal_cutoff_contract": {
+      "evaluation_cutoff_at": "2026-12-16T01:15:00Z",
+      "require_observation_occurred_before_or_at_cutoff": true,
+      "require_observation_recorded_before_or_at_cutoff": true,
+      "allow_future_usage_observations": false,
+      "allow_certificate_to_use_its_own_future_outcomes": false,
+      "excluded_future_usage_event_refs": [
+        "40000000-0000-4000-8000-000000000011",
+        "40000000-0000-4000-8000-000000000012",
+        "40000000-0000-4000-8000-000000000013"
+      ],
+      "successful_verification_timestamp_established": false,
+      "review_deadline_established": false,
+      "allow_deferred_certificate_to_reset_review_deadline": false
+    },
+    "certificate_decision_contract": {
+      "decision_status": "deferred",
+      "verification_result": "unknown",
+      "authorized_reuse_mode": "none",
+      "normal_reuse_allowed": false,
+      "partial_reuse_allowed": false,
+      "controlled_reuse_allowed": false,
+      "authorized_nonreuse_validation_may_be_considered": true,
+      "automatic_verified_transition_allowed": false,
+      "automatic_activation_allowed": false,
+      "certificate_issuance_implies_verification_success": false,
+      "certificate_issuance_implies_current_eligibility": false,
+      "known_critical_falsification_overrides_scores": true,
+      "mandatory_unknown_gate_blocks_reuse": true,
+      "mandatory_review_pending_blocks_reuse": true,
+      "missing_observations_may_produce_deferred_decision": true
+    },
+    "certificate_integrity_contract": {
+      "certificate_identity_immutable": true,
+      "certificate_content_immutable": true,
+      "original_certificate_overwrite_allowed": false,
+      "renewed_evaluation_requires_new_certificate": true,
+      "correction_requires_new_audited_record": true,
+      "superseded_certificate_history_preserved": true,
+      "require_exact_record_identity": true,
+      "require_exact_asset_version": true,
+      "require_current_policy_resolution": true,
+      "require_observation_reference_resolution": true,
+      "require_observation_population_validation": true,
+      "require_context_scope_validation": true,
+      "require_current_restriction_check": true,
+      "require_review_deadline_check": true,
+      "require_current_state_revision_check": true,
+      "allow_implicit_version_substitution": false,
+      "allow_metadata_scores_to_override_authoritative_scores": false
+    },
+    "integration_expectations": {
+      "standalone_certificate_schema_expected": "pass",
+      "full_operational_verification_expected": "fail",
+      "positive_activation_fixture_supported": false,
+      "positive_reuse_fixture_supported": false,
+      "related_snapshot_tests_require_explicit_simulation_assumptions": true,
+      "future_positive_certificate_requires_new_certificate_id": true,
+      "allow_overwrite_to_convert_deferred_into_eligible": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "CERT-T001",
+        "description": "Calculate reproduction score from synthetic aggregate observations.",
+        "input": {
+          "successful_reproductions": 84,
+          "reproduction_trials": 100
+        },
+        "expected": {
+          "reproducibility": 0.84
+        }
+      },
+      {
+        "test_id": "CERT-T002",
+        "description": "Calculate falsification resistance from synthetic aggregate observations.",
+        "input": {
+          "survived_falsification_trials": 78,
+          "falsification_trials": 100
+        },
+        "expected": {
+          "falsification_resistance": 0.78
+        }
+      },
+      {
+        "test_id": "CERT-T003",
+        "description": "Standard verification has unresolved required inputs.",
+        "input": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": null,
+          "UR": null
+        },
+        "expected": {
+          "VQS": null,
+          "weights_renormalized": false
+        }
+      },
+      {
+        "test_id": "CERT-T004",
+        "description": "Calculate the illustrative complete verification score.",
+        "input": {
+          "RS": 0.84,
+          "FR": 0.78,
+          "EV": 0.9,
+          "UR": 0.88,
+          "C": 0.95
+        },
+        "expected": {
+          "VQS": 0.842,
+          "CVS": 0.7999,
+          "operational_eligibility_established": false
+        }
+      },
+      {
+        "test_id": "CERT-T005",
+        "description": "A mandatory verification gate remains unknown.",
+        "input": {
+          "mandatory_assumptions": "unknown"
+        },
+        "expected": {
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "CERT-T006",
+        "description": "A deferred certificate is submitted for activation.",
+        "input": {
+          "decision_status": "deferred",
+          "authorized_reuse_mode": "none"
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T007",
+        "description": "An eligible synthetic certificate is submitted for operational activation.",
+        "input": {
+          "decision_status": "eligible",
+          "evaluation_basis": "simulation"
+        },
+        "expected": {
+          "operational_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T008",
+        "description": "An observation occurs after the evaluation cutoff.",
+        "input": {
+          "observation_occurred_at": "2026-12-16T01:40:00Z",
+          "evaluation_cutoff_at": "2026-12-16T01:15:00Z"
+        },
+        "expected": {
+          "observation_population_admission_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T009",
+        "description": "An observation is recorded after the evaluation cutoff.",
+        "input": {
+          "observation_occurred_at": "2026-12-16T01:10:00Z",
+          "observation_recorded_at": "2026-12-16T01:16:00Z",
+          "evaluation_cutoff_at": "2026-12-16T01:15:00Z"
+        },
+        "expected": {
+          "observation_population_admission_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T010",
+        "description": "Future reuse outcomes are used to justify their own prior authorization.",
+        "input": {
+          "future_usage_outcomes_selected": true,
+          "circular_authorization_detected": true
+        },
+        "expected": {
+          "certificate_population_valid": false
+        }
+      },
+      {
+        "test_id": "CERT-T011",
+        "description": "The usage population is unknown rather than confirmed empty.",
+        "input": {
+          "successful_usage": null,
+          "failed_usage": null,
+          "usage_population_known_empty": false
+        },
+        "expected": {
+          "usage_reliability": null,
+          "bootstrap_automatically_eligible": false
+        }
+      },
+      {
+        "test_id": "CERT-T012",
+        "description": "Conceptual evidence is assigned a numerical quality score without assessment.",
+        "input": {
+          "evidence_level": "E0",
+          "evidence_quality_assessment_available": false
+        },
+        "expected": {
+          "evidence_quality": null,
+          "numeric_quality_inference_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T013",
+        "description": "A high historical score conflicts with confirmed critical falsification.",
+        "input": {
+          "current_validity_score": 0.98,
+          "critical_falsification_confirmed": true
+        },
+        "expected": {
+          "affected_scope_reuse_eligible": false,
+          "numeric_override_allowed": false,
+          "priority_class_if_verified": "P0"
+        }
+      },
+      {
+        "test_id": "CERT-T014",
+        "description": "A certificate is reused for a different asset version.",
+        "input": {
+          "certificate_asset_version": 1,
+          "requested_asset_version": 2
+        },
+        "expected": {
+          "certificate_applicable": false
+        }
+      },
+      {
+        "test_id": "CERT-T015",
+        "description": "A certificate is reused outside its declared context.",
+        "input": {
+          "certificate_context_id": "CTX-001",
+          "requested_context_id": "CTX-002"
+        },
+        "expected": {
+          "certificate_applicable": false
+        }
+      },
+      {
+        "test_id": "CERT-T016",
+        "description": "A mandatory review deadline is reached.",
+        "input": {
+          "review_due_at": "2027-12-16T01:20:00Z",
+          "evaluation_at": "2027-12-16T01:20:00Z"
+        },
+        "expected": {
+          "normal_reuse_eligible": false,
+          "review_required": true
+        }
+      },
+      {
+        "test_id": "CERT-T017",
+        "description": "A deferred certificate attempts to reset the review deadline.",
+        "input": {
+          "verification_result": "unknown",
+          "decision_status": "deferred",
+          "review_deadline_extension_requested": true
+        },
+        "expected": {
+          "review_deadline_extension_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T018",
+        "description": "A verification observation is counted twice.",
+        "input": {
+          "duplicate_observation_detected": true
+        },
+        "expected": {
+          "duplicate_counting_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T019",
+        "description": "A superseded observation and its replacement are counted together.",
+        "input": {
+          "original_observation_superseded": true,
+          "replacement_observation_available": true
+        },
+        "expected": {
+          "double_counting_allowed": false,
+          "original_history_preserved": true
+        }
+      },
+      {
+        "test_id": "CERT-T020",
+        "description": "A mandatory runtime dependency becomes ineligible after certificate issuance.",
+        "input": {
+          "certificate_previously_eligible": true,
+          "required_dependency_ready": false
+        },
+        "expected": {
+          "current_normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "CERT-T021",
+        "description": "An applicable restriction is opened after certificate issuance.",
+        "input": {
+          "certificate_previously_eligible": true,
+          "applicable_restriction_open": true
+        },
+        "expected": {
+          "current_normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "CERT-T022",
+        "description": "Illustrative metadata conflicts with authoritative certificate scores.",
+        "input": {
+          "authoritative_current_validity_score": null,
+          "illustrative_current_validity_score": 0.7999
+        },
+        "expected": {
+          "effective_certificate_score": null,
+          "metadata_override_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T023",
+        "description": "An existing certificate is overwritten to change its decision.",
+        "input": {
+          "certificate_identity_matches": true,
+          "decision_content_changed": true
+        },
+        "expected": {
+          "overwrite_allowed": false,
+          "new_certificate_required": true
+        }
+      },
+      {
+        "test_id": "CERT-T024",
+        "description": "A completed reevaluation produces a new certificate.",
+        "input": {
+          "new_certificate_identity": true,
+          "prior_certificate_preserved": true,
+          "supersession_reference_resolved": true
+        },
+        "expected": {
+          "supersession_candidate": true,
+          "automatic_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "CERT-T025",
+        "description": "A hypothetical active snapshot references this deferred certificate.",
+        "input": {
+          "metabolic_status": "active",
+          "certificate_decision_status": "deferred",
+          "certificate_authorized_reuse_mode": "none"
+        },
+        "expected": {
+          "standalone_asset_structure_may_be_valid": true,
+          "integrated_activation_eligibility": false,
+          "positive_activation_fixture_supported": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "certificate_structure": "pass",
+      "score_arithmetic": "pass",
+      "null_propagation": "pass",
+      "temporal_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "historical_state_resolution_required": true,
+      "observation_reference_resolution_required": true,
+      "observation_population_complete": false,
+      "verification_result": "unknown",
+      "decision_status": "deferred",
+      "authorized_reuse_mode": "none",
+      "empirical_verification_established": false,
+      "standard_verification_eligible": false,
+      "bootstrap_verification_eligible": false,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "controlled_reuse_eligible": false,
+      "operational_activation_allowed": false
+    }
+  }
+}
