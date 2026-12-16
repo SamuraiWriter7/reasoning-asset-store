@@ -1,0 +1,681 @@
+{
+  "event_id": "80000000-0000-4000-8000-000000000021",
+  "record_id": "10000000-0000-4000-8000-000000000021",
+  "asset_id": "20000000-0000-4000-8000-000000000021",
+  "asset_version": 1,
+  "event_type": "review_request",
+  "context_id": "CTX-002",
+  "actor": "ras-simulation-governor-001",
+  "actor_type": "human",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "authorization_ref": "AUTH-SIM-CONTEXT-REVIEW-001",
+  "previous_validation_status": "verified",
+  "new_validation_status": "verified",
+  "previous_metabolic_status": "active",
+  "new_metabolic_status": "active",
+  "previous_state_revision": 5,
+  "new_state_revision": 6,
+  "trigger": "context-applicability-uncertainty",
+  "reason": "The requested alternative context has not established compatibility with the verified reasoning scope. Reuse in CTX-002 is suspended pending authorized applicability reassessment while the previously evaluated context remains unaffected by this specific restriction.",
+  "reason_codes": [
+    "CONTEXT_MISMATCH",
+    "CONTEXT_REVIEW_REQUIRED",
+    "SCOPED_RESTRICTION_APPLIED",
+    "SIMULATION_ONLY"
+  ],
+  "validation_event_ref": null,
+  "previous_metadata": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T01:20:00Z",
+    "review_due_at": "2027-12-16T01:20:00Z",
+    "finalized_at": "2026-12-16T00:31:00Z",
+    "normal_reuse": true,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true,
+    "verification_certificate_refs": [
+      "VGS-CERT-SIM-001"
+    ]
+  },
+  "new_metadata": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T01:20:00Z",
+    "review_due_at": "2027-12-16T01:20:00Z",
+    "finalized_at": "2026-12-16T00:31:00Z",
+    "normal_reuse": true,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true,
+    "verification_certificate_refs": [
+      "VGS-CERT-SIM-001"
+    ]
+  },
+  "payload": {
+    "restriction_action": "block",
+    "restriction_id": "RST-SIM-CTX-002",
+    "restriction_scope": {
+      "scope_type": "context",
+      "context_id": "CTX-002",
+      "component_refs": [],
+      "description": "Reuse is blocked pending resolution of applicability in the alternative context."
+    },
+    "priority_class": "P1",
+    "critical_falsification": false,
+    "full_scope_invalidation": false,
+    "certificate_ref": "VGS-CERT-SIM-001",
+    "transition_basis": "simulation",
+    "evaluation_mode": "standard",
+    "evaluation_basis": "simulation",
+    "review_request": {
+      "review_request_id": "REVIEW-SIM-CTX-002",
+      "review_scope": "context",
+      "context_id": "CTX-002",
+      "review_status": "pending",
+      "review_authorization_granted": false,
+      "evaluation_budget_approved": false,
+      "evaluation_started": false,
+      "review_objectives": [
+        "Resolve the requested context.",
+        "Inspect mandatory assumption compatibility.",
+        "Resolve required runtime dependencies.",
+        "Assess evidence applicability.",
+        "Determine current context compatibility.",
+        "Resolve the applicability of the existing certificate."
+      ]
+    },
+    "trigger_assessment": {
+      "assessment_id": "CTX-ASSESS-SIM-002",
+      "assessment_basis": "simulation",
+      "assessment_completed": false,
+      "requested_context_id": "CTX-002",
+      "historically_verified_context_id": "CTX-001",
+      "context_identity_matches": false,
+      "context_compatibility_established": false,
+      "mandatory_assumptions_resolved": false,
+      "required_dependencies_resolved": false,
+      "evidence_applicability_resolved": false,
+      "current_context_compatibility": null,
+      "current_validity_score": null,
+      "critical_falsification_confirmed": false,
+      "semantic_invalidation_established": false,
+      "supporting_operational_validation_event_available": false,
+      "precautionary_restriction_required_in_scenario": true
+    },
+    "authorization_assessment": {
+      "authorization_ref": "AUTH-SIM-CONTEXT-REVIEW-001",
+      "authorization_basis": "simulation",
+      "authorized_actor": "ras-simulation-governor-001",
+      "authorized_operation": "review_request",
+      "authorized_scope": "context",
+      "authorized_context_id": "CTX-002",
+      "authorization_is_hypothetical": true,
+      "simulated_authorization_granted": true,
+      "operational_authorization_granted": false,
+      "allow_asset_wide_invalidation": false,
+      "allow_content_mutation": false,
+      "allow_automatic_activation": false,
+      "allow_restriction_release": false
+    },
+    "state_projection": {
+      "content_version_before": 1,
+      "content_version_after": 1,
+      "validation_status_before": "verified",
+      "validation_status_after": "verified",
+      "metabolic_status_before": "active",
+      "metabolic_status_after": "active",
+      "state_revision_before": 5,
+      "state_revision_after": 6,
+      "state_revision_increment": 1,
+      "global_review_required_before": false,
+      "global_review_required_after": false,
+      "context_review_required_before": false,
+      "context_review_required_after": true,
+      "open_restrictions_before": [],
+      "open_restrictions_after": [
+        "RST-SIM-CTX-002"
+      ],
+      "content_mutated": false,
+      "permissions_changed": false,
+      "review_deadline_changed": false,
+      "certificate_replaced": false,
+      "projection_is_hypothetical": true,
+      "projection_applied_to_operational_database": false
+    },
+    "restriction_effect": {
+      "restriction_id": "RST-SIM-CTX-002",
+      "restriction_status_before": "absent",
+      "restriction_status_after": "open",
+      "affected_context_id": "CTX-002",
+      "affected_component_refs": [],
+      "covers_all_components_in_context": true,
+      "blocks_normal_reuse": true,
+      "blocks_partial_reuse": true,
+      "blocks_controlled_reuse": true,
+      "blocks_historical_discovery": false,
+      "blocks_authorized_validation_activity": false,
+      "asset_wide_restriction": false,
+      "automatic_release_allowed": false,
+      "restriction_expiration_at": null,
+      "review_deadline_is_restriction_release_time": false
+    },
+    "historical_verification": {
+      "certificate_ref": "VGS-CERT-SIM-001",
+      "certificate_context_id": "CTX-001",
+      "evaluation_basis": "simulation",
+      "historical_scores": {
+        "reproducibility": 0.84,
+        "falsification_resistance": 0.78,
+        "evidence_quality": 0.9,
+        "usage_reliability": 0.88,
+        "verification_quality_score": 0.842,
+        "context_compatibility": 0.95,
+        "current_validity_score": 0.7999
+      },
+      "scores_are_assumed_fixture_values": true,
+      "certificate_history_preserved": true,
+      "historical_certificate_overwritten": false,
+      "certificate_scope_extended": false,
+      "historical_score_applied_to_CTX_002": false,
+      "operational_certificate_eligibility_established": false
+    },
+    "context_eligibility_projection": [
+      {
+        "context_id": "CTX-001",
+        "restriction_overlap": false,
+        "certificate_context_matches": true,
+        "global_active_status_preserved": true,
+        "simulated_reuse_candidate": true,
+        "current_full_gate_recheck_required": true,
+        "operational_reuse_authorized": false
+      },
+      {
+        "context_id": "CTX-002",
+        "restriction_overlap": true,
+        "certificate_context_matches": false,
+        "context_review_required": true,
+        "simulated_reuse_candidate": false,
+        "normal_reuse_eligible": false,
+        "partial_reuse_eligible": false,
+        "controlled_reuse_eligible": false,
+        "operational_reuse_authorized": false
+      }
+    ],
+    "resource_accounting": {
+      "measurement_type": "simulation",
+      "cost_unit": "virtual-rp",
+      "resource_boundary": "Synthetic context restriction decision and lifecycle event processing.",
+      "cost_breakdown": {
+        "context_resolution": 5,
+        "authorization_resolution": 5,
+        "restriction_scope_resolution": 5,
+        "state_revision_validation": 5,
+        "event_recording": 5,
+        "projection_processing": 5,
+        "total": 30
+      },
+      "reference_resource_cost": 30,
+      "actual_measured_resource_cost": null,
+      "context_reevaluation_cost": null,
+      "resource_event_refs": [],
+      "empirical_resource_savings_established": false,
+      "included_in_rejected_reuse_event_cost": false
+    },
+    "transaction_contract": {
+      "require_exact_record_resolution": true,
+      "require_actor_authorization": true,
+      "require_current_policy_resolution": true,
+      "require_current_state_revision_match": true,
+      "require_previous_state_match": true,
+      "require_previous_metadata_match": true,
+      "require_restriction_identity_uniqueness": true,
+      "require_valid_restriction_scope": true,
+      "require_append_only_event_record": true,
+      "require_atomic_event_and_projection_update": true,
+      "require_state_revision_increment": true,
+      "require_finalized_content_preservation": true,
+      "allow_partial_commit": false,
+      "allow_unlogged_projection_update": false,
+      "allow_event_overwrite": false,
+      "allow_stale_revision_commit": false
+    },
+    "termination": {
+      "termination_reason": "SCOPED_PROTECTION_RECORDED_IN_SCENARIO",
+      "restriction_processing_completed_in_simulation": true,
+      "context_reevaluation_completed": false,
+      "additional_evaluation_automatically_authorized": false,
+      "automatic_certificate_issuance_allowed": false,
+      "automatic_restriction_release_allowed": false,
+      "operational_execution_authorized": false
+    }
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Synthetic context-specific precautionary restriction and lifecycle projection scenario.",
+    "source_refs": [
+      "SIM-CTX-ASSESS-002"
+    ],
+    "limitations": [
+      "This event represents an isolated simulation.",
+      "The actor and authorization are hypothetical.",
+      "The event does not establish empirical contextual incompatibility.",
+      "No operational validation event supports this synthetic precautionary hold.",
+      "No critical falsification has been established.",
+      "The referenced simulation certificate cannot authorize operational reuse.",
+      "The represented resource costs are synthetic.",
+      "The event must not modify an operational asset."
+    ]
+  },
+  "occurred_at": "2026-12-16T01:49:00Z",
+  "recorded_at": "2026-12-16T01:49:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-METABOLISM-001",
+    "fixture_type": "valid-metabolism-event",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "transition_is_hypothetical": true,
+    "simulation_boundary": {
+      "operational_authorization_granted": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "related_asset": {
+      "repository_path": "examples/active-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000021",
+      "asset_version": 1,
+      "source_state_revision": 5,
+      "projected_state_revision": 6
+    },
+    "related_reuse_events": [
+      {
+        "event_id": "40000000-0000-4000-8000-000000000011",
+        "repository_path": "examples/full-reuse.json",
+        "context_id": "CTX-001",
+        "decision_state_revision": 5,
+        "historical_event_preserved": true
+      },
+      {
+        "event_id": "40000000-0000-4000-8000-000000000012",
+        "repository_path": "examples/partial-reuse.json",
+        "context_id": "CTX-001",
+        "decision_state_revision": 5,
+        "historical_event_preserved": true
+      },
+      {
+        "event_id": "40000000-0000-4000-8000-000000000013",
+        "repository_path": "examples/rejected-reuse.json",
+        "context_id": "CTX-002",
+        "decision_state_revision": 6,
+        "expected_restriction_id": "RST-SIM-CTX-002",
+        "expected_decision_status": "rejected",
+        "expected_reuse_type": "rejected"
+      }
+    ],
+    "restriction_release_contract": {
+      "require_exact_open_restriction_id": true,
+      "require_exact_original_scope": true,
+      "require_current_validation_evidence": true,
+      "require_authorized_release_event": true,
+      "require_current_state_revision": true,
+      "require_current_policy_resolution": true,
+      "require_preservation_of_original_restriction_history": true,
+      "require_independent_eligibility_reassessment_after_release": true,
+      "allow_release_on_elapsed_time_alone": false,
+      "allow_release_on_high_historical_score_alone": false,
+      "allow_release_on_new_demand_alone": false,
+      "allow_release_of_unrelated_restrictions": false,
+      "allow_release_to_extend_certificate_scope": false,
+      "allow_release_to_authorize_reuse_automatically": false
+    },
+    "event_integrity_contract": {
+      "event_identity_immutable": true,
+      "event_payload_immutable": true,
+      "identical_retry_is_noop": true,
+      "identical_retry_checked_before_revision_conflict": true,
+      "conflicting_duplicate_event_rejected": true,
+      "historical_event_deletion_allowed": false,
+      "direct_projection_mutation_allowed": false,
+      "correction_requires_new_audited_event": true
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "METABOLISM-T001",
+        "description": "A simulated authorized context restriction is applied.",
+        "input": {
+          "previous_metabolic_status": "active",
+          "new_metabolic_status": "active",
+          "restriction_scope": "context",
+          "global_review_required": false,
+          "authorization_granted_in_simulation": true,
+          "current_state_revision": 5,
+          "requested_previous_state_revision": 5
+        },
+        "expected": {
+          "hypothetical_transition_allowed": true,
+          "new_state_revision": 6,
+          "global_active_status_preserved": true,
+          "operational_transition_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T002",
+        "description": "Normal reuse is requested in the restricted context.",
+        "input": {
+          "requested_context_id": "CTX-002",
+          "restriction_context_id": "CTX-002",
+          "restriction_open": true
+        },
+        "expected": {
+          "restriction_overlap": true,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T003",
+        "description": "Reuse is requested in a separate context.",
+        "input": {
+          "requested_context_id": "CTX-001",
+          "restriction_context_id": "CTX-002",
+          "restriction_open": true
+        },
+        "expected": {
+          "restriction_overlap": false,
+          "automatic_global_invalidation": false,
+          "overall_eligibility_established": false,
+          "remaining_gate_checks_required": true
+        }
+      },
+      {
+        "test_id": "METABOLISM-T004",
+        "description": "Partial reuse attempts to bypass a context-wide restriction.",
+        "input": {
+          "requested_context_id": "CTX-002",
+          "requested_component_refs": [1, 2],
+          "restriction_scope": "context",
+          "restriction_open": true
+        },
+        "expected": {
+          "partial_reuse_eligible": false,
+          "restriction_bypass_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T005",
+        "description": "Controlled evaluation reuse is requested in the restricted context.",
+        "input": {
+          "reuse_mode": "evaluation",
+          "requested_context_id": "CTX-002",
+          "restriction_open": true
+        },
+        "expected": {
+          "controlled_reuse_eligible": false,
+          "authorized_nonreuse_validation_may_be_considered": true
+        }
+      },
+      {
+        "test_id": "METABOLISM-T006",
+        "description": "A scoped restriction incorrectly sets the global review flag while preserving active status.",
+        "input": {
+          "new_metabolic_status": "active",
+          "new_review_required": true
+        },
+        "expected": {
+          "state_compatibility": "fail",
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T007",
+        "description": "An asset-wide restriction is applied while the asset remains active.",
+        "input": {
+          "restriction_scope": "asset-wide",
+          "restriction_action": "block",
+          "new_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false,
+          "nonactive_state_required": true
+        }
+      },
+      {
+        "test_id": "METABOLISM-T008",
+        "description": "The requested previous state revision is outdated.",
+        "input": {
+          "current_state_revision": 6,
+          "requested_previous_state_revision": 5,
+          "identical_event_retry": false
+        },
+        "expected": {
+          "state_conflict_detected": true,
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T009",
+        "description": "An identical previously committed event is retried.",
+        "input": {
+          "event_identity_matches": true,
+          "event_content_matches": true,
+          "original_event_already_committed": true,
+          "current_state_revision": 6
+        },
+        "expected": {
+          "idempotent_noop": true,
+          "new_restriction_created": false,
+          "additional_revision_increment": 0
+        }
+      },
+      {
+        "test_id": "METABOLISM-T010",
+        "description": "An existing event identity is reused with a different restriction.",
+        "input": {
+          "event_identity_matches": true,
+          "event_content_matches": false
+        },
+        "expected": {
+          "event_conflict_detected": true,
+          "overwrite_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T011",
+        "description": "The event skips a state revision.",
+        "input": {
+          "previous_state_revision": 5,
+          "new_state_revision": 7
+        },
+        "expected": {
+          "revision_consistency": "fail",
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T012",
+        "description": "A restriction identity is reused for a second independent block.",
+        "input": {
+          "restriction_identity_already_exists": true,
+          "identical_event_retry": false
+        },
+        "expected": {
+          "duplicate_restriction_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T013",
+        "description": "A context restriction has no context identity.",
+        "input": {
+          "scope_type": "context",
+          "context_id": null,
+          "component_refs": []
+        },
+        "expected": {
+          "scope_validation": "fail",
+          "transition_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T014",
+        "description": "A restriction is silently removed by updating the asset projection.",
+        "input": {
+          "restriction_open": true,
+          "direct_projection_update_requested": true,
+          "authorized_release_event_available": false
+        },
+        "expected": {
+          "restriction_release_allowed": false,
+          "direct_projection_update_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T015",
+        "description": "A release event references an unrelated restriction identity.",
+        "input": {
+          "restriction_identity_matches": false,
+          "authorization_granted": true
+        },
+        "expected": {
+          "restriction_release_allowed": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T016",
+        "description": "A restriction is released after authorized contextual reassessment.",
+        "input": {
+          "restriction_identity_matches": true,
+          "restriction_scope_matches": true,
+          "current_validation_evidence_available": true,
+          "release_authorized": true
+        },
+        "expected": {
+          "restriction_release_candidate": true,
+          "historical_restriction_preserved": true,
+          "automatic_certificate_scope_extension": false,
+          "automatic_reuse_authorization": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T017",
+        "description": "A context review request changes the finalized reasoning structure.",
+        "input": {
+          "content_finalized": true,
+          "substantive_content_change": true
+        },
+        "expected": {
+          "content_mutation_allowed": false,
+          "new_content_version_required": true
+        }
+      },
+      {
+        "test_id": "METABOLISM-T018",
+        "description": "An event is recorded but its required projection update fails.",
+        "input": {
+          "event_insert_succeeded": true,
+          "projection_update_succeeded": false
+        },
+        "expected": {
+          "transaction_commit_allowed": false,
+          "transaction_rollback_required": true
+        }
+      },
+      {
+        "test_id": "METABOLISM-T019",
+        "description": "A hypothetical confirmed critical finding is recorded without a matching protective event.",
+        "input": {
+          "critical_falsification_confirmed": true,
+          "assumed_finding_basis": "empirical",
+          "matching_protective_event_available": false
+        },
+        "expected": {
+          "transaction_commit_allowed": false,
+          "atomic_protection_required": true
+        }
+      },
+      {
+        "test_id": "METABOLISM-T020",
+        "description": "A synthetic metabolism event is submitted to the operational processor.",
+        "input": {
+          "transition_basis": "simulation",
+          "requested_environment": "operational"
+        },
+        "expected": {
+          "operational_state_mutation_allowed": false,
+          "operational_transition_authorized": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T021",
+        "description": "A reuse decision predates the new restriction.",
+        "input": {
+          "historical_decision_state_revision": 5,
+          "current_state_revision": 6,
+          "new_execution_requested": true
+        },
+        "expected": {
+          "historical_decision_preserved": true,
+          "current_execution_requires_recheck": true,
+          "stale_decision_authorizes_execution": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T022",
+        "description": "The simulated resource breakdown is recalculated.",
+        "input": {
+          "cost_components": [5, 5, 5, 5, 5, 5]
+        },
+        "expected": {
+          "reference_resource_cost": 30,
+          "empirical_resource_cost_established": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T023",
+        "description": "Context compatibility remains unknown after a historical verification.",
+        "input": {
+          "historical_current_validity_score": 0.7999,
+          "requested_context_compatibility": null
+        },
+        "expected": {
+          "current_validity_score": null,
+          "historical_score_overrides_context": false,
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "METABOLISM-T024",
+        "description": "An unauthorized actor attempts to release a restriction.",
+        "input": {
+          "restriction_identity_matches": true,
+          "restriction_scope_matches": true,
+          "release_authorized": false
+        },
+        "expected": {
+          "restriction_release_allowed": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "event_structure": "pass",
+      "revision_consistency": "pass",
+      "state_compatibility": "pass",
+      "restriction_scope_consistency": "pass",
+      "resource_arithmetic": "pass",
+      "temporal_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "certificate_reference_resolution_required": true,
+      "authorization_reference_resolution_required": true,
+      "hypothetical_transition_allowed": true,
+      "hypothetical_new_state_revision": 6,
+      "global_active_status_preserved": true,
+      "context_restriction_opened_in_simulation": true,
+      "CTX_002_normal_reuse_eligible": false,
+      "CTX_001_overall_eligibility_established": false,
+      "content_version_preserved": true,
+      "historical_reuse_events_preserved": true,
+      "operational_state_mutation_allowed": false,
+      "operational_database_admission_allowed": false
+    }
+  }
+}
