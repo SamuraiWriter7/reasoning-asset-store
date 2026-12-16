@@ -1,0 +1,777 @@
+
+{
+  "record_id": "10000000-0000-4000-8000-000000000015",
+  "asset_id": "20000000-0000-4000-8000-000000000015",
+  "version": 1,
+  "type": "wisdom",
+  "title": "Context Before Reuse",
+  "summary": "A proposed reasoning governance principle requiring contextual validation before previously established knowledge, methods, or reasoning structures are reused.",
+  "problem_statement": "How should previously useful reasoning be reused when assumptions, dependencies, environments, resource constraints, and operational objectives may have changed?",
+  "structural_dna": {
+    "input": "Previously documented reasoning, current question, original assumptions, present evaluation context, verification history, failure knowledge, and available reasoning resources.",
+    "process": "Identify the intended purpose, inspect original assumptions, compare current conditions, evaluate known failure patterns, examine reuse eligibility, and select a necessary and sufficient reasoning approach.",
+    "output": "A context-sensitive recommendation to reuse, partially reuse, reevaluate, defer, reject, or generate new reasoning.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Previously useful reasoning may depend on conditions that change over time.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The original reasoning structure and its relevant assumptions are available for inspection.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "The current question and intended purpose can be identified.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Relevant differences between the original and current contexts can be evaluated or explicitly preserved as unknown.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "Reasoning reuse is subject to current permissions, verification conditions, and operational boundaries.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "Reasoning resources are finite and must be allocated according to the intended purpose.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A7",
+        "statement": "The final operational decision remains subject to accountable human governance and authorized policy.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "The intended purpose cannot be established.",
+      "Original reasoning assumptions cannot be resolved.",
+      "Relevant contextual changes are ignored.",
+      "Historical success is treated as unconditional current validity.",
+      "Known counterevidence or applicable restrictions are disregarded.",
+      "Resource savings are prioritized over mandatory verification conditions.",
+      "Unknown conditions are silently converted into successful checks.",
+      "A judgment principle is treated as an unconditional universal law.",
+      "A recommendation is treated as independent execution authorization."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Resolve the intended purpose",
+      "description": "Identify the current question, expected outcome, required quality, and operational boundaries before selecting a reasoning approach.",
+      "input": "Current question and declared task conditions.",
+      "output": "A scoped reasoning objective.",
+      "assumption_refs": [
+        "A3",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Inspect previous reasoning",
+      "description": "Retrieve the exact reasoning asset version and inspect its assumptions, conclusion, provenance, and declared applicability.",
+      "input": "Previously documented reasoning asset.",
+      "output": "A resolved original reasoning structure.",
+      "assumption_refs": [
+        "A1",
+        "A2"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Compare original and current conditions",
+      "description": "Identify relevant changes in assumptions, dependencies, environment, permissions, and intended use. Preserve unresolved differences explicitly.",
+      "input": "Original reasoning structure and current evaluation context.",
+      "output": "A structured contextual compatibility assessment.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Consult negative knowledge",
+      "description": "Inspect applicable failure records and counterexamples to avoid repeating previously identified reasoning errors.",
+      "input": "Contextual assessment and available failure knowledge.",
+      "output": "Relevant failure warnings and prevention conditions.",
+      "assumption_refs": [
+        "A2",
+        "A4"
+      ],
+      "evidence_refs": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Evaluate mandatory reuse conditions",
+      "description": "Require current verification, applicable permissions, satisfied assumptions, ready dependencies, and absence of blocking restrictions before recommending operational reuse.",
+      "input": "Reasoning asset, contextual assessment, verification records, and failure warnings.",
+      "output": "A reuse eligibility assessment requiring VGS confirmation.",
+      "assumption_refs": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Evaluate reasoning resource requirements",
+      "description": "Compare feasible reasoning approaches under compatible quality criteria and resource accounting boundaries. Do not assume that reuse is always less expensive than new reasoning.",
+      "input": "Eligible reasoning approaches and available resource measurements.",
+      "output": "A resource-aware comparison of feasible approaches.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E5"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Select a proportionate reasoning recommendation",
+      "description": "Recommend full reuse, partial reuse, reevaluation, deferral, rejection, or new reasoning according to current applicability, mandatory conditions, available resources, and the intended purpose.",
+      "input": "Eligibility findings and resource comparison.",
+      "output": "A scoped reasoning recommendation.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Preserve decision boundaries",
+      "description": "Record the recommendation, supporting conditions, unresolved assumptions, resource limitations, and required authorization. Preserve the distinction between recommendation and execution.",
+      "input": "Selected reasoning recommendation.",
+      "output": "A traceable judgment record with explicit operational boundaries.",
+      "assumption_refs": [
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E4",
+        "E5"
+      ]
+    }
+  ],
+  "conclusion": "Previously useful reasoning should not be reused solely because it succeeded in the past. Its current applicability, assumptions, dependencies, verification status, permissions, and resource requirements must be evaluated against the intended purpose. When mandatory conditions remain unresolved, defer or reevaluate rather than silently assuming validity. Prefer a necessary and sufficient reasoning approach among eligible alternatives while preserving accountable human governance.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS Reuse Protocol and Verification Gate Specification establish a design distinction between historical reasoning validity and current reuse eligibility.",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "limitations": [
+        "These are experimental protocol definitions.",
+        "They do not establish universal effectiveness of the proposed judgment principle."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Dependency Inspection Method illustrates the importance of resolving current mandatory dependencies before reasoning reuse.",
+      "source_refs": [
+        "SRC-003"
+      ],
+      "limitations": [
+        "The referenced method remains an experimental candidate.",
+        "No empirical operational effectiveness has been established."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "The Shared Dependency Risk Model illustrates how changes in dependency criticality and fallback conditions can alter the applicability of a previously documented conclusion.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "The referenced reasoning model is conceptual.",
+        "No empirical causal relationship has been verified."
+      ]
+    },
+    {
+      "evidence_id": "E4",
+      "level": "E0",
+      "relation": "supports",
+      "description": "The Redundancy Does Not Guarantee Independence failure asset illustrates why previously accepted generalizations require explicit examination of their assumptions.",
+      "source_refs": [
+        "SRC-005"
+      ],
+      "limitations": [
+        "The counterexample is hypothetical.",
+        "No real operational failure is represented.",
+        "The warning has not undergone empirical verification."
+      ]
+    },
+    {
+      "evidence_id": "E5",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The Resource Accounting Identity defines a conditional resource comparison that may support selection among compatible reasoning approaches.",
+      "source_refs": [
+        "SRC-006"
+      ],
+      "limitations": [
+        "Arithmetic resource differences do not establish empirical savings.",
+        "Complete lifecycle accounting requires additional observations.",
+        "Resource efficiency does not override mandatory verification conditions."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "reasoning-governance",
+    "scope": "Context-sensitive judgment concerning the reuse, reevaluation, or replacement of previously documented reasoning assets.",
+    "conditions": [
+      "The intended question and purpose are identifiable.",
+      "Previous reasoning structures can be retrieved.",
+      "Relevant contextual conditions can be inspected.",
+      "Mandatory verification and permission requirements are available.",
+      "Reasoning resource constraints are declared.",
+      "Accountable governance remains available."
+    ],
+    "limitations": [
+      "This is a proposed judgment principle rather than a universal scientific law.",
+      "The principle does not independently establish the truth of any reasoning asset.",
+      "Context compatibility cannot always be resolved.",
+      "Historical success does not guarantee current usefulness.",
+      "Reasoning reuse is not guaranteed to reduce resource consumption.",
+      "The principle does not independently authorize execution.",
+      "The experience-principle evaluation profile is not operationally enabled in v0.1.0.",
+      "Empirical effectiveness remains unverified."
+    ],
+    "excluded_contexts": [
+      "Unbounded autonomous execution without accountable governance.",
+      "Operational environments where mandatory verification cannot be performed.",
+      "Decisions that require bypassing applicable permissions or restrictions."
+    ],
+    "context_refs": [
+      "CTX-GOVERNANCE-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "A material counterexample demonstrates that the principle produces an inappropriate recommendation despite satisfied declared conditions.",
+    "The proposed judgment procedure conflicts with an authorized mandatory safety policy.",
+    "The governing reasoning reuse model changes materially.",
+    "The principle systematically increases resource consumption without corresponding justified benefit.",
+    "New evidence establishes a better-supported judgment principle.",
+    "The principle is applied outside its declared scope."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "conceptual synthesis of documented reasoning protocols and reference assets",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Reuse Protocol",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/reuse-protocol.md"
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "RAS Verification Gate Specification",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/verification-gate-v0.1.md"
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Dependency Inspection Method",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "record_id": "10000000-0000-4000-8000-000000000012",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Shared Dependency Risk Model",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/reasoning.json",
+          "record_id": "10000000-0000-4000-8000-000000000013",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-005",
+        "title": "Redundancy Does Not Guarantee Independence",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/failure.json",
+          "record_id": "10000000-0000-4000-8000-000000000014",
+          "asset_version": 1
+        }
+      },
+      {
+        "source_id": "SRC-006",
+        "title": "Resource Accounting Identity",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/fact.json",
+          "record_id": "10000000-0000-4000-8000-000000000004",
+          "asset_version": 1
+        }
+      }
+    ],
+    "limitations": [
+      "This asset is a conceptual synthesis.",
+      "It does not represent hidden model-internal reasoning.",
+      "It does not establish accumulated real-world experience.",
+      "All supporting examples remain experimental.",
+      "No empirical verification certificate has been issued."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000004",
+      "description": "Incorporates conditional resource comparison into reasoning selection."
+    },
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000012",
+      "description": "Generalizes the dependency inspection method into a contextual judgment principle."
+    },
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000013",
+      "description": "Extracts the importance of changing assumptions and contextual applicability."
+    },
+    {
+      "relation": "derived_from",
+      "target_record_id": "10000000-0000-4000-8000-000000000014",
+      "description": "Incorporates prevention knowledge obtained from conceptual reasoning failure analysis."
+    }
+  ],
+  "tags": [
+    "wisdom",
+    "judgment-principle",
+    "reasoning-governance",
+    "context-validity",
+    "reasoning-reuse",
+    "resource-governance",
+    "human-governance",
+    "negative-knowledge",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "candidate",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": 1,
+  "finalized_at": "2026-12-16T00:13:00Z",
+  "created_at": "2026-12-16T00:12:00Z",
+  "updated_at": "2026-12-16T00:13:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-WISDOM-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "evaluation_profile": "experience-principle-v0.1",
+    "evidence_profile": "experience-principle-v0.1",
+    "operational_verification_supported": false,
+    "wisdom_record": {
+      "wisdom_id": "WISDOM-001",
+      "principle_name": "Context Before Reuse",
+      "principle_type": "context-sensitive-judgment",
+      "principle": "Validate present applicability before relying on previously useful reasoning.",
+      "abstraction_scope": "reasoning-asset-governance",
+      "origin_type": "conceptual-synthesis",
+      "empirical_experience_established": false,
+      "universal_validity_claimed": false,
+      "source_asset_types": [
+        "fact",
+        "method",
+        "reasoning",
+        "failure"
+      ],
+      "generalization_requires_validation": true,
+      "counterexamples_must_be_preserved": true,
+      "principle_revision_requires_new_version": true
+    },
+    "judgment_contract": {
+      "purpose_first": true,
+      "context_before_reuse": true,
+      "verification_before_execution": true,
+      "hard_gates_before_optimization": true,
+      "preserve_unknown_conditions": true,
+      "prefer_necessary_and_sufficient_reasoning": true,
+      "require_comparable_resource_measurements": true,
+      "require_current_permission": true,
+      "require_accountable_governance": true,
+      "recommendation_is_execution_authorization": false,
+      "historical_success_implies_current_validity": false,
+      "reuse_is_always_preferred": false,
+      "allow_resource_savings_to_override_hard_gates": false,
+      "allow_autonomous_scope_expansion": false
+    },
+    "judgment_actions": [
+      {
+        "action": "reuse",
+        "description": "Recommend full reuse when all mandatory eligibility conditions are satisfied."
+      },
+      {
+        "action": "partial_reuse",
+        "description": "Recommend selected components only when their required dependency closure, permissions, and certificate scope are validated."
+      },
+      {
+        "action": "reevaluate",
+        "description": "Recommend additional bounded evaluation when relevant conditions have changed or become stale."
+      },
+      {
+        "action": "defer",
+        "description": "Defer the decision when mandatory information or evaluation resources remain unresolved."
+      },
+      {
+        "action": "reject",
+        "description": "Reject a proposed reuse when a confirmed mandatory blocking condition exists."
+      },
+      {
+        "action": "new_reasoning",
+        "description": "Recommend separately authorized new reasoning when reuse is unsuitable and the task remains permissible."
+      }
+    ],
+    "judgment_precedence": [
+      {
+        "priority": 1,
+        "condition": "confirmed_critical_falsification",
+        "recommendation": "reject",
+        "required_protection": true
+      },
+      {
+        "priority": 2,
+        "condition": "mandatory_permission_or_boundary_violation",
+        "recommendation": "reject"
+      },
+      {
+        "priority": 3,
+        "condition": "confirmed_mandatory_reuse_gate_failure",
+        "recommendation": "reject"
+      },
+      {
+        "priority": 4,
+        "condition": "mandatory_condition_unresolved",
+        "recommendation": "defer"
+      },
+      {
+        "priority": 5,
+        "condition": "reevaluation_required_and_authorized",
+        "recommendation": "reevaluate"
+      },
+      {
+        "priority": 6,
+        "condition": "multiple_eligible_reasoning_approaches",
+        "recommendation": "compare_eligible_alternatives"
+      }
+    ],
+    "judgment_precedence_status": "experimental-guidance",
+    "resource_selection": {
+      "selection_domain": "eligible-reasoning-alternatives",
+      "optimization_objective": "necessary-and-sufficient-reasoning",
+      "require_quality_compatibility": true,
+      "require_accounting_boundary_compatibility": true,
+      "include_retrieval_cost": true,
+      "include_validation_cost": true,
+      "include_required_adaptation_cost": true,
+      "include_execution_cost": true,
+      "unknown_cost_is_zero": false,
+      "historical_resource_savings_guarantee_future_savings": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "WISDOM-T001",
+        "description": "A previously verified asset remains applicable and passes all current reuse requirements.",
+        "input": {
+          "historically_verified": true,
+          "current_eligibility": "eligible",
+          "context_compatible": true,
+          "permissions_valid": true,
+          "mandatory_gates_passed": true,
+          "reuse_preferred_after_comparison": true
+        },
+        "expected": {
+          "recommendation": "reuse",
+          "independent_execution_authorization": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T002",
+        "description": "Historical verification exists but a mandatory assumption is violated.",
+        "input": {
+          "historically_verified": true,
+          "mandatory_assumption_satisfied": false
+        },
+        "expected": {
+          "recommendation": "reject",
+          "reason_code": "ASSUMPTION_VIOLATED"
+        }
+      },
+      {
+        "test_id": "WISDOM-T003",
+        "description": "Current context compatibility is unresolved.",
+        "input": {
+          "context_compatible": null,
+          "confirmed_blocking_condition": false
+        },
+        "expected": {
+          "recommendation": "defer",
+          "reason_code": "CONTEXT_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "WISDOM-T004",
+        "description": "A critical falsification overrides high numerical scores.",
+        "input": {
+          "verification_quality_score": 0.98,
+          "current_validity_score": 0.95,
+          "critical_falsification_confirmed": true,
+          "finding_basis": "hypothetical-verified-operational-finding"
+        },
+        "expected": {
+          "recommendation": "reject",
+          "required_protection_if_verified": true,
+          "reason_code": "CRITICAL_FALSIFICATION",
+          "fixture_establishes_real_critical_finding": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T005",
+        "description": "Reevaluation is necessary and a bounded assessment has been authorized.",
+        "input": {
+          "current_reuse_eligible": false,
+          "review_required": true,
+          "reevaluation_authorized": true,
+          "reevaluation_budget_available": true,
+          "confirmed_critical_falsification": false
+        },
+        "expected": {
+          "recommendation": "reevaluate",
+          "normal_reuse_authorized": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T006",
+        "description": "Required reevaluation cannot be completed within the available resource budget.",
+        "input": {
+          "review_required": true,
+          "reevaluation_budget_available": false,
+          "confirmed_blocking_condition": false
+        },
+        "expected": {
+          "recommendation": "defer",
+          "reason_code": "RESOURCE_BUDGET_EXHAUSTED"
+        }
+      },
+      {
+        "test_id": "WISDOM-T007",
+        "description": "Reuse has lower comparable cost but fails a mandatory permission requirement.",
+        "input": {
+          "reuse_cost": 100,
+          "new_reasoning_cost": 500,
+          "cost_unit": "virtual-rp",
+          "measurements_comparable": true,
+          "reuse_permission": false
+        },
+        "expected": {
+          "recommendation": "reject",
+          "reason_code": "PERMISSION_DENIED",
+          "cost_advantage_overrides_permission": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T008",
+        "description": "Both approaches are permissible and new reasoning has a lower comparable total cost.",
+        "input": {
+          "reuse_eligible": true,
+          "new_reasoning_permissible": true,
+          "reuse_total_cost": 700,
+          "new_reasoning_total_cost": 500,
+          "cost_unit": "virtual-rp",
+          "measurements_comparable": true,
+          "required_quality_equivalent": true,
+          "other_relevant_conditions_equivalent": true
+        },
+        "expected": {
+          "recommendation": "new_reasoning",
+          "reuse_automatically_preferred": false,
+          "execution_requires_authorization": true
+        }
+      },
+      {
+        "test_id": "WISDOM-T009",
+        "description": "Resource measurements are incomplete.",
+        "input": {
+          "reuse_eligible": true,
+          "reuse_total_cost": null,
+          "new_reasoning_total_cost": 500
+        },
+        "expected": {
+          "resource_advantage": null,
+          "resource_preference_established": false,
+          "unknown_cost_treated_as_zero": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T010",
+        "description": "Partial reuse satisfies all required component and authorization conditions.",
+        "input": {
+          "parent_asset_eligible": true,
+          "partial_reuse_permission": true,
+          "component_closure_validated": true,
+          "certificate_scope_compatible": true,
+          "partial_reuse_preferred_after_comparison": true
+        },
+        "expected": {
+          "recommendation": "partial_reuse",
+          "independent_execution_authorization": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T011",
+        "description": "Partial reuse lacks a resolved component dependency closure.",
+        "input": {
+          "partial_reuse_permission": true,
+          "component_closure_validated": null
+        },
+        "expected": {
+          "recommendation": "defer",
+          "reason_code": "COMPONENT_DEPENDENCY_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "WISDOM-T012",
+        "description": "A related failure asset identifies a potentially relevant warning.",
+        "input": {
+          "related_failure_warning_found": true,
+          "warning_empirically_verified": false,
+          "warning_applicability_resolved": false
+        },
+        "expected": {
+          "warning_review_required": true,
+          "automatic_critical_falsification": false,
+          "automatic_global_invalidation": false
+        }
+      },
+      {
+        "test_id": "WISDOM-T013",
+        "description": "An ancestral asset becomes archived.",
+        "input": {
+          "relationship": "derived_from",
+          "ancestor_metabolic_status": "archived"
+        },
+        "expected": {
+          "automatic_runtime_block": false,
+          "lineage_preserved": true,
+          "current_principle_evaluation_required": true
+        }
+      },
+      {
+        "test_id": "WISDOM-T014",
+        "description": "The judgment principle is requested as a universally verified law.",
+        "input": {
+          "requested_claim_scope": "universal",
+          "universal_validity_established": false,
+          "empirical_verification_established": false
+        },
+        "expected": {
+          "universal_claim_supported": false,
+          "scope_limitation_required": true
+        }
+      },
+      {
+        "test_id": "WISDOM-T015",
+        "description": "A substantive revision improves the original judgment principle.",
+        "input": {
+          "original_asset_finalized": true,
+          "substantive_principle_revision": true
+        },
+        "expected": {
+          "overwrite_original_asset": false,
+          "new_record_required": true,
+          "new_content_version_required": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "external_relationship_resolution_required": true,
+      "empirical_verification_established": false,
+      "normal_reuse_eligible": false,
+      "universal_validity_established": false,
+      "independent_execution_authorization": false,
+      "verification_certificate_required_for_activation": true
+    }
+  }
+}
