@@ -1,0 +1,659 @@
+
+{
+  "record_id": "10000000-0000-4000-8000-000000000012",
+  "asset_id": "20000000-0000-4000-8000-000000000012",
+  "version": 1,
+  "type": "method",
+  "title": "Dependency Inspection Method",
+  "summary": "A bounded inspection procedure for resolving mandatory reasoning dependencies before operational reuse.",
+  "problem_statement": "How can a reasoning asset be inspected for unresolved, invalid, restricted, or circular dependencies before reuse?",
+  "structural_dna": {
+    "input": "Exact reasoning record identity, declared dependency graph, evaluation context, current operational state, and inspection resource budget.",
+    "process": "Resolve exact dependency versions, traverse mandatory dependency relationships, inspect current validity and restrictions, and report unresolved conditions within declared resource limits.",
+    "output": "A structured dependency inspection result classified as pass, fail, or unknown, with supporting references and diagnostic information.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Every mandatory dependency has an exact record identity.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "Dependency relationships distinguish runtime dependencies from historical derivation.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Current dependency states and verification records can be inspected.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "The target evaluation context is explicitly identified.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "Inspection operates within a declared resource budget.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "Operational restrictions and relevant state revisions are available for inspection.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "A mandatory dependency record cannot be resolved.",
+      "A mandatory dependency has a confirmed invalid state.",
+      "A mandatory dependency is subject to an applicable restriction.",
+      "A dependency cycle is detected.",
+      "The inspection depth limit is reached before completion.",
+      "The inspection resource budget is exhausted.",
+      "Context compatibility cannot be established.",
+      "A dependency state changes before the inspection result can be used."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Resolve target reasoning record",
+      "description": "Identify the exact record and content version to be inspected. Do not silently substitute the latest available version.",
+      "input": "Requested reasoning record identity.",
+      "output": "Resolved exact record identity or an unresolved target.",
+      "assumption_refs": [
+        "A1"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Classify dependency relationships",
+      "description": "Identify mandatory depends_on relationships separately from derived_from, supports, contradicts, and extends relationships.",
+      "input": "Declared outgoing reasoning relationships.",
+      "output": "A classified set of mandatory runtime dependencies.",
+      "assumption_refs": [
+        "A1",
+        "A2"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Initialize bounded traversal",
+      "description": "Initialize the dependency traversal with a visited-record set, depth limit, record-count limit, and execution budget.",
+      "input": "Root record, mandatory dependency relationships, and resource constraints.",
+      "output": "A bounded dependency inspection state.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Inspect dependency integrity",
+      "description": "Traverse mandatory dependencies, resolve exact target records, and detect circular or unresolved dependency relationships.",
+      "input": "Bounded dependency inspection state.",
+      "output": "Resolved dependency records and structural diagnostic findings.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Inspect operational readiness",
+      "description": "Inspect the current validation status, metabolic status, permissions, review deadlines, verification certificates, and applicable restrictions of each mandatory dependency.",
+      "input": "Resolved mandatory dependency records.",
+      "output": "Dependency-specific operational readiness findings.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Inspect context compatibility",
+      "description": "Determine whether each mandatory dependency remains applicable to the requested evaluation context and whether its mandatory assumptions are satisfied.",
+      "input": "Dependency readiness findings and target evaluation context.",
+      "output": "Context-specific dependency assessment.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Aggregate inspection findings",
+      "description": "Return fail when a confirmed blocking dependency exists. Otherwise return unknown when a mandatory dependency, required observation, or inspection boundary remains unresolved. Return pass only when all required checks are completed successfully.",
+      "input": "Structural, operational, contextual, and resource-boundary findings.",
+      "output": "A dependency inspection result of pass, fail, or unknown.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Preserve inspection trace",
+      "description": "Record inspected dependency identities, observed state revisions, unresolved conditions, resource consumption, termination reason, and evaluation cutoff. Require reinspection when relevant conditions change.",
+      "input": "Completed or terminated dependency inspection.",
+      "output": "A traceable dependency inspection report.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    }
+  ],
+  "conclusion": "Operational reasoning reuse requires inspection of all mandatory exact-version dependencies within a declared evaluation context and resource budget. Confirmed blocking conditions require failure, while unresolved dependencies or incomplete inspection require deferral. A successful dependency inspection is a necessary component of verification, not independent authorization for reasoning reuse.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS Verification Gate and Reuse Protocol define dependency readiness as a mandatory condition for operational reuse.",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "limitations": [
+        "These references describe experimental protocol requirements.",
+        "They do not establish empirical effectiveness."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS PostgreSQL integrity layer defines dependency traversal, cycle detection, restriction resolution, and readiness prefilter functions.",
+      "source_refs": [
+        "SRC-003",
+        "SRC-004"
+      ],
+      "limitations": [
+        "Implementation behavior requires execution testing.",
+        "Database prefilters do not establish complete VGS eligibility.",
+        "Recursive query limits do not independently establish a strict resource budget."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic reference scenarios illustrate expected inspection behavior for valid, invalid, restricted, incomplete, and circular dependency graphs.",
+      "source_refs": [
+        "SRC-005"
+      ],
+      "limitations": [
+        "All scenarios are synthetic.",
+        "Expected results are not executed test results.",
+        "No empirical reliability claim is established."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Inspection of declared exact-version mandatory dependencies before reasoning asset reuse.",
+    "conditions": [
+      "The root reasoning record is identified.",
+      "Mandatory dependency relationships are distinguishable.",
+      "Relevant operational states are inspectable.",
+      "The evaluation context is declared.",
+      "Applicable verification policies are available.",
+      "A bounded inspection budget is defined."
+    ],
+    "limitations": [
+      "The procedure cannot discover every undeclared real-world dependency.",
+      "The procedure does not independently establish scientific truth.",
+      "Dependency readiness may change after inspection.",
+      "Certificate authenticity and freshness require separate verification.",
+      "Component-level dependency closure requires additional evaluation.",
+      "Production authorization and concurrent execution protection remain external."
+    ],
+    "excluded_contexts": [
+      "Environments without resolvable dependency identities.",
+      "Environments without inspectable operational restrictions.",
+      "Unbounded autonomous dependency exploration."
+    ],
+    "context_refs": [
+      "CTX-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "The dependency relationship model changes.",
+    "Exact-version dependency resolution is no longer supported.",
+    "The inspection procedure becomes incompatible with the current verification policy.",
+    "A material counterexample demonstrates that the inspection procedure incorrectly passes a blocking dependency.",
+    "Operational restrictions cannot be reliably resolved.",
+    "Required inspection boundaries cannot be enforced."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "protocol-derived inspection procedure with synthetic reference scenarios",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Verification Gate Specification v0.1",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/verification-gate-v0.1.md"
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "RAS Reuse Protocol",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/reuse-protocol.md"
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "RAS PostgreSQL Integrity Constraints",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "sql/constraints.sql",
+          "function_refs": [
+            "ras_dependencies_ready",
+            "ras_guard_entry_link",
+            "ras_has_blocking_restriction"
+          ]
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "RAS Standard Query Catalog",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "sql/queries.sql",
+          "query_refs": [
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q18",
+            "Q24"
+          ]
+        }
+      },
+      {
+        "source_id": "SRC-005",
+        "title": "Synthetic Dependency Inspection Scenarios",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "examples/method.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      }
+    ],
+    "limitations": [
+      "This asset describes an explicit inspection method.",
+      "It does not represent hidden model-internal reasoning.",
+      "The method has not undergone empirical verification.",
+      "No operational verification certificate has been issued."
+    ]
+  },
+  "relationships": [],
+  "tags": [
+    "method",
+    "dependency-analysis",
+    "reasoning-reuse",
+    "graph-traversal",
+    "verification-gate",
+    "resource-governance",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": true,
+    "attribution_required": true
+  },
+  "validation_status": "candidate",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": 1,
+  "finalized_at": "2026-12-16T00:01:00Z",
+  "created_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-16T00:01:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-METHOD-001",
+    "fixture_type": "valid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "method_type": "dependency-inspection",
+    "method_version": "0.1.0",
+    "evaluation_profile": "engineering-method-v0.1",
+    "evidence_profile": "engineering-method-v0.1",
+    "operational_verification_supported": false,
+    "execution_contract": {
+      "execution_model": "bounded-traversal",
+      "dependency_identity": "exact-record-version",
+      "mandatory_relation": "depends_on",
+      "combined_acyclic_relations": [
+        "depends_on",
+        "derived_from"
+      ],
+      "historical_lineage_implies_runtime_dependency": false,
+      "allow_implicit_version_substitution": false,
+      "allow_unknown_as_pass": false,
+      "allow_partial_inspection_as_pass": false,
+      "allow_budget_exhaustion_as_pass": false,
+      "require_current_state_recheck": true,
+      "require_context_specific_validation": true,
+      "require_trace_recording": true,
+      "inspection_authorizes_reuse": false
+    },
+    "reference_resource_limits": {
+      "maximum_depth": 32,
+      "maximum_records": 1000,
+      "maximum_execution_time_ms": 5000,
+      "limits_are_experimental": true,
+      "limit_exceeded_result": "unknown",
+      "limit_exceeded_reason": "RESOURCE_BUDGET_EXHAUSTED"
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [1],
+      "3": [1, 2],
+      "4": [2, 3],
+      "5": [4],
+      "6": [5],
+      "7": [4, 5, 6],
+      "8": [7]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "component_dependency_closure_required": true,
+    "decision_precedence": [
+      {
+        "priority": 1,
+        "condition": "confirmed_blocking_condition",
+        "result": "fail"
+      },
+      {
+        "priority": 2,
+        "condition": "unresolved_mandatory_condition",
+        "result": "unknown"
+      },
+      {
+        "priority": 3,
+        "condition": "incomplete_inspection",
+        "result": "unknown"
+      },
+      {
+        "priority": 4,
+        "condition": "all_required_checks_passed",
+        "result": "pass"
+      }
+    ],
+    "reference_test_vectors": [
+      {
+        "test_id": "METHOD-T001",
+        "description": "All mandatory dependencies pass the required inspection.",
+        "input": {
+          "mandatory_dependencies": 3,
+          "passed_dependencies": 3,
+          "failed_dependencies": 0,
+          "unresolved_dependencies": 0,
+          "inspection_complete": true
+        },
+        "expected": {
+          "dependency_result": "pass",
+          "independent_reuse_authorization": false
+        }
+      },
+      {
+        "test_id": "METHOD-T002",
+        "description": "One mandatory dependency cannot be resolved.",
+        "input": {
+          "mandatory_dependencies": 3,
+          "passed_dependencies": 2,
+          "failed_dependencies": 0,
+          "unresolved_dependencies": 1,
+          "inspection_complete": true
+        },
+        "expected": {
+          "dependency_result": "unknown",
+          "reason_code": "DEPENDENCY_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "METHOD-T003",
+        "description": "One mandatory dependency has a confirmed blocking condition.",
+        "input": {
+          "mandatory_dependencies": 3,
+          "passed_dependencies": 2,
+          "failed_dependencies": 1,
+          "unresolved_dependencies": 0,
+          "inspection_complete": true
+        },
+        "expected": {
+          "dependency_result": "fail",
+          "reason_code": "DEPENDENCY_INVALID"
+        }
+      },
+      {
+        "test_id": "METHOD-T004",
+        "description": "A confirmed blocking dependency takes precedence over an unresolved dependency.",
+        "input": {
+          "mandatory_dependencies": 3,
+          "passed_dependencies": 1,
+          "failed_dependencies": 1,
+          "unresolved_dependencies": 1,
+          "inspection_complete": false
+        },
+        "expected": {
+          "dependency_result": "fail",
+          "reason_code": "DEPENDENCY_INVALID"
+        }
+      },
+      {
+        "test_id": "METHOD-T005",
+        "description": "A dependency cycle is detected.",
+        "input": {
+          "dependency_edges": [
+            ["R1", "R2"],
+            ["R2", "R3"],
+            ["R3", "R1"]
+          ],
+          "relation": "depends_on"
+        },
+        "expected": {
+          "dependency_result": "fail",
+          "reason_code": "DEPENDENCY_CYCLE_DETECTED",
+          "continue_traversal": false
+        }
+      },
+      {
+        "test_id": "METHOD-T006",
+        "description": "Historical derivation does not automatically create a mandatory runtime dependency.",
+        "input": {
+          "relation": "derived_from",
+          "target_metabolic_status": "archived"
+        },
+        "expected": {
+          "mandatory_runtime_dependency": false,
+          "automatic_runtime_block": false
+        }
+      },
+      {
+        "test_id": "METHOD-T007",
+        "description": "Inspection reaches the declared depth limit before completion.",
+        "input": {
+          "maximum_depth": 32,
+          "current_depth": 32,
+          "unexplored_mandatory_edges": 1
+        },
+        "expected": {
+          "dependency_result": "unknown",
+          "reason_code": "RESOURCE_BUDGET_EXHAUSTED",
+          "continue_traversal": false
+        }
+      },
+      {
+        "test_id": "METHOD-T008",
+        "description": "Inspection exceeds the resource budget.",
+        "input": {
+          "resource_budget": 100,
+          "resource_consumed": 100,
+          "resource_unit": "virtual-rp",
+          "inspection_complete": false
+        },
+        "expected": {
+          "dependency_result": "unknown",
+          "reason_code": "RESOURCE_BUDGET_EXHAUSTED",
+          "continue_traversal": false
+        }
+      },
+      {
+        "test_id": "METHOD-T009",
+        "description": "A mandatory dependency is restricted in the requested context.",
+        "input": {
+          "request_context": "CTX-002",
+          "restriction_context": "CTX-002",
+          "restriction_open": true
+        },
+        "expected": {
+          "dependency_result": "fail",
+          "reason_code": "ACTIVE_RESTRICTION"
+        }
+      },
+      {
+        "test_id": "METHOD-T010",
+        "description": "A restriction in another context does not automatically establish a global restriction.",
+        "input": {
+          "request_context": "CTX-001",
+          "restriction_context": "CTX-002",
+          "restriction_scope": "context",
+          "restriction_open": true
+        },
+        "expected": {
+          "restriction_blocks_requested_context": false,
+          "overall_dependency_result_established": false
+        }
+      },
+      {
+        "test_id": "METHOD-T011",
+        "description": "A dependency state changes after inspection.",
+        "input": {
+          "inspected_state_revision": 5,
+          "current_state_revision": 6
+        },
+        "expected": {
+          "inspection_recheck_required": true,
+          "previous_result_sufficient": false,
+          "reason_code": "STATE_CONFLICT"
+        }
+      },
+      {
+        "test_id": "METHOD-T012",
+        "description": "The required dependency version cannot be replaced silently.",
+        "input": {
+          "required_version": 1,
+          "available_version": 2,
+          "required_record_available": false
+        },
+        "expected": {
+          "implicit_version_substitution_allowed": false,
+          "dependency_result": "unknown",
+          "reason_code": "DEPENDENCY_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "METHOD-T013",
+        "description": "A selected reasoning component lacks its required component closure.",
+        "input": {
+          "requested_components": [7],
+          "required_component_closure": [1, 2, 3, 4, 5, 6, 7],
+          "component_closure_validated": false
+        },
+        "expected": {
+          "partial_reuse_eligible": false,
+          "reason_code": "COMPONENT_DEPENDENCY_UNKNOWN"
+        }
+      },
+      {
+        "test_id": "METHOD-T014",
+        "description": "A complete inspection finds no mandatory runtime dependencies.",
+        "input": {
+          "mandatory_dependencies": 0,
+          "dependency_inventory_complete": true,
+          "inspection_complete": true
+        },
+        "expected": {
+          "dependency_result": "pass",
+          "independent_reuse_authorization": false
+        }
+      },
+      {
+        "test_id": "METHOD-T015",
+        "description": "An empty dependency inventory has not been confirmed as complete.",
+        "input": {
+          "mandatory_dependencies": 0,
+          "dependency_inventory_complete": null
+        },
+        "expected": {
+          "dependency_result": "unknown",
+          "reason_code": "DEPENDENCY_UNKNOWN"
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "normal_reuse_eligible": false,
+      "partial_reuse_automatically_authorized": false,
+      "empirical_verification_established": false,
+      "verification_certificate_required_for_activation": true
+    }
+  }
+}
