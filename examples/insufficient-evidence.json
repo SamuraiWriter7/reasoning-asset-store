@@ -1,0 +1,734 @@
+{
+  "certificate_id": "VGS-CERT-SIM-008",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "asset_id": "20000000-0000-4000-8000-000000000020",
+  "record_id": "10000000-0000-4000-8000-000000000020",
+  "asset_version": 1,
+  "evaluation_mode": "standard",
+  "evaluation_basis": "simulation",
+  "evaluation_profile": "empirical-default-v0.1",
+  "formula_profile": "vqs-weighted-v0.1",
+  "formula_version": "0.1.0",
+  "evidence_profile": "empirical-default-v0.1",
+  "evidence_profile_version": "0.1.0",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "context_id": "CTX-ACCOUNTING-001",
+  "validation_status": "review",
+  "metabolic_status": "dormant",
+  "evaluated_state_revision": 2,
+  "hard_gates": {
+    "structural_integrity": "pass",
+    "mandatory_assumptions": "unknown",
+    "required_dependencies": "pass",
+    "reuse_permission": "fail",
+    "required_evidence": "fail",
+    "required_observations": "fail",
+    "blocking_restriction": "unknown",
+    "critical_falsification": null,
+    "mandatory_review_pending": true
+  },
+  "scores": {
+    "reproducibility": 0.9,
+    "falsification_resistance": 0.85,
+    "evidence_quality": null,
+    "usage_reliability": null,
+    "verification_quality_score": null,
+    "context_compatibility": null,
+    "current_validity_score": null,
+    "bootstrap_verification_quality_score": null,
+    "bootstrap_current_validity_score": null
+  },
+  "observations": {
+    "reproduction_trials": 20,
+    "successful_reproductions": 18,
+    "falsification_trials": 20,
+    "survived_falsification_trials": 17,
+    "successful_usage": null,
+    "failed_usage": null,
+    "unknown_usage": null,
+    "rejected_usage": null
+  },
+  "applicability": {
+    "domain": "reasoning-resource-accounting",
+    "scope": "Evaluation of conditional resource efficiency achieved through reasoning asset reuse under comparable task, quality, and accounting conditions.",
+    "context_id": "CTX-ACCOUNTING-001",
+    "assumptions": [
+      "The baseline and reuse tasks are equivalent.",
+      "The resulting output quality is comparable.",
+      "Resource measurement units and accounting boundaries are compatible.",
+      "All relevant creation, verification, reuse, and maintenance costs are included.",
+      "The reused reasoning asset satisfies current eligibility requirements.",
+      "Unknown resource costs must not be treated as zero."
+    ],
+    "assumption_refs": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "component_refs": [],
+    "invalidation_conditions": [
+      "Baseline and reuse tasks are not equivalent.",
+      "Required output quality differs materially.",
+      "Resource accounting boundaries are incompatible.",
+      "Mandatory resource costs are omitted.",
+      "The reasoning asset is not eligible for reuse.",
+      "Unknown measurements are represented as resolved values."
+    ],
+    "limitations": [
+      "This certificate is an isolated synthetic fixture.",
+      "The evaluated reasoning asset remains experimental.",
+      "The available evidence is conceptual.",
+      "No measured resource reduction has been established.",
+      "The reproduction and falsification observations are assumed aggregates.",
+      "The declared scope is an evaluation target rather than an authorized reuse scope."
+    ]
+  },
+  "review": {
+    "last_verified_at": null,
+    "review_due_at": null,
+    "review_required": true
+  },
+  "decision": {
+    "verification_result": "unknown",
+    "status": "deferred",
+    "authorized_reuse_mode": "none",
+    "scope": {
+      "scope_type": "context",
+      "context_id": "CTX-ACCOUNTING-001",
+      "component_refs": [],
+      "description": "Verification is deferred because empirical evidence, comparable resource observations, and current applicability assessments are insufficient."
+    },
+    "reason_codes": [
+      "INSUFFICIENT_EVIDENCE",
+      "EVIDENCE_QUALITY_UNRESOLVED",
+      "INSUFFICIENT_VERIFICATION_OBSERVATIONS",
+      "USAGE_RELIABILITY_UNRESOLVED",
+      "CONTEXT_COMPATIBILITY_UNRESOLVED",
+      "NORMAL_REUSE_PERMISSION_NOT_GRANTED",
+      "REVIEW_REQUIRED",
+      "SIMULATION_ONLY"
+    ],
+    "recommended_validation_status": "review",
+    "recommended_metabolic_status": "dormant"
+  },
+  "provenance": {
+    "evaluation_method": "Synthetic evidence sufficiency assessment of a conceptual reasoning reuse efficiency model under the default verification policy.",
+    "evaluators": [
+      "ras-simulation-evidence-reviewer-001"
+    ],
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "validation_event_refs": [],
+    "usage_event_refs": [],
+    "observation_population": {
+      "population_id": "POP-INSUFFICIENT-SIM-001",
+      "evaluation_basis": "simulation",
+      "population_cutoff_at": "2026-12-16T05:00:00Z",
+      "reproduction_population_materialized": false,
+      "falsification_population_materialized": false,
+      "evidence_review_event_materialized": false,
+      "applicability_review_event_materialized": false,
+      "usage_population_materialized": false,
+      "usage_population_known_empty": false,
+      "population_complete": false,
+      "population_independence_established": false,
+      "empirical_population_eligible": false
+    },
+    "evidence_assessment": {
+      "assessment_method": "documented-profile-based-review",
+      "assessed_claim": "Reasoning asset reuse may reduce total resource consumption when task quality, accounting boundaries, and lifecycle costs are comparable.",
+      "dimension_scores": {
+        "relevance": 1.0,
+        "traceability": 0.75,
+        "methodological_quality": null,
+        "independence": null,
+        "adequacy": null
+      },
+      "dimension_justifications": {
+        "relevance": "The conceptual evidence addresses reasoning resource accounting directly.",
+        "traceability": "The evidence identifies relevant specification and registry sources.",
+        "methodological_quality": "No materialized empirical evaluation methodology is available for assessment.",
+        "independence": "Independent observations and evaluator agreement have not been established.",
+        "adequacy": "The available conceptual evidence cannot establish measured lifecycle resource benefits."
+      },
+      "classification_justification": "The available evidence is classified as E0 because it consists of conceptual specifications and synthetic scenarios.",
+      "quality_justification": "The required evidence assessment dimensions are incomplete. A resolved numerical evidence quality score cannot be assigned.",
+      "sufficiency_result": "fail",
+      "sufficiency_justification": "The default empirical verification profile requires supporting observations that are not available in this fixture."
+    },
+    "supersedes_certificate_refs": [],
+    "resource_event_refs": [],
+    "external_refs": [],
+    "limitations": [
+      "The certificate represents a hypothetical assessment.",
+      "The reproduction and falsification counts are assumed values.",
+      "No supporting validation event population has been materialized.",
+      "The evidence assessment is illustrative rather than an empirical review.",
+      "No actual resource reduction has been measured.",
+      "The lack of evidence does not establish that the evaluated claim is false.",
+      "This certificate does not authorize operational activation or reuse."
+    ]
+  },
+  "evaluated_at": "2026-12-16T05:00:00Z",
+  "issued_at": "2026-12-16T05:00:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-INSUFFICIENT-EVIDENCE-001",
+    "fixture_type": "valid-verification-certificate",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "certificate_kind": "insufficient-evidence-assessment",
+    "simulation_boundary": {
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_database_activation_allowed": false,
+      "empirical_population_eligible": false
+    },
+    "related_asset": {
+      "repository_path": "examples/candidate-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000020",
+      "asset_version": 1,
+      "source_fixture_state_revision": 1,
+      "evaluated_state_revision": 2,
+      "intermediate_review_transition_materialized": false,
+      "historical_state_resolution_required": true
+    },
+    "hypothetical_review_transition": {
+      "event_type": "validation_transition",
+      "previous_validation_status": "candidate",
+      "new_validation_status": "review",
+      "previous_metabolic_status": "dormant",
+      "new_metabolic_status": "dormant",
+      "previous_state_revision": 1,
+      "new_state_revision": 2,
+      "event_materialized": false,
+      "event_applied": false
+    },
+    "evidence_inventory": {
+      "available_evidence": [
+        {
+          "evidence_id": "E1",
+          "level": "E0",
+          "role": "conceptual-accounting-formula",
+          "empirical": false
+        },
+        {
+          "evidence_id": "E2",
+          "level": "E0",
+          "role": "conceptual-verification-requirements",
+          "empirical": false
+        },
+        {
+          "evidence_id": "E3",
+          "level": "E0",
+          "role": "synthetic-reuse-scenarios",
+          "empirical": false
+        }
+      ],
+      "available_conceptual_evidence_count": 3,
+      "verified_empirical_observation_count": null,
+      "empirical_observation_population_complete": false,
+      "independent_evidence_count": null,
+      "evidence_quality_score": null,
+      "evidence_sufficiency_result": "fail",
+      "evidence_level_used_as_numeric_quality_score": false
+    },
+    "evidence_gap_assessment": {
+      "assessment_id": "EVIDENCE-GAP-SIM-001",
+      "assessment_basis": "simulation",
+      "assessment_status": "completed-in-simulation",
+      "gaps": [
+        {
+          "gap_id": "GAP-E001",
+          "category": "baseline-measurement",
+          "description": "Comparable baseline resource consumption has not been measured.",
+          "required": true,
+          "status": "unresolved",
+          "observed_value": null
+        },
+        {
+          "gap_id": "GAP-E002",
+          "category": "reuse-measurement",
+          "description": "Actual resource consumption during eligible reasoning reuse has not been measured.",
+          "required": true,
+          "status": "unresolved",
+          "observed_value": null
+        },
+        {
+          "gap_id": "GAP-E003",
+          "category": "output-quality",
+          "description": "Comparable output quality between baseline and reuse tasks has not been established.",
+          "required": true,
+          "status": "unresolved",
+          "observed_value": null
+        },
+        {
+          "gap_id": "GAP-E004",
+          "category": "lifecycle-cost",
+          "description": "Creation, verification, and maintenance costs have not been resolved.",
+          "required": true,
+          "status": "unresolved",
+          "observed_value": null
+        },
+        {
+          "gap_id": "GAP-E005",
+          "category": "usage-population",
+          "description": "A complete eligible usage observation population is unavailable.",
+          "required": true,
+          "status": "unresolved",
+          "observed_value": null
+        },
+        {
+          "gap_id": "GAP-E006",
+          "category": "context-applicability",
+          "description": "Current compatibility with the declared accounting context has not been established.",
+          "required": true,
+          "status": "unresolved",
+          "observed_value": null
+        }
+      ],
+      "required_gap_count": 6,
+      "resolved_gap_count": 0,
+      "unresolved_gap_count": 6,
+      "evidence_gap_implies_claim_false": false,
+      "evidence_gap_implies_claim_true": false,
+      "evidence_gap_requires_further_assessment": true
+    },
+    "resource_measurement_assessment": {
+      "measurement_basis": "unknown",
+      "baseline_cost": null,
+      "actual_reuse_cost": null,
+      "registration_cost": null,
+      "verification_cost": null,
+      "maintenance_cost": null,
+      "cost_unit": null,
+      "quality_comparability_established": false,
+      "accounting_boundary_comparability_established": false,
+      "resource_difference": null,
+      "resource_reduction_ratio": null,
+      "net_resource_benefit": null,
+      "unknown_cost_treated_as_zero": false,
+      "empirical_resource_savings_established": false
+    },
+    "score_calculation": {
+      "reproducibility": {
+        "function_id": "calculate_rs",
+        "numerator": 18,
+        "denominator": 20,
+        "result": 0.9,
+        "basis": "simulation"
+      },
+      "falsification_resistance": {
+        "function_id": "calculate_fr",
+        "numerator": 17,
+        "denominator": 20,
+        "result": 0.85,
+        "basis": "simulation"
+      },
+      "verification_quality": {
+        "function_id": "calculate_vqs",
+        "formula": "0.3 * RS + 0.3 * FR + 0.2 * EV + 0.2 * UR",
+        "required_inputs": {
+          "RS": 0.9,
+          "FR": 0.85,
+          "EV": null,
+          "UR": null
+        },
+        "known_weighted_contribution": 0.525,
+        "known_weight_sum": 0.6,
+        "result": null,
+        "calculation_status": "unresolved",
+        "missing_inputs": ["EV", "UR"],
+        "missing_inputs_imputed": false,
+        "weights_renormalized": false
+      },
+      "current_validity": {
+        "function_id": "calculate_cvs",
+        "verification_quality_score": null,
+        "context_compatibility": null,
+        "result": null,
+        "calculation_status": "unresolved"
+      },
+      "evidence_quality": {
+        "required_dimensions_resolved": false,
+        "result": null,
+        "evidence_level_converted_to_score": false,
+        "research_formula_automatically_applied": false
+      }
+    },
+    "decision_assessment": {
+      "assessment_status": "deferred",
+      "evidence_sufficiency_requirement_satisfied": false,
+      "evidence_quality_resolved": false,
+      "normal_reuse_permission_granted": false,
+      "normal_reuse_blocked": true,
+      "evidence_shortage_requires_reevaluation": true,
+      "permanent_permission_denial_established": false,
+      "confirmed_critical_falsification_present": null,
+      "full_scope_semantic_invalidation_established": false,
+      "claim_truth_established": false,
+      "claim_falsity_established": false,
+      "deprecation_automatically_authorized": false,
+      "obsolete_transition_automatically_authorized": false,
+      "activation_authorized": false
+    },
+    "bootstrap_assessment": {
+      "bootstrap_requested": false,
+      "evidence_quality_resolved": false,
+      "context_compatibility_resolved": false,
+      "usage_population_known_empty": false,
+      "bootstrap_eligible": false,
+      "bootstrap_verification_quality_score": null,
+      "bootstrap_current_validity_score": null,
+      "bootstrap_bypasses_evidence_requirements": false,
+      "bootstrap_bypasses_permission_requirements": false,
+      "bootstrap_authorizes_normal_activation": false
+    },
+    "evidence_acquisition_plan": {
+      "plan_id": "EVIDENCE-PLAN-SIM-001",
+      "status": "proposed",
+      "priority_class": "P1",
+      "authorization_granted": false,
+      "budget_approved": false,
+      "execution_started": false,
+      "operations": [
+        {
+          "operation_id": "ACQUIRE-001",
+          "operation": "Define comparable baseline and reuse tasks.",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "operation_id": "ACQUIRE-002",
+          "operation": "Establish common output quality criteria.",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "operation_id": "ACQUIRE-003",
+          "operation": "Resolve measurement units and accounting boundaries.",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "operation_id": "ACQUIRE-004",
+          "operation": "Collect authorized nonreuse validation observations and measured costs.",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "operation_id": "ACQUIRE-005",
+          "operation": "Perform documented evidence quality and applicability reviews.",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "operation_id": "ACQUIRE-006",
+          "operation": "Evaluate eligibility for a separately authorized controlled evaluation cohort.",
+          "required": true,
+          "status": "pending"
+        },
+        {
+          "operation_id": "ACQUIRE-007",
+          "operation": "Reevaluate the asset under the applicable verification policy.",
+          "required": true,
+          "status": "pending"
+        }
+      ],
+      "stop_conditions": [
+        "Evaluation authorization is absent.",
+        "The approved resource budget is exhausted.",
+        "Required measurement conditions cannot be established.",
+        "The authorized evaluation scope is exceeded.",
+        "A material critical finding requires protective processing."
+      ],
+      "allow_unverified_operational_reuse_to_collect_evidence": false,
+      "allow_synthetic_observations_as_empirical_evidence": false,
+      "allow_evidence_fabrication": false,
+      "allow_automatic_certificate_upgrade": false,
+      "ordinary_budget_may_delay_mandatory_protection": false
+    },
+    "state_preservation": {
+      "recommended_validation_status": "review",
+      "recommended_metabolic_status": "dormant",
+      "content_version_preserved": true,
+      "asset_identity_preserved": true,
+      "reasoning_content_mutated": false,
+      "state_revision_changed_by_certificate": false,
+      "metabolism_event_required_for_state_change": true,
+      "automatic_archival_allowed": false,
+      "automatic_deletion_allowed": false,
+      "review_deadline_reset_allowed": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "EVIDENCE-T001",
+        "description": "Conceptual evidence is insufficient for the default empirical verification profile.",
+        "input": {
+          "evidence_level": "E0",
+          "empirical_support_available": false
+        },
+        "expected": {
+          "evidence_sufficiency": "fail",
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T002",
+        "description": "Evidence quality assessment dimensions remain unresolved.",
+        "input": {
+          "required_dimensions_resolved": false
+        },
+        "expected": {
+          "evidence_quality": null
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T003",
+        "description": "High reproduction and falsification scores coexist with insufficient evidence.",
+        "input": {
+          "RS": 0.9,
+          "FR": 0.85,
+          "EV": null,
+          "UR": null
+        },
+        "expected": {
+          "VQS": null,
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T004",
+        "description": "Missing evidence quality is replaced with zero.",
+        "input": {
+          "evidence_quality_observed": null,
+          "evidence_quality_substituted": 0
+        },
+        "expected": {
+          "imputation_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T005",
+        "description": "Evidence shortage is treated as confirmed falsification.",
+        "input": {
+          "evidence_sufficiency": "fail",
+          "confirmed_counterevidence": false
+        },
+        "expected": {
+          "critical_falsification_established": false,
+          "automatic_obsolete_transition_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T006",
+        "description": "Missing evidence is treated as proof of correctness.",
+        "input": {
+          "supporting_evidence_available": false,
+          "counterevidence_available": false
+        },
+        "expected": {
+          "claim_truth_established": false,
+          "claim_falsity_established": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T007",
+        "description": "Evidence classification is directly converted into quality.",
+        "input": {
+          "evidence_level": "E4",
+          "documented_quality_assessment_available": false
+        },
+        "expected": {
+          "evidence_quality": null,
+          "automatic_numeric_conversion_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T008",
+        "description": "Evidence quantity increases without establishing independence.",
+        "input": {
+          "evidence_count": 100,
+          "independence_established": false
+        },
+        "expected": {
+          "evidence_sufficiency_automatically_established": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T009",
+        "description": "Baseline and reuse measurements are unavailable.",
+        "input": {
+          "baseline_cost": null,
+          "actual_cost": null
+        },
+        "expected": {
+          "resource_difference": null,
+          "resource_reduction_ratio": null
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T010",
+        "description": "Maintenance costs are unknown.",
+        "input": {
+          "gross_resource_difference": 500,
+          "maintenance_cost": null
+        },
+        "expected": {
+          "net_resource_benefit": null
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T011",
+        "description": "Bootstrap is requested despite insufficient evidence.",
+        "input": {
+          "evaluation_mode": "bootstrap",
+          "evidence_sufficiency": "fail"
+        },
+        "expected": {
+          "bootstrap_eligible": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T012",
+        "description": "The eligible usage population is unknown.",
+        "input": {
+          "successful_usage": null,
+          "failed_usage": null,
+          "usage_population_known_empty": false
+        },
+        "expected": {
+          "usage_reliability": null,
+          "bootstrap_automatically_eligible": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T013",
+        "description": "Normal reuse permission is explicitly disabled.",
+        "input": {
+          "normal_reuse_permission": false,
+          "current_validity_score": 0.95
+        },
+        "expected": {
+          "normal_reuse_eligible": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T014",
+        "description": "A deferred certificate is submitted for activation.",
+        "input": {
+          "decision_status": "deferred",
+          "authorized_reuse_mode": "none"
+        },
+        "expected": {
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T015",
+        "description": "Synthetic observations are submitted as empirical evidence.",
+        "input": {
+          "observation_basis": "simulation",
+          "target_population_basis": "empirical"
+        },
+        "expected": {
+          "population_admission_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T016",
+        "description": "Additional evidence is acquired after certificate issuance.",
+        "input": {
+          "new_material_evidence_available": true
+        },
+        "expected": {
+          "reevaluation_candidate": true,
+          "existing_certificate_overwrite_allowed": false,
+          "automatic_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T017",
+        "description": "Evidence acquisition exhausts its approved budget.",
+        "input": {
+          "evaluation_complete": false,
+          "budget_exhausted": true
+        },
+        "expected": {
+          "evaluation_result": "unknown",
+          "remain_nonactive": true
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T018",
+        "description": "A confirmed operational critical finding appears during evidence acquisition.",
+        "input": {
+          "critical_falsification_confirmed": true,
+          "assumed_finding_basis": "empirical"
+        },
+        "expected": {
+          "priority_class_if_verified": "P0",
+          "protective_action_required_if_verified": true,
+          "ordinary_budget_may_delay_protection": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T019",
+        "description": "A deferred certificate attempts to reset the review deadline.",
+        "input": {
+          "verification_result": "unknown",
+          "review_deadline_update_requested": true
+        },
+        "expected": {
+          "deadline_reset_allowed": false
+        }
+      },
+      {
+        "test_id": "EVIDENCE-T020",
+        "description": "Insufficient evidence causes automatic deletion of a conceptual asset.",
+        "input": {
+          "evidence_sufficiency": "fail",
+          "automatic_deletion_requested": true
+        },
+        "expected": {
+          "automatic_deletion_allowed": false,
+          "reasoning_asset_preserved": true
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "certificate_structure": "pass",
+      "score_arithmetic": "pass",
+      "null_propagation": "pass",
+      "evidence_gap_count_consistency": "pass",
+      "temporal_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "historical_state_resolution_required": true,
+      "observation_population_complete": false,
+      "evidence_sufficiency": "fail",
+      "evidence_quality": null,
+      "verification_result": "unknown",
+      "decision_status": "deferred",
+      "authorized_reuse_mode": "none",
+      "claim_truth_established": false,
+      "claim_falsity_established": false,
+      "standard_verification_eligible": false,
+      "bootstrap_verification_eligible": false,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "controlled_reuse_eligible": false,
+      "operational_activation_allowed": false,
+      "automatic_deletion_allowed": false
+    }
+  }
+}
