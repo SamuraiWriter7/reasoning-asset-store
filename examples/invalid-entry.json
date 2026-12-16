@@ -1,0 +1,317 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000099",
+  "asset_id": "20000000-0000-4000-8000-000000000099",
+  "version": 0,
+  "type": "reasoning",
+  "title": "",
+  "summary": "An intentionally invalid reasoning object for negative validation testing.",
+  "problem_statement": null,
+  "structural_dna": {
+    "input": null,
+    "process": null,
+    "output": null,
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "The reasoning asset is assumed to be universally applicable.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A1",
+        "statement": "Contextual verification is assumed to be unnecessary.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": []
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Unverified assumption",
+      "description": "Accept an unresolved assumption without validation.",
+      "assumption_refs": [
+        "A99"
+      ],
+      "evidence_refs": [
+        "E99"
+      ]
+    },
+    {
+      "step_no": 1,
+      "title": "Duplicate reasoning component",
+      "description": "Reuse the same component identity for a different reasoning step.",
+      "assumption_refs": [
+        "A1"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E9",
+      "relation": "supports",
+      "description": "An unsupported evidence classification.",
+      "source_refs": [
+        "SRC-UNKNOWN"
+      ]
+    },
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "A duplicate evidence identity.",
+      "source_refs": [
+        "SRC-001"
+      ]
+    }
+  ],
+  "confidence": 1.25,
+  "applicability": {
+    "domain": "reasoning-governance",
+    "scope": null,
+    "conditions": [],
+    "limitations": [],
+    "context_refs": []
+  },
+  "invalidation_conditions": [],
+  "provenance": {
+    "creator": "RAS Negative Test Fixture",
+    "source_type": "hybrid",
+    "creation_method": "intentional construction of an invalid reasoning object",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "Synthetic Invalid Reference",
+        "source_type": "hybrid",
+        "uri": null
+      }
+    ],
+    "limitations": [
+      "This object is intentionally invalid.",
+      "No empirical claim is established.",
+      "This object must not be admitted into operational reasoning storage."
+    ]
+  },
+  "relationships": [
+    {
+      "relation": "depends_on",
+      "target_record_id": "10000000-0000-4000-8000-000000000099",
+      "description": "An intentionally invalid self-dependency."
+    },
+    {
+      "relation": "depends_on",
+      "target_record_id": "10000000-0000-4000-8000-000000000999",
+      "description": "An intentionally unresolved external dependency."
+    }
+  ],
+  "tags": [
+    "negative-test",
+    "invalid-entry",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": false,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "draft",
+  "metabolic_status": "active",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [],
+  "state_revision": -1,
+  "finalized_at": "2026-12-16T00:15:00Z",
+  "created_at": "2026-12-16T00:20:00Z",
+  "updated_at": "2026-12-16T00:10:00Z",
+  "metadata": {
+    "fixture_id": "RAS-EXAMPLE-INVALID-001",
+    "fixture_type": "invalid-reasoning-object",
+    "experimental": true,
+    "synthetic": true,
+    "negative_test": true,
+    "intentional_schema_violations": true,
+    "intentional_semantic_violations": true,
+    "expected_validation": {
+      "json_parse": "pass",
+      "schema": "fail",
+      "structural_integrity": "fail",
+      "local_reference_integrity": "fail",
+      "external_dependency_resolution": "unknown",
+      "lifecycle_consistency": "fail",
+      "temporal_consistency": "fail",
+      "database_admission_allowed": false,
+      "normal_reuse_eligible": false,
+      "evaluation_reuse_eligible": false,
+      "automatic_repair_allowed": false,
+      "operational_execution_authorized": false
+    },
+    "expected_violations": [
+      {
+        "violation_id": "INV-001",
+        "path": "/version",
+        "category": "schema",
+        "description": "Asset version must be a positive integer."
+      },
+      {
+        "violation_id": "INV-002",
+        "path": "/title",
+        "category": "schema",
+        "description": "Asset title must not be empty."
+      },
+      {
+        "violation_id": "INV-003",
+        "path": "/conclusion",
+        "category": "schema",
+        "description": "The required conclusion property is missing."
+      },
+      {
+        "violation_id": "INV-004",
+        "path": "/confidence",
+        "category": "schema",
+        "description": "Confidence exceeds the permitted range from zero to one."
+      },
+      {
+        "violation_id": "INV-005",
+        "path": "/evidence/0/level",
+        "category": "schema",
+        "description": "The evidence level E9 is not defined."
+      },
+      {
+        "violation_id": "INV-006",
+        "path": "/structural_dna/assumptions/1/assumption_id",
+        "category": "semantic-integrity",
+        "description": "The assumption identity A1 is duplicated."
+      },
+      {
+        "violation_id": "INV-007",
+        "path": "/reasoning_steps/1/step_no",
+        "category": "semantic-integrity",
+        "description": "The reasoning component number is duplicated."
+      },
+      {
+        "violation_id": "INV-008",
+        "path": "/evidence/1/evidence_id",
+        "category": "semantic-integrity",
+        "description": "The evidence identity E1 is duplicated."
+      },
+      {
+        "violation_id": "INV-009",
+        "path": "/reasoning_steps/0/assumption_refs/0",
+        "category": "reference-integrity",
+        "description": "The referenced assumption A99 does not exist."
+      },
+      {
+        "violation_id": "INV-010",
+        "path": "/reasoning_steps/0/evidence_refs/0",
+        "category": "reference-integrity",
+        "description": "The referenced evidence E99 does not exist."
+      },
+      {
+        "violation_id": "INV-011",
+        "path": "/evidence/0/source_refs/0",
+        "category": "reference-integrity",
+        "description": "The referenced source SRC-UNKNOWN does not exist."
+      },
+      {
+        "violation_id": "INV-012",
+        "path": "/relationships/0/target_record_id",
+        "category": "graph-integrity",
+        "description": "A reasoning asset must not depend on itself."
+      },
+      {
+        "violation_id": "INV-013",
+        "path": "/relationships/1/target_record_id",
+        "category": "external-reference",
+        "description": "The mandatory dependency is not resolved within the reference fixture population."
+      },
+      {
+        "violation_id": "INV-014",
+        "path": "/metabolic_status",
+        "category": "lifecycle",
+        "description": "Draft validation state is incompatible with active metabolic state."
+      },
+      {
+        "violation_id": "INV-015",
+        "path": "/permissions/normal_reuse",
+        "category": "lifecycle",
+        "description": "Active metabolic state requires normal reuse permission."
+      },
+      {
+        "violation_id": "INV-016",
+        "path": "/review/review_required",
+        "category": "lifecycle",
+        "description": "An asset with mandatory review pending cannot remain active."
+      },
+      {
+        "violation_id": "INV-017",
+        "path": "/verification_certificate_refs",
+        "category": "verification",
+        "description": "The claimed active state has no verification certificate."
+      },
+      {
+        "violation_id": "INV-018",
+        "path": "/review/review_due_at",
+        "category": "verification",
+        "description": "The claimed active state has no established review deadline."
+      },
+      {
+        "violation_id": "INV-019",
+        "path": "/state_revision",
+        "category": "schema",
+        "description": "State revision must not be negative."
+      },
+      {
+        "violation_id": "INV-020",
+        "path": "/finalized_at",
+        "category": "lifecycle",
+        "description": "A draft asset cannot have a finalized content timestamp."
+      },
+      {
+        "violation_id": "INV-021",
+        "path": "/updated_at",
+        "category": "temporal-integrity",
+        "description": "The update timestamp precedes the creation timestamp."
+      },
+      {
+        "violation_id": "INV-022",
+        "path": "/finalized_at",
+        "category": "temporal-integrity",
+        "description": "The finalization timestamp precedes the creation timestamp and follows the update timestamp."
+      }
+    ],
+    "candidate_admission_blockers": [
+      "Unresolved structural input.",
+      "Unresolved structural process.",
+      "Unresolved structural output.",
+      "Missing problem statement.",
+      "Missing conclusion.",
+      "Empty failure conditions.",
+      "Empty invalidation conditions.",
+      "Unresolved applicability scope."
+    ],
+    "validator_test_contract": {
+      "expected_final_result": "fail",
+      "require_schema_validation": true,
+      "require_semantic_validation_for_schema_valid_variants": true,
+      "require_reference_validation_for_schema_valid_variants": true,
+      "require_lifecycle_validation": true,
+      "require_temporal_validation": true,
+      "require_all_errors_in_single_pass": false,
+      "allow_fail_fast": true,
+      "allow_diagnostic_collection_mode": true,
+      "allow_metadata_to_override_validation": false,
+      "allow_silent_default_replacement": false,
+      "allow_automatic_state_promotion": false,
+      "allow_operational_registration": false,
+      "allow_operational_reuse": false,
+      "retain_as_negative_test_fixture": true
+    }
+  }
+}
