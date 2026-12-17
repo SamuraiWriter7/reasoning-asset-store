@@ -1,0 +1,703 @@
+name: RAS Validation
+
+# Reasoning Asset Store (RAS)
+# Version: 0.1.0
+# Organization: Kazene Research Institute
+#
+# Validation layers:
+#   1. Structural validation
+#   2. Python behavioral tests
+#   3. PostgreSQL integrity tests
+#   4. Repository integration validation
+#   5. Release readiness gate
+#
+# CI validation does not establish empirical reasoning
+# validity or operational execution authorization.
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ras-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  # ==========================================================
+  # 1. Structural Validation
+  # ==========================================================
+
+  structural-validation:
+
+    name: Structural Validation
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install validation dependencies
+        run: |
+          set -euo pipefail
+
+          python -m pip install "jsonschema>=4.18,<5"
+
+          python -m pip check
+
+      - name: Display runtime information
+        run: |
+          set -euo pipefail
+
+          python --version
+          python -m pip --version
+
+      - name: Check required repository files
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+
+          required = [
+              "README.md",
+
+              # Core specifications
+              "specs/ras-v0.1.md",
+              "specs/reasoning-object.md",
+              "specs/data-model.md",
+              "specs/reuse-protocol.md",
+              "specs/lifecycle-protocol.md",
+              "specs/verification-gate-v0.1.md",
+              "specs/verification-certificate.md",
+              "specs/validity-model.md",
+              "specs/metabolism-protocol.md",
+
+              # JSON Schemas
+              "schemas/reasoning-object.schema.json",
+              "schemas/reuse-event.schema.json",
+              "schemas/validation-event.schema.json",
+              "schemas/metabolism-event.schema.json",
+              "schemas/verification-certificate.schema.json",
+
+              # Registries
+              "registry/verification-policies.json",
+              "registry/formula-profiles.json",
+              "registry/evidence-profiles.json",
+
+              # PostgreSQL
+              "sql/schema.sql",
+              "sql/constraints.sql",
+              "sql/indexes.sql",
+              "sql/views.sql",
+              "sql/queries.sql",
+              "sql/seed.sql",
+
+              # Reference examples
+              "examples/fact.json",
+              "examples/method.json",
+              "examples/reasoning.json",
+              "examples/failure.json",
+              "examples/wisdom.json",
+              "examples/full-reuse.json",
+              "examples/partial-reuse.json",
+              "examples/rejected-reuse.json",
+              "examples/invalid-entry.json",
+              "examples/candidate-asset.json",
+              "examples/active-asset.json",
+              "examples/dormant-asset.json",
+              "examples/stale-asset.json",
+              "examples/deprecated-asset.json",
+              "examples/expired-asset.json",
+              "examples/obsolete-asset.json",
+              "examples/reactivated-asset.json",
+              "examples/validation-event.json",
+              "examples/falsification-event.json",
+              "examples/metabolism-event.json",
+              "examples/verification-certificate.json",
+              "examples/critical-falsification.json",
+              "examples/insufficient-evidence.json",
+              "examples/bootstrap-evaluation.json",
+              "examples/invalid-transition.json",
+
+              # Python implementation
+              "scripts/validate.py",
+              "scripts/search.py",
+              "scripts/evaluate_reuse.py",
+              "scripts/evaluate_gate.py",
+              "scripts/evaluate_validity.py",
+              "scripts/evaluate_metabolism.py",
+
+              # Automated tests
+              "tests/test_schema.py",
+              "tests/test_database.py",
+              "tests/test_reuse.py",
+              "tests/test_lineage.py",
+              "tests/test_verification_gate.py",
+              "tests/test_validity.py",
+              "tests/test_metabolism.py",
+
+              # Continuous integration
+              ".github/workflows/validate.yml",
+          ]
+
+          failures = []
+
+          for filename in required:
+
+              path = Path(filename)
+
+              if not path.is_file():
+                  failures.append(
+                      f"Missing required file: {filename}"
+                  )
+                  print(f"[FAIL] {filename}")
+                  continue
+
+              if path.stat().st_size == 0:
+                  failures.append(
+                      f"Empty required file: {filename}"
+                  )
+                  print(f"[FAIL] {filename}")
+                  continue
+
+              print(f"[PASS] {filename}")
+
+          print()
+          print(f"Required files: {len(required)}")
+          print(f"Failures: {len(failures)}")
+
+          if failures:
+              for failure in failures:
+                  print(f"[ERROR] {failure}")
+
+              raise SystemExit(1)
+
+          print("[PASS] Repository structure")
+          PY
+
+      - name: Check Python syntax
+        run: |
+          set -euo pipefail
+
+          python -m compileall -q scripts tests
+
+          echo "[PASS] Python syntax validation"
+
+      - name: Validate JSON syntax
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+
+          from scripts.validate import load_json
+
+          failures = []
+
+          for directory in ("schemas", "registry", "examples"):
+
+              paths = sorted(
+                  Path(directory).rglob("*.json")
+              )
+
+              if not paths:
+                  failures.append(
+                      f"No JSON files found: {directory}"
+                  )
+
+              for path in paths:
+
+                  try:
+                      load_json(path)
+
+                      print(f"[PASS] {path}")
+
+                  except Exception as exc:
+
+                      failures.append(
+                          f"{path}: {exc}"
+                      )
+
+                      print(f"[FAIL] {path}: {exc}")
+
+          if failures:
+              raise SystemExit(1)
+
+          print("[PASS] Strict JSON parsing")
+          PY
+
+      - name: Validate JSON Schema definitions
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+
+          from jsonschema import Draft202012Validator
+
+          from scripts.validate import load_json
+
+          schemas = sorted(
+              Path("schemas").glob("*.schema.json")
+          )
+
+          if len(schemas) != 5:
+              raise SystemExit(
+                  f"Expected 5 schemas, found {len(schemas)}"
+              )
+
+          for path in schemas:
+
+              schema = load_json(path)
+
+              Draft202012Validator.check_schema(schema)
+
+              print(f"[PASS] {path}")
+
+          print("[PASS] All schema definitions")
+          PY
+
+      - name: Run repository fixture validation
+        run: |
+          set -euo pipefail
+
+          mkdir -p reports
+
+          python scripts/validate.py \
+            --mode fixture \
+            --report reports/fixture-validation.json
+
+      - name: Upload structural validation report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ras-structural-validation
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  # ==========================================================
+  # 2. Python Behavioral Tests
+  # ==========================================================
+
+  python-tests:
+
+    name: Python Tests (${{ matrix.suite }})
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    strategy:
+
+      fail-fast: false
+
+      matrix:
+
+        include:
+
+          - suite: schema
+            filename: test_schema.py
+
+          - suite: reuse
+            filename: test_reuse.py
+
+          - suite: lineage
+            filename: test_lineage.py
+
+          - suite: verification-gate
+            filename: test_verification_gate.py
+
+          - suite: validity
+            filename: test_validity.py
+
+          - suite: metabolism
+            filename: test_metabolism.py
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python test dependencies
+        run: |
+          set -euo pipefail
+
+          python -m pip install "jsonschema>=4.18,<5"
+
+          python -m pip check
+
+      - name: Run selected test suite
+        env:
+          TEST_FILENAME: ${{ matrix.filename }}
+          TEST_SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p reports
+
+          python -m unittest discover \
+            -s tests \
+            -p "$TEST_FILENAME" \
+            -v \
+            2>&1 | tee "reports/${TEST_SUITE}.log"
+
+      - name: Upload Python test report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ras-tests-${{ matrix.suite }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  # ==========================================================
+  # 3. PostgreSQL Database Tests
+  # ==========================================================
+
+  database-tests:
+
+    name: PostgreSQL Integrity Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    services:
+
+      postgres:
+
+        image: postgres:15
+
+        env:
+          POSTGRES_USER: ras_test
+          POSTGRES_PASSWORD: ras_test_password
+          POSTGRES_DB: ras_test
+
+        ports:
+          - 5432:5432
+
+        options: >-
+          --health-cmd "pg_isready -U ras_test -d ras_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+
+      RAS_TEST_DATABASE_URL: >-
+        postgresql://ras_test:ras_test_password@127.0.0.1:5432/ras_test
+
+      RAS_ALLOW_DATABASE_TESTS: "1"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install PostgreSQL test dependencies
+        run: |
+          set -euo pipefail
+
+          python -m pip install \
+            "jsonschema>=4.18,<5" \
+            "psycopg[binary]>=3.1,<4"
+
+          python -m pip check
+
+      - name: Check PostgreSQL connection
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          import os
+
+          import psycopg
+
+          with psycopg.connect(
+              os.environ["RAS_TEST_DATABASE_URL"],
+              connect_timeout=10,
+          ) as connection:
+
+              with connection.cursor() as cursor:
+
+                  cursor.execute(
+                      "SELECT current_database()"
+                  )
+
+                  database = cursor.fetchone()[0]
+
+                  if not database.endswith("_test"):
+                      raise RuntimeError(
+                          "Unsafe database name"
+                      )
+
+                  cursor.execute(
+                      "SHOW server_version_num"
+                  )
+
+                  version = int(
+                      cursor.fetchone()[0]
+                  )
+
+                  if version < 150000:
+                      raise RuntimeError(
+                          "PostgreSQL 15+ required"
+                      )
+
+                  print(f"[PASS] Database: {database}")
+                  print(f"[PASS] PostgreSQL version: {version}")
+          PY
+
+      - name: Run database integrity tests
+        run: |
+          set -euo pipefail
+
+          mkdir -p reports
+
+          python -m unittest discover \
+            -s tests \
+            -p "test_database.py" \
+            -v \
+            2>&1 | tee reports/database-tests.log
+
+      - name: Confirm database tests were executed
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          report = Path(
+              "reports/database-tests.log"
+          ).read_text(encoding="utf-8")
+
+          match = re.search(
+              r"Ran (\d+) tests?",
+              report,
+          )
+
+          if match is None:
+              raise SystemExit(
+                  "Database test count was not found"
+              )
+
+          count = int(match.group(1))
+
+          if count == 0:
+              raise SystemExit(
+                  "No database tests were executed"
+              )
+
+          if re.search(
+              r"skipped=[1-9]\d*",
+              report,
+          ):
+              raise SystemExit(
+                  "Database tests were unexpectedly skipped"
+              )
+
+          print(f"[PASS] Database tests executed: {count}")
+          PY
+
+      - name: Upload database test report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ras-database-validation
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  # ==========================================================
+  # 4. Repository Integration Validation
+  # ==========================================================
+
+  integration-validation:
+
+    name: Repository Integration Validation
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install integration dependencies
+        run: |
+          set -euo pipefail
+
+          python -m pip install "jsonschema>=4.18,<5"
+
+          python -m pip check
+
+      - name: Run strict integration validation
+        run: |
+          set -euo pipefail
+
+          mkdir -p reports
+
+          python scripts/validate.py \
+            --mode integration \
+            --report reports/integration-validation.json \
+            2>&1 | tee reports/integration-validation.log
+
+      - name: Upload integration validation report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ras-integration-validation
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  # ==========================================================
+  # 5. Release Readiness Gate
+  # ==========================================================
+
+  release-gate:
+
+    name: RAS Release Readiness
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 5
+
+    needs:
+      - structural-validation
+      - python-tests
+      - database-tests
+      - integration-validation
+
+    if: ${{ always() }}
+
+    steps:
+
+      - name: Evaluate validation results
+        env:
+
+          STRUCTURAL_RESULT: ${{ needs.structural-validation.result }}
+
+          PYTHON_RESULT: ${{ needs.python-tests.result }}
+
+          DATABASE_RESULT: ${{ needs.database-tests.result }}
+
+          INTEGRATION_RESULT: ${{ needs.integration-validation.result }}
+
+        run: |
+          set -euo pipefail
+
+          echo "RAS v0.1.0 Release Readiness"
+          echo "========================================"
+
+          echo "Structural validation: $STRUCTURAL_RESULT"
+          echo "Python tests:          $PYTHON_RESULT"
+          echo "Database tests:        $DATABASE_RESULT"
+          echo "Integration validation: $INTEGRATION_RESULT"
+
+          {
+            echo "# RAS Validation Summary"
+            echo ""
+            echo "| Validation Layer | Result |"
+            echo "|---|---|"
+            echo "| Structural Validation | $STRUCTURAL_RESULT |"
+            echo "| Python Behavioral Tests | $PYTHON_RESULT |"
+            echo "| PostgreSQL Integrity Tests | $DATABASE_RESULT |"
+            echo "| Integration Validation | $INTEGRATION_RESULT |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$STRUCTURAL_RESULT" != "success" ]] ||
+             [[ "$PYTHON_RESULT" != "success" ]] ||
+             [[ "$DATABASE_RESULT" != "success" ]] ||
+             [[ "$INTEGRATION_RESULT" != "success" ]]; then
+
+            {
+              echo "## Release Gate: FAILED"
+              echo ""
+              echo "One or more mandatory validation layers failed,"
+              echo "were cancelled, or were skipped."
+              echo ""
+              echo "Release readiness has not been established."
+            } >> "$GITHUB_STEP_SUMMARY"
+
+            echo "[FAIL] RAS release readiness"
+
+            exit 1
+
+          fi
+
+          {
+            echo "## Release Gate: PASSED"
+            echo ""
+            echo "All mandatory validation jobs succeeded."
+            echo ""
+            echo "This result establishes CI-level validation only."
+            echo ""
+            echo "It does not establish:"
+            echo ""
+            echo "- Empirical reasoning validity"
+            echo "- Operational certificate authority"
+            echo "- Operational reuse authorization"
+            echo "- Production deployment readiness"
+            echo "- Measured resource savings"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "[PASS] RAS release readiness"
