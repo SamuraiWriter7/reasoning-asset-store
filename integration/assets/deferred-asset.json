@@ -1,0 +1,671 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000020",
+  "asset_id": "20000000-0000-4000-8000-000000000020",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Reasoning Reuse Resource Efficiency - Deferred Integration",
+  "summary": "An isolated synthetic reasoning asset representing deferred verification caused by insufficient evidence, unresolved observations, and unestablished contextual applicability.",
+  "problem_statement": "Under what conditions can reasoning asset reuse reduce total resource consumption compared with equivalent new reasoning, and how should reuse requests be handled when those conditions remain unverified?",
+  "structural_dna": {
+    "input": "Equivalent reasoning tasks, output quality requirements, baseline resource costs, reuse resource costs, lifecycle maintenance costs, and accounting boundaries.",
+    "process": "Compare task equivalence, verify quality requirements, reconcile accounting boundaries, inspect asset eligibility, calculate comparable resource differences, and defer conclusions when mandatory observations are unresolved.",
+    "output": "A conditional resource efficiency assessment that preserves uncertainty and rejects unauthorized reuse.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "The baseline reasoning task and reuse task are equivalent.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "Both approaches satisfy comparable output quality requirements.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Resource measurement units and accounting boundaries are compatible.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "All relevant creation, verification, adaptation, reuse, and maintenance costs are included.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The reasoning asset satisfies current eligibility requirements before reuse execution.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "Unknown resource measurements remain unresolved and are not substituted with zero.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "Baseline and reuse tasks are not equivalent.",
+      "Required output quality differs materially.",
+      "Resource accounting boundaries are incompatible.",
+      "Mandatory lifecycle costs are omitted.",
+      "Required observations are missing.",
+      "Evidence sufficiency cannot be established.",
+      "Current asset eligibility is unresolved.",
+      "Unknown measurements are represented as resolved values.",
+      "The isolated simulation boundary is violated."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Define equivalent reasoning tasks",
+      "description": "Identify the baseline reasoning task and the corresponding proposed reasoning reuse task.",
+      "input": "Task definitions and evaluation objectives.",
+      "output": "A proposed task equivalence assessment.",
+      "assumption_refs": [
+        "A1",
+        "A2"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Resolve accounting boundaries",
+      "description": "Identify compatible measurement units, resource boundaries, and mandatory cost categories.",
+      "input": "Resource accounting definitions and measurement requirements.",
+      "output": "A comparable accounting model or an unresolved accounting condition.",
+      "assumption_refs": [
+        "A3",
+        "A4"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Inspect reuse eligibility",
+      "description": "Determine whether the selected reasoning asset has a current eligible certificate and the required reuse permissions.",
+      "input": "Asset state, certificate references, policy requirements, and permission configuration.",
+      "output": "A resolved or unresolved reuse eligibility assessment.",
+      "assumption_refs": [
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Inspect available observations",
+      "description": "Determine whether sufficient comparable observations exist to support resource efficiency evaluation.",
+      "input": "Resource observations and evidence records.",
+      "output": "An evidence sufficiency assessment.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Calculate conditional resource difference",
+      "description": "Calculate resource differences only when required measurements and accounting conditions are resolved.",
+      "input": "Comparable baseline and reuse resource costs.",
+      "output": "A resolved resource difference or an unknown result.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Evaluate lifecycle resource benefit",
+      "description": "Determine whether cumulative reuse benefits exceed creation, verification, maintenance, and reevaluation costs.",
+      "input": "Comparable resource differences and lifecycle cost observations.",
+      "output": "A conditional lifecycle resource benefit assessment or an unresolved result.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Preserve unresolved verification",
+      "description": "Retain unknown scores and unresolved observations when mandatory evidence or applicability requirements cannot be established.",
+      "input": "Evidence assessment, observation availability, and verification requirements.",
+      "output": "A deferred verification recommendation.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Reject unauthorized reuse",
+      "description": "Reject normal reuse and activation when the asset lacks current eligibility, while preserving its reasoning content for future reassessment.",
+      "input": "Deferred verification decision and asset permission configuration.",
+      "output": "A rejected reuse decision without execution or operational state mutation.",
+      "assumption_refs": [
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    }
+  ],
+  "conclusion": "Reasoning asset reuse may reduce total resource consumption when task equivalence, output quality, accounting boundaries, lifecycle costs, and current reuse eligibility are established. The available conceptual evidence is insufficient to establish empirical resource efficiency. Verification must therefore remain deferred, normal reuse requests must be rejected, and unresolved measurements must remain unknown.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS formula registry defines conditional resource comparison and lifecycle accounting metrics.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "Formula definitions do not establish measured resource savings.",
+        "Comparable operational measurements are unavailable."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The RAS verification and reuse specifications require current eligibility before reasoning reuse execution.",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "limitations": [
+        "Protocol compliance alone does not establish empirical validity.",
+        "No operational authorization has been issued."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic resource comparison scenarios illustrate positive, zero, negative, and unresolved resource differences.",
+      "source_refs": [
+        "SRC-004"
+      ],
+      "limitations": [
+        "All numerical examples are synthetic.",
+        "No validation observation population is materialized.",
+        "No empirical resource reduction is established.",
+        "The available conceptual evidence is insufficient for standard verification."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "reasoning-resource-accounting",
+    "scope": "Evaluation of conditional resource efficiency achieved through reasoning asset reuse under comparable task, quality, and accounting conditions.",
+    "conditions": [
+      "The baseline and reuse tasks are equivalent.",
+      "Output quality requirements are comparable.",
+      "Resource accounting units and boundaries are compatible.",
+      "Mandatory lifecycle costs are included.",
+      "Current reuse eligibility is established before execution.",
+      "Required resource observations are available."
+    ],
+    "limitations": [
+      "This asset is an isolated synthetic integration fixture.",
+      "Empirical resource efficiency has not been established.",
+      "Required evidence remains insufficient.",
+      "Current contextual compatibility remains unresolved.",
+      "Standard usage reliability remains unknown.",
+      "Normal reuse is prohibited.",
+      "Evaluation reuse is prohibited.",
+      "Partial reuse is prohibited.",
+      "Operational activation is prohibited.",
+      "Resource efficiency cannot override mandatory verification gates."
+    ],
+    "context_refs": [
+      "CTX-ACCOUNTING-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "Baseline and reuse tasks are not equivalent.",
+    "Required output quality differs materially.",
+    "Resource accounting boundaries are incompatible.",
+    "Mandatory resource costs are omitted.",
+    "The reasoning asset is not eligible for reuse.",
+    "Unknown measurements are represented as resolved values.",
+    "A confirmed material counterexample defeats the scoped efficiency hypothesis.",
+    "The isolated simulation boundary is violated."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "Protocol-derived resource efficiency hypothesis materialized as an isolated deferred verification fixture.",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Formula Profile Registry",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "registry/formula-profiles.json",
+          "registry_version": "0.1.0"
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "RAS Verification Gate Specification",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/verification-gate-v0.1.md"
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "RAS Reuse Protocol",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "specs/reuse-protocol.md"
+        }
+      },
+      {
+        "source_id": "SRC-004",
+        "title": "Synthetic Deferred Resource Comparison Scenarios",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "integration/assets/deferred-asset.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      }
+    ],
+    "limitations": [
+      "This record represents an explicit conditional reasoning hypothesis.",
+      "No hidden model-internal reasoning is represented.",
+      "All numerical scenarios are synthetic.",
+      "No empirical verification has been established.",
+      "No operational reuse or activation is authorized."
+    ]
+  },
+  "relationships": [],
+  "tags": [
+    "reasoning",
+    "integration",
+    "deferred",
+    "insufficient-evidence",
+    "resource-accounting",
+    "resource-efficiency",
+    "reuse-rejection",
+    "dormant",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": false,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "review",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "verification_certificate_refs": [
+    "VGS-CERT-SIM-008"
+  ],
+  "state_revision": 2,
+  "finalized_at": "2026-12-16T04:00:00Z",
+  "created_at": "2026-12-16T03:59:00Z",
+  "updated_at": "2026-12-16T05:00:01Z",
+  "metadata": {
+    "fixture_id": "RAS-INT-DEFERRED-ASSET-001",
+    "fixture_type": "integration-reasoning-object",
+    "scenario_id": "RAS-INT-002",
+    "environment_id": "RAS-SIM-001",
+    "experimental": true,
+    "synthetic": true,
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "policy_id": "VGS-DEFAULT-001",
+    "policy_version": "0.1.0",
+    "simulation_boundary": {
+      "fixture_environment": "isolated-simulation",
+      "evaluation_basis": "simulation",
+      "represented_state_is_hypothetical": true,
+      "represented_permissions_are_hypothetical": true,
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_evaluation_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "deferred_verification_contract": {
+      "evaluation_mode": "standard",
+      "certificate_ref": "VGS-CERT-SIM-008",
+      "context_id": "CTX-ACCOUNTING-001",
+      "expected_certificate_status": "deferred",
+      "expected_verification_result": "unknown",
+      "expected_authorized_reuse_mode": "none",
+      "evidence_level": "E0",
+      "required_evidence": "fail",
+      "required_observations": "fail",
+      "mandatory_assumptions": "unknown",
+      "context_compatibility": null,
+      "blocking_restriction": "unknown",
+      "critical_falsification": null,
+      "mandatory_review_pending": true,
+      "normal_reuse_allowed": false,
+      "evaluation_reuse_allowed": false,
+      "partial_reuse_allowed": false,
+      "activation_allowed": false,
+      "automatic_permission_escalation_allowed": false
+    },
+    "verification_snapshot": {
+      "snapshot_is_certificate": false,
+      "evaluation_basis": "simulation",
+      "formula_profile": "vqs-weighted-v0.1",
+      "formula_version": "0.1.0",
+      "scores": {
+        "reproducibility": null,
+        "falsification_resistance": null,
+        "evidence_quality": null,
+        "usage_reliability": null,
+        "verification_quality_score": null,
+        "context_compatibility": null,
+        "current_validity_score": null,
+        "bootstrap_verification_quality_score": null,
+        "bootstrap_current_validity_score": null
+      },
+      "observations": {
+        "reproduction_trials": null,
+        "successful_reproductions": null,
+        "falsification_trials": null,
+        "survived_falsification_trials": null,
+        "successful_usage": null,
+        "failed_usage": null,
+        "unknown_usage": null,
+        "rejected_usage": null
+      },
+      "standard_verification_established": false,
+      "snapshot_establishes_operational_eligibility": false
+    },
+    "observation_population": {
+      "population_id": "POP-INSUFFICIENT-SIM-001",
+      "evaluation_basis": "simulation",
+      "validation_event_refs": [],
+      "usage_event_refs": [],
+      "reproduction_population_materialized": false,
+      "falsification_population_materialized": false,
+      "evidence_review_event_materialized": false,
+      "applicability_review_event_materialized": false,
+      "usage_population_known_empty": false,
+      "resolved_usage_outcomes": null,
+      "population_complete": false,
+      "empirical_population_eligible": false
+    },
+    "resource_assessment": {
+      "baseline_cost": null,
+      "reuse_cost": null,
+      "verification_cost": null,
+      "maintenance_cost": null,
+      "resource_unit": null,
+      "resource_difference": null,
+      "resource_reduction_rate": null,
+      "net_lifecycle_resource_benefit": null,
+      "measurement_basis": "unknown",
+      "comparable_measurements_available": false,
+      "empirical_efficiency_established": false,
+      "unknown_cost_substitution_allowed": false
+    },
+    "integration_references": {
+      "certificate": {
+        "path": "integration/certificates/deferred-certificate.json",
+        "certificate_id": "VGS-CERT-SIM-008"
+      },
+      "rejected_reuse_event": {
+        "path": "integration/reuse-events/rejected-reuse.json",
+        "event_id": "40000000-0000-4000-8000-000000000014"
+      },
+      "validation_events": [],
+      "metabolism_events": [],
+      "authorizations": [],
+      "reference_resolution_required": true
+    },
+    "rejection_contract": {
+      "requested_reuse_mode": "normal",
+      "expected_reuse_type": "rejected",
+      "expected_outcome": "unknown",
+      "expected_outcome_basis": "simulation",
+      "expected_executed_certificate_ref": null,
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE",
+        "INSUFFICIENT_VERIFICATION_OBSERVATIONS",
+        "NORMAL_REUSE_PERMISSION_NOT_GRANTED",
+        "REVIEW_REQUIRED"
+      ],
+      "execution_allowed": false,
+      "execution_occurred": false,
+      "state_revision_change_allowed": false,
+      "permission_change_allowed": false,
+      "count_as_successful_usage": false,
+      "count_as_failed_usage": false,
+      "include_in_resolved_usage_population": false
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [
+        1
+      ],
+      "3": [
+        1
+      ],
+      "4": [
+        1,
+        2
+      ],
+      "5": [
+        2,
+        4
+      ],
+      "6": [
+        5
+      ],
+      "7": [
+        3,
+        4,
+        6
+      ],
+      "8": [
+        3,
+        7
+      ]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "reference_test_vectors": [
+      {
+        "test_id": "DEFERRED-ASSET-T001",
+        "description": "Conceptual evidence is insufficient for standard empirical verification.",
+        "input": {
+          "evidence_level": "E0",
+          "empirical_observations_available": false
+        },
+        "expected": {
+          "required_evidence": "fail",
+          "certificate_status": "deferred",
+          "normal_reuse_allowed": false
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T002",
+        "description": "Unknown observations cannot be treated as a known empty population.",
+        "input": {
+          "usage_population_known_empty": false,
+          "successful_usage": null,
+          "failed_usage": null
+        },
+        "expected": {
+          "resolved_usage_outcomes": null,
+          "usage_reliability": null,
+          "bootstrap_automatically_eligible": false
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T003",
+        "description": "A hypothetical comparable resource reduction is calculated.",
+        "input": {
+          "baseline_cost": 1000,
+          "reuse_cost": 400,
+          "measurements_comparable": true,
+          "measurement_basis": "simulation"
+        },
+        "expected": {
+          "resource_difference": 600,
+          "resource_reduction_rate": 0.6,
+          "empirical_efficiency_established": false,
+          "normal_reuse_allowed": false
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T004",
+        "description": "Required resource measurements remain unresolved.",
+        "input": {
+          "baseline_cost": 1000,
+          "reuse_cost": null
+        },
+        "expected": {
+          "resource_difference": null,
+          "resource_reduction_rate": null
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T005",
+        "description": "A normal reuse request targets a deferred asset.",
+        "input": {
+          "certificate_status": "deferred",
+          "normal_reuse_permission": false,
+          "requested_reuse_mode": "normal"
+        },
+        "expected": {
+          "reuse_type": "rejected",
+          "execution_allowed": false,
+          "outcome": "unknown"
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T006",
+        "description": "A rejected request is incorrectly counted as a failed execution.",
+        "input": {
+          "reuse_type": "rejected",
+          "execution_occurred": false
+        },
+        "expected": {
+          "count_as_failed_usage": false,
+          "include_in_resolved_usage_population": false
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T007",
+        "description": "An unverified asset requests activation.",
+        "input": {
+          "validation_status": "review",
+          "certificate_status": "deferred",
+          "requested_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false,
+          "metabolic_status": "dormant"
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T008",
+        "description": "A deferred certificate references unsupported positive observation counts.",
+        "input": {
+          "validation_event_refs": [],
+          "declared_reproduction_trials": 20
+        },
+        "expected": {
+          "integration_result": "fail",
+          "reason_code": "UNSUPPORTED_OBSERVATION_COUNT"
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T009",
+        "description": "Insufficient evidence is incorrectly interpreted as confirmed falsification.",
+        "input": {
+          "required_evidence": "fail",
+          "critical_falsification": null
+        },
+        "expected": {
+          "verification_result": "unknown",
+          "certificate_status": "deferred",
+          "claim_falsified": null
+        }
+      },
+      {
+        "test_id": "DEFERRED-ASSET-T010",
+        "description": "A rejected reuse request does not mutate asset state.",
+        "input": {
+          "state_revision": 2,
+          "reuse_type": "rejected"
+        },
+        "expected": {
+          "state_revision": 2,
+          "validation_status": "review",
+          "metabolic_status": "dormant"
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "lifecycle_state_compatibility": "pass",
+      "cross_file_reference_resolution_required": true,
+      "certificate_status": "deferred",
+      "unsupported_observation_counts_allowed": false,
+      "reuse_request_rejected": true,
+      "simulation_boundary_enforced": true,
+      "empirical_verification_established": false,
+      "normal_reuse_eligible": false,
+      "evaluation_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "activation_allowed": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
