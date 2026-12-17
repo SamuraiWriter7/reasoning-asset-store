@@ -710,14 +710,16 @@ def load_registries(
 
             for entry in entries:
 
-                identity = (
-                    entry.get("policy_id")
-                    or entry.get("profile_id")
-                    or entry.get("formula_profile_id")
-                    or entry.get("evidence_profile_id")
-                    or entry.get("formula_id")
-                    or entry.get("id")
-                )
+               identity = (
+                   entry.get("policy_id")
+                   or entry.get("profile_id")
+                   or entry.get("formula_profile")
+                   or entry.get("evidence_profile")
+                   or entry.get("formula_profile_id")
+                   or entry.get("evidence_profile_id")
+                   or entry.get("formula_id")
+                   or entry.get("id")
+               )
 
                 version = (
                     entry.get("version")
