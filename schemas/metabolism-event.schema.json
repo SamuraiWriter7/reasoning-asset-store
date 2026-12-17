@@ -1,9 +1,8 @@
-
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kazene:ras:schema:metabolism-event:0.1.0",
   "title": "RAS Metabolism Event",
-  "description": "Machine-readable lifecycle transition, operational restriction, review, and reasoning metabolism event under Reasoning Asset Store v0.1.0.",
+  "description": "Machine-readable reasoning metabolism and lifecycle transition event under RAS v0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -34,8 +33,7 @@
       "$ref": "#/$defs/uuid"
     },
     "record_id": {
-      "$ref": "#/$defs/uuid",
-      "description": "Exact reasoning asset record affected by this event."
+      "$ref": "#/$defs/uuid"
     },
     "asset_id": {
       "$ref": "#/$defs/uuid"
@@ -91,12 +89,7 @@
     },
     "actor_type": {
       "type": "string",
-      "enum": [
-        "human",
-        "ai",
-        "hybrid",
-        "system"
-      ]
+      "enum": ["human", "ai", "hybrid", "system"]
     },
     "authorization_ref": {
       "$ref": "#/$defs/nullableString"
@@ -132,12 +125,8 @@
     }
   },
   "dependentRequired": {
-    "asset_id": [
-      "asset_version"
-    ],
-    "asset_version": [
-      "asset_id"
-    ]
+    "asset_id": ["asset_version"],
+    "asset_version": ["asset_id"]
   },
   "allOf": [
     {
@@ -185,7 +174,7 @@
       }
     },
     {
-      "$comment": "Draft assets can only be dormant or archived.",
+      "$comment": "Draft assets may only be dormant or archived.",
       "if": {
         "properties": {
           "previous_validation_status": {
@@ -196,10 +185,7 @@
       "then": {
         "properties": {
           "previous_metabolic_status": {
-            "enum": [
-              "dormant",
-              "archived"
-            ]
+            "enum": ["dormant", "archived"]
           }
         }
       }
@@ -215,10 +201,7 @@
       "then": {
         "properties": {
           "new_metabolic_status": {
-            "enum": [
-              "dormant",
-              "archived"
-            ]
+            "enum": ["dormant", "archived"]
           },
           "new_metadata": {
             "properties": {
@@ -274,7 +257,7 @@
       }
     },
     {
-      "$comment": "A newly registered record begins at revision zero as draft and dormant.",
+      "$comment": "Revision zero represents initial draft and dormant state.",
       "if": {
         "properties": {
           "previous_state_revision": {
@@ -294,7 +277,7 @@
       }
     },
     {
-      "$comment": "Finalized reasoning must not return to draft.",
+      "$comment": "Finalized reasoning cannot return to draft.",
       "if": {
         "properties": {
           "previous_validation_status": {
@@ -321,7 +304,7 @@
       }
     },
     {
-      "$comment": "Activation requires a verified dormant asset and a traceable standard verification decision.",
+      "$comment": "Activation requires standard verification, existing reuse permission, and supporting authorization.",
       "if": {
         "properties": {
           "event_type": {
@@ -330,7 +313,13 @@
         }
       },
       "then": {
+        "required": [
+          "authorization_ref"
+        ],
         "properties": {
+          "authorization_ref": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
           "previous_validation_status": {
             "const": "verified"
           },
@@ -345,6 +334,16 @@
           },
           "validation_event_ref": {
             "$ref": "#/$defs/uuid"
+          },
+          "previous_metadata": {
+            "required": [
+              "normal_reuse"
+            ],
+            "properties": {
+              "normal_reuse": {
+                "const": true
+              }
+            }
           },
           "payload": {
             "required": [
@@ -361,10 +360,7 @@
                 "const": "standard"
               },
               "evaluation_basis": {
-                "enum": [
-                  "empirical",
-                  "simulation"
-                ]
+                "enum": ["empirical", "simulation"]
               },
               "current_validity": {
                 "$ref": "#/$defs/score"
@@ -400,7 +396,7 @@
       }
     },
     {
-      "$comment": "Any transition from a non-active state into active must use the activation event type.",
+      "$comment": "Entering active status requires a separate activation event.",
       "if": {
         "properties": {
           "previous_metabolic_status": {
@@ -426,7 +422,7 @@
       }
     },
     {
-      "$comment": "Dormancy ends active participation without scientific invalidation.",
+      "$comment": "Dormancy does not establish semantic invalidation.",
       "if": {
         "properties": {
           "event_type": {
@@ -446,7 +442,7 @@
       }
     },
     {
-      "$comment": "A review request cannot activate an asset.",
+      "$comment": "A review request may suspend the asset globally or preserve active status under a scoped block.",
       "if": {
         "properties": {
           "event_type": {
@@ -493,8 +489,13 @@
                     "const": "block"
                   }
                 },
-                "required": [
-                  "scope"
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/exactlyOneScope"
+                  },
+                  {
+                    "$ref": "#/$defs/localScopeOnly"
+                  }
                 ]
               }
             }
@@ -520,7 +521,7 @@
       }
     },
     {
-      "$comment": "Deprecation may change the asset-wide state or establish a scoped restriction.",
+      "$comment": "Deprecation changes the global state or establishes a restriction.",
       "if": {
         "properties": {
           "event_type": {
@@ -540,14 +541,16 @@
           {
             "properties": {
               "payload": {
-                "required": [
-                  "scope"
-                ],
                 "properties": {
                   "restriction_action": {
                     "const": "block"
                   }
-                }
+                },
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/exactlyOneScope"
+                  }
+                ]
               }
             }
           }
@@ -555,7 +558,7 @@
       }
     },
     {
-      "$comment": "Archival preserves the reasoning record.",
+      "$comment": "Archival preserves content and historical records.",
       "if": {
         "properties": {
           "event_type": {
@@ -571,10 +574,7 @@
           "payload": {
             "properties": {
               "restriction_action": {
-                "enum": [
-                  "none",
-                  "block"
-                ]
+                "enum": ["none", "block"]
               }
             }
           }
@@ -582,7 +582,7 @@
       }
     },
     {
-      "$comment": "Invalidation requires a supporting validation event and a blocking restriction.",
+      "$comment": "Invalidation requires supporting validation and a blocking restriction.",
       "if": {
         "properties": {
           "event_type": {
@@ -633,12 +633,14 @@
           },
           "payload": {
             "required": [
-              "full_scope_invalidation",
-              "scope"
+              "full_scope_invalidation"
             ],
             "properties": {
               "full_scope_invalidation": {
                 "const": true
+              },
+              "restriction_action": {
+                "const": "block"
               },
               "scope": {
                 "properties": {
@@ -646,14 +648,26 @@
                     "const": "asset-wide"
                   }
                 }
+              },
+              "restriction_scope": {
+                "properties": {
+                  "scope_type": {
+                    "const": "asset-wide"
+                  }
+                }
               }
-            }
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/exactlyOneScope"
+              }
+            ]
           }
         }
       }
     },
     {
-      "$comment": "Reactivation initiates or completes controlled recovery without directly entering active status.",
+      "$comment": "Reactivation cannot directly enter active status.",
       "if": {
         "properties": {
           "event_type": {
@@ -673,16 +687,13 @@
             ]
           },
           "new_metabolic_status": {
-            "enum": [
-              "stale",
-              "dormant"
-            ]
+            "enum": ["stale", "dormant"]
           }
         }
       }
     },
     {
-      "$comment": "Exceptional obsolete recovery requires an explicit review boundary and authorization.",
+      "$comment": "Exceptional obsolete recovery requires explicit authorization and reevaluation evidence.",
       "if": {
         "properties": {
           "previous_metabolic_status": {
@@ -738,7 +749,7 @@
       }
     },
     {
-      "$comment": "Permission changes require explicit permission metadata.",
+      "$comment": "Permission changes require explicit before and after permissions.",
       "if": {
         "properties": {
           "event_type": {
@@ -758,7 +769,7 @@
       }
     },
     {
-      "$comment": "Review updates require explicit before and after review metadata.",
+      "$comment": "Review updates require explicit review metadata.",
       "if": {
         "properties": {
           "event_type": {
@@ -786,7 +797,7 @@
       }
     },
     {
-      "$comment": "A finalized candidate admission must preserve the finalization boundary.",
+      "$comment": "Candidate admission establishes the finalization boundary.",
       "if": {
         "properties": {
           "previous_validation_status": {
@@ -816,7 +827,7 @@
       }
     },
     {
-      "$comment": "A transition into verified status requires a verification decision reference.",
+      "$comment": "Entering verified status requires supporting verification.",
       "if": {
         "properties": {
           "previous_validation_status": {
@@ -872,7 +883,7 @@
       }
     },
     {
-      "$comment": "Bootstrap verification must not establish active status.",
+      "$comment": "Bootstrap verification cannot establish active status.",
       "if": {
         "properties": {
           "payload": {
@@ -902,7 +913,7 @@
       }
     },
     {
-      "$comment": "Confirmed critical falsification requires immediate scoped blocking.",
+      "$comment": "Confirmed critical falsification requires P0 invalidation and blocking.",
       "if": {
         "properties": {
           "payload": {
@@ -927,8 +938,7 @@
           },
           "payload": {
             "required": [
-              "priority_class",
-              "scope"
+              "priority_class"
             ],
             "properties": {
               "priority_class": {
@@ -937,31 +947,52 @@
               "restriction_action": {
                 "const": "block"
               }
-            }
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/exactlyOneScope"
+              }
+            ]
           }
         }
       }
     },
     {
-      "$comment": "Asset-wide blocking restrictions cannot leave the asset operationally active.",
+      "$comment": "Asset-wide blocking requires a non-active state regardless of scope representation.",
       "if": {
         "properties": {
           "payload": {
-            "required": [
-              "scope"
-            ],
             "properties": {
               "restriction_action": {
                 "const": "block"
-              },
-              "scope": {
+              }
+            },
+            "anyOf": [
+              {
+                "required": ["scope"],
                 "properties": {
-                  "scope_type": {
-                    "const": "asset-wide"
+                  "scope": {
+                    "properties": {
+                      "scope_type": {
+                        "const": "asset-wide"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "required": ["restriction_scope"],
+                "properties": {
+                  "restriction_scope": {
+                    "properties": {
+                      "scope_type": {
+                        "const": "asset-wide"
+                      }
+                    }
                   }
                 }
               }
-            }
+            ]
           }
         }
       },
@@ -983,7 +1014,60 @@
       }
     },
     {
-      "$comment": "Restriction release requires explicit authorization and supporting evaluation.",
+      "$comment": "Unresolved blocking scope must be handled conservatively.",
+      "if": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "restriction_action": {
+                "const": "block"
+              }
+            },
+            "anyOf": [
+              {
+                "required": ["scope"],
+                "properties": {
+                  "scope": {
+                    "properties": {
+                      "scope_type": {
+                        "const": "unresolved"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "required": ["restriction_scope"],
+                "properties": {
+                  "restriction_scope": {
+                    "properties": {
+                      "scope_type": {
+                        "const": "unresolved"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "new_metabolic_status": {
+            "enum": [
+              "dormant",
+              "stale",
+              "deprecated",
+              "archived",
+              "obsolete"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Restriction release requires explicit authorization and supporting validation.",
       "if": {
         "properties": {
           "payload": {
@@ -1018,7 +1102,7 @@
       }
     },
     {
-      "$comment": "Ordinary inactivity does not establish scientific invalidity.",
+      "$comment": "Inactivity does not establish scientific invalidity.",
       "if": {
         "properties": {
           "trigger": {
@@ -1048,10 +1132,7 @@
                 "const": false
               },
               "critical_falsification": {
-                "enum": [
-                  false,
-                  null
-                ]
+                "enum": [false, null]
               }
             }
           }
@@ -1059,7 +1140,7 @@
       }
     },
     {
-      "$comment": "Known maintenance costs require comparable accounting metadata.",
+      "$comment": "Known maintenance cost requires accounting metadata.",
       "if": {
         "properties": {
           "payload": {
@@ -1153,6 +1234,12 @@
       },
       "uniqueItems": true
     },
+    "objectArray": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "componentRefs": {
       "type": "array",
       "items": {
@@ -1177,10 +1264,7 @@
       ]
     },
     "nullableCost": {
-      "type": [
-        "number",
-        "null"
-      ],
+      "type": ["number", "null"],
       "minimum": 0
     },
     "validationStatus": {
@@ -1233,18 +1317,11 @@
     },
     "priorityClass": {
       "type": "string",
-      "enum": [
-        "P0",
-        "P1",
-        "P2"
-      ]
+      "enum": ["P0", "P1", "P2"]
     },
     "evaluationMode": {
       "type": "string",
-      "enum": [
-        "standard",
-        "bootstrap"
-      ]
+      "enum": ["standard", "bootstrap"]
     },
     "evaluationBasis": {
       "type": "string",
@@ -1319,7 +1396,7 @@
           "type": "object"
         }
       },
-      "description": "Partial before or after snapshot of operational fields. These fields must agree with the actual persisted projection."
+      "description": "Partial before or after snapshot. Supplied fields must agree with the persisted projection."
     },
     "restrictionScope": {
       "type": "object",
@@ -1407,6 +1484,42 @@
         }
       ]
     },
+    "exactlyOneScope": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": ["scope"]
+        },
+        {
+          "required": ["restriction_scope"]
+        }
+      ]
+    },
+    "localScopeOnly": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "properties": {
+            "scope_type": {
+              "enum": [
+                "context",
+                "component"
+              ]
+            }
+          }
+        },
+        "restriction_scope": {
+          "properties": {
+            "scope_type": {
+              "enum": [
+                "context",
+                "component"
+              ]
+            }
+          }
+        }
+      }
+    },
     "payload": {
       "type": "object",
       "additionalProperties": false,
@@ -1426,11 +1539,16 @@
           "$ref": "#/$defs/nullableString"
         },
         "scope": {
-          "$ref": "#/$defs/restrictionScope"
+          "$ref": "#/$defs/restrictionScope",
+          "description": "Canonical restriction scope representation."
+        },
+        "restriction_scope": {
+          "$ref": "#/$defs/restrictionScope",
+          "description": "Compatibility alias for simulation events only."
         },
         "component_refs": {
           "$ref": "#/$defs/componentRefs",
-          "description": "Optional compatibility field. When supplied, it must agree with scope.component_refs."
+          "description": "Optional compatibility field. It must agree with the resolved restriction scope."
         },
         "metabolic_function": {
           "$ref": "#/$defs/metabolicFunction"
@@ -1456,11 +1574,11 @@
         "evaluation_basis": {
           "$ref": "#/$defs/evaluationBasis"
         },
+        "transition_basis": {
+          "$ref": "#/$defs/evaluationBasis"
+        },
         "critical_falsification": {
-          "type": [
-            "boolean",
-            "null"
-          ]
+          "type": ["boolean", "null"]
         },
         "full_scope_invalidation": {
           "type": "boolean"
@@ -1517,16 +1635,10 @@
           "$ref": "#/$defs/nullableDateTime"
         },
         "inactivity_threshold_reached": {
-          "type": [
-            "boolean",
-            "null"
-          ]
+          "type": ["boolean", "null"]
         },
         "review_age_days": {
-          "type": [
-            "number",
-            "null"
-          ],
+          "type": ["number", "null"],
           "minimum": 0
         },
         "resource_cost": {
@@ -1555,11 +1667,124 @@
         },
         "metadata": {
           "type": "object"
+        },
+        "review_request": {
+          "type": "object",
+          "description": "Non-authoritative simulation review description."
+        },
+        "trigger_assessment": {
+          "type": "object"
+        },
+        "authorization_assessment": {
+          "type": "object",
+          "description": "Descriptive authorization assessment. Does not grant authority."
+        },
+        "state_projection": {
+          "type": "object",
+          "description": "Hypothetical before and after state projection."
+        },
+        "restriction_effect": {
+          "type": "object"
+        },
+        "historical_verification": {
+          "type": "object"
+        },
+        "context_eligibility_projection": {
+          "$ref": "#/$defs/objectArray"
+        },
+        "resource_accounting": {
+          "type": "object"
+        },
+        "transaction_contract": {
+          "type": "object"
+        },
+        "termination": {
+          "type": "object"
         }
       },
       "allOf": [
         {
-          "$comment": "Blocking and release operations must identify the exact restriction and scope.",
+          "$comment": "Conflicting restriction scope representations are forbidden.",
+          "not": {
+            "required": [
+              "scope",
+              "restriction_scope"
+            ]
+          }
+        },
+        {
+          "$comment": "The restriction scope alias is permitted only for explicitly simulated transitions.",
+          "if": {
+            "required": [
+              "restriction_scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "transition_basis"
+            ],
+            "properties": {
+              "transition_basis": {
+                "const": "simulation"
+              },
+              "evaluation_basis": {
+                "enum": [
+                  "simulation",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Extended scenario descriptions cannot be used as operational authorization records.",
+          "if": {
+            "anyOf": [
+              {
+                "required": ["review_request"]
+              },
+              {
+                "required": ["trigger_assessment"]
+              },
+              {
+                "required": ["authorization_assessment"]
+              },
+              {
+                "required": ["state_projection"]
+              },
+              {
+                "required": ["restriction_effect"]
+              },
+              {
+                "required": ["historical_verification"]
+              },
+              {
+                "required": ["context_eligibility_projection"]
+              },
+              {
+                "required": ["resource_accounting"]
+              },
+              {
+                "required": ["transaction_contract"]
+              },
+              {
+                "required": ["termination"]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "transition_basis"
+            ],
+            "properties": {
+              "transition_basis": {
+                "const": "simulation"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Block and release operations require an exact restriction identity and exactly one scope.",
           "if": {
             "properties": {
               "restriction_action": {
@@ -1572,18 +1797,22 @@
           },
           "then": {
             "required": [
-              "restriction_id",
-              "scope"
+              "restriction_id"
             ],
             "properties": {
               "restriction_id": {
                 "$ref": "#/$defs/nonEmptyString"
               }
-            }
+            },
+            "allOf": [
+              {
+                "$ref": "#/$defs/exactlyOneScope"
+              }
+            ]
           }
         },
         {
-          "$comment": "An ordinary non-restriction event cannot claim a restriction identity.",
+          "$comment": "A non-restriction event cannot claim a restriction identity.",
           "if": {
             "properties": {
               "restriction_action": {
@@ -1600,7 +1829,7 @@
           }
         },
         {
-          "$comment": "An unresolved restriction scope cannot be released before resolution.",
+          "$comment": "An unresolved canonical scope cannot be released.",
           "if": {
             "required": [
               "scope"
@@ -1627,7 +1856,34 @@
           }
         },
         {
-          "$comment": "A known maintenance priority score requires its calculation profile.",
+          "$comment": "An unresolved compatibility scope cannot be released.",
+          "if": {
+            "required": [
+              "restriction_scope"
+            ],
+            "properties": {
+              "restriction_scope": {
+                "properties": {
+                  "scope_type": {
+                    "const": "unresolved"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "restriction_action": {
+                "enum": [
+                  "none",
+                  "block"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$comment": "A known priority score requires its calculation profile.",
           "if": {
             "required": [
               "priority_score"
@@ -1650,7 +1906,7 @@
           }
         },
         {
-          "$comment": "Estimated maintenance costs require an explicit resource unit.",
+          "$comment": "Estimated maintenance costs require a resource unit.",
           "if": {
             "required": [
               "estimated_cost"
@@ -1710,5 +1966,5 @@
       }
     }
   },
-  "$comment": "Schema validation establishes event representation and selected local transition constraints only. The complete lifecycle transition matrix, previous and new state revision comparison, immutable content protection, authorization, restriction identity, scope matching, metadata differences, certificate freshness, simulation isolation, chronological consistency, no-op prevention, and atomic persistence must be enforced by the lifecycle validator, VGS, and PostgreSQL transactions."
+  "$comment": "Schema validation establishes static representation consistency only. Scope aliases must be normalized before downstream evaluation or persistence. Simulation events cannot authorize operational transitions. Exact revision increments, current state matching, scope identity matching, certificate eligibility, actor authorization, restriction release, resource accounting, immutable content preservation, and atomic event projection require application-level and database-level enforcement. Extended simulation descriptions are non-authoritative."
 }
