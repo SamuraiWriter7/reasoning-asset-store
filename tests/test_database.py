@@ -1753,29 +1753,29 @@ class TestRegistryIntegrity(unittest.TestCase):
         ),
     }
 
-        @staticmethod
-        def identity(entry: dict) -> tuple:
+    @staticmethod
+    def identity(entry: dict) -> tuple:
 
-            identifier = (
-                entry.get("policy_id")
-                or entry.get("profile_id")
-                or entry.get("formula_profile")
-                or entry.get("evidence_profile")
-                or entry.get("formula_profile_id")
-                or entry.get("evidence_profile_id")
-                or entry.get("formula_id")
-                or entry.get("id")
-            )
+        identifier = (
+            entry.get("policy_id")
+            or entry.get("profile_id")
+            or entry.get("formula_profile")
+            or entry.get("evidence_profile")
+            or entry.get("formula_profile_id")
+            or entry.get("evidence_profile_id")
+            or entry.get("formula_id")
+            or entry.get("id")
+        )
     
-            version = (
-                entry.get("version")
-                or entry.get("policy_version")
-                or entry.get("profile_version")
-                or entry.get("formula_version")
-                or entry.get("evidence_profile_version")
-            )
+        version = (
+            entry.get("version")
+            or entry.get("policy_version")
+            or entry.get("profile_version")
+            or entry.get("formula_version")
+            or entry.get("evidence_profile_version")
+        )
 
-            return identifier, version
+        return identifier, version
 
     def test_registries_exist_and_are_nonempty(self):
 
