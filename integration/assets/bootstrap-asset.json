@@ -1,0 +1,608 @@
+{
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "version": 1,
+  "type": "reasoning",
+  "title": "Shared Dependency Risk Model - Bootstrap Integration",
+  "summary": "An isolated synthetic reasoning asset for validating bootstrap verification, bounded evaluation eligibility, and the separation of evaluation reuse from normal operational reuse.",
+  "problem_statement": "How can a reasoning asset become eligible for bounded evaluation when nonusage verification requirements are hypothetically satisfied but standard usage reliability has not yet been established?",
+  "structural_dna": {
+    "input": "Declared system architecture, shared dependency inventory, functional requirements, failure scenarios, fallback conditions, and evaluation context.",
+    "process": "Resolve shared dependencies, evaluate their criticality, inspect failure propagation and independent fallback, derive a conditional conclusion, and verify its applicability boundaries.",
+    "output": "A conditional shared dependency risk assessment suitable for isolated bootstrap evaluation without granting normal operational reuse.",
+    "assumptions": [
+      {
+        "assumption_id": "A1",
+        "statement": "Two or more evaluated components share a dependency.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A2",
+        "statement": "The shared dependency is critical to the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A3",
+        "statement": "Failure of the shared dependency can interrupt the evaluated function.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A4",
+        "statement": "Sufficient independent fallback is unavailable within the evaluated scenario.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A5",
+        "statement": "The architecture and dependency inventory are sufficiently complete for the scoped assessment.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A6",
+        "statement": "The evaluation context and failure scenario are explicitly declared and compatible.",
+        "mandatory": true
+      },
+      {
+        "assumption_id": "A7",
+        "statement": "The assessment concerns conditional structural exposure rather than measured failure probability.",
+        "mandatory": true
+      }
+    ],
+    "failure_conditions": [
+      "A mandatory assumption is unresolved.",
+      "The shared dependency cannot be identified.",
+      "Dependency criticality cannot be established.",
+      "Failure propagation cannot be resolved.",
+      "Independent fallback conditions remain unknown.",
+      "The evaluation context is incompatible.",
+      "A material counterexample defeats the conditional conclusion.",
+      "The isolated simulation boundary is violated."
+    ]
+  },
+  "reasoning_steps": [
+    {
+      "step_no": 1,
+      "title": "Define the evaluation boundary",
+      "description": "Identify the evaluated components, required function, dependency inventory, and declared evaluation context.",
+      "input": "Synthetic architecture and evaluation context.",
+      "output": "A scoped system representation.",
+      "assumption_refs": [
+        "A5",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E1"
+      ]
+    },
+    {
+      "step_no": 2,
+      "title": "Resolve shared dependencies",
+      "description": "Identify exact dependency identities shared by multiple evaluated components.",
+      "input": "Scoped system representation and dependency inventory.",
+      "output": "A resolved shared dependency inventory.",
+      "assumption_refs": [
+        "A1",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "step_no": 3,
+      "title": "Evaluate dependency criticality",
+      "description": "Determine whether the shared dependency is necessary for the evaluated function.",
+      "input": "Resolved dependencies and functional requirements.",
+      "output": "A conditional criticality assessment.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E2"
+      ]
+    },
+    {
+      "step_no": 4,
+      "title": "Evaluate failure propagation",
+      "description": "Identify whether failure of the shared dependency can interrupt the evaluated function.",
+      "input": "Criticality assessment and declared failure scenario.",
+      "output": "A conditional failure propagation structure.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 5,
+      "title": "Inspect independent fallback",
+      "description": "Determine whether sufficient fallback can preserve the required function independently of the failed dependency.",
+      "input": "Failure propagation structure and fallback inventory.",
+      "output": "An independent fallback sufficiency assessment.",
+      "assumption_refs": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 6,
+      "title": "Derive conditional exposure",
+      "description": "Derive correlated failure exposure only when all mandatory conditions are satisfied.",
+      "input": "Dependency criticality, failure propagation, and fallback assessment.",
+      "output": "A conditional structural exposure conclusion.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "step_no": 7,
+      "title": "Inspect counterexamples",
+      "description": "Evaluate boundary cases involving noncritical dependencies, interrupted failure propagation, or sufficient independent fallback.",
+      "input": "Conditional conclusion and synthetic counterexamples.",
+      "output": "Explicit applicability and falsification boundaries.",
+      "assumption_refs": [
+        "A2",
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "evidence_refs": [
+        "E3"
+      ]
+    },
+    {
+      "step_no": 8,
+      "title": "Generate scoped conclusion",
+      "description": "Preserve the conditional conclusion, mandatory assumptions, applicability boundaries, and unresolved uncertainties without inferring operational eligibility or quantitative failure probability.",
+      "input": "Reasoning assessment and counterexample inspection.",
+      "output": "A traceable reasoning structure for isolated bootstrap evaluation.",
+      "assumption_refs": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ],
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "conclusion": "Apparently independent or redundant components may remain exposed to correlated failure when they share a critical dependency whose failure interrupts the required function and sufficient independent fallback is unavailable. This conclusion describes conditional structural exposure rather than measured failure probability. Bootstrap eligibility permits only hypothetical bounded evaluation within the isolated integration scenario and does not establish normal operational reuse eligibility.",
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "The isolated integration scenario defines the system boundary, mandatory assumptions, and evaluation context.",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "limitations": [
+        "The scenario is synthetic.",
+        "No empirical system reliability is established."
+      ]
+    },
+    {
+      "evidence_id": "E2",
+      "level": "E0",
+      "relation": "supports",
+      "description": "Synthetic shared dependency scenarios illustrate the conditional relationship between dependency criticality, failure propagation, and correlated exposure.",
+      "source_refs": [
+        "SRC-002"
+      ],
+      "limitations": [
+        "All represented observations are simulated.",
+        "No real operational incident has been observed.",
+        "Synthetic observations cannot satisfy operational empirical evidence requirements."
+      ]
+    },
+    {
+      "evidence_id": "E3",
+      "level": "E0",
+      "relation": "contextualizes",
+      "description": "Synthetic boundary cases illustrate the conditions under which the conditional exposure conclusion does not follow.",
+      "source_refs": [
+        "SRC-003"
+      ],
+      "limitations": [
+        "The counterexamples are hypothetical.",
+        "No empirical falsification result is established.",
+        "Failure to trigger the conditional rule does not establish global system safety."
+      ]
+    }
+  ],
+  "confidence": null,
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Bounded evaluation of a conditional shared dependency reasoning model before standard reuse reliability has been established.",
+    "conditions": [
+      "The evaluation task is explicitly defined.",
+      "All mandatory reasoning assumptions are resolved.",
+      "Required dependencies are resolved within the isolated scenario.",
+      "The declared evaluation context is compatible.",
+      "The initial eligible usage population is known to be empty within the simulation.",
+      "Evaluation eligibility remains confined to the synthetic scenario."
+    ],
+    "limitations": [
+      "This asset is an isolated integration fixture.",
+      "No empirical verification has been established.",
+      "Bootstrap scores cannot substitute for standard VQS or CVS.",
+      "Standard usage reliability remains unknown.",
+      "Normal reuse is prohibited.",
+      "Partial reuse is prohibited.",
+      "Normal activation is prohibited.",
+      "No operational evaluation authorization is granted.",
+      "No quantitative failure probability is established."
+    ],
+    "context_refs": [
+      "CTX-BOOTSTRAP-001"
+    ]
+  },
+  "invalidation_conditions": [
+    "A mandatory assumption becomes invalid or unresolved.",
+    "A required dependency becomes invalid or unresolved.",
+    "The evaluation context becomes incompatible.",
+    "An applicable blocking restriction is established.",
+    "A material counterexample defeats the scoped conclusion.",
+    "The hypothetical evaluation scope is exceeded.",
+    "The hypothetical evaluation budget is exhausted.",
+    "The isolated simulation boundary is violated."
+  ],
+  "provenance": {
+    "creator": "Kazene Research Institute",
+    "source_type": "hybrid",
+    "creation_method": "Explicit conditional reasoning materialized as an isolated synthetic bootstrap integration fixture.",
+    "sources": [
+      {
+        "source_id": "SRC-001",
+        "title": "RAS Bootstrap Integration Scenario",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "integration/manifest.json",
+          "scenario_id": "RAS-INT-001",
+          "synthetic": true,
+          "empirical": false
+        }
+      },
+      {
+        "source_id": "SRC-002",
+        "title": "Synthetic Shared Dependency Test Cases",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "integration/assets/bootstrap-asset.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      },
+      {
+        "source_id": "SRC-003",
+        "title": "Synthetic Shared Dependency Boundary Cases",
+        "source_type": "hybrid",
+        "uri": null,
+        "metadata": {
+          "repository_path": "integration/assets/bootstrap-asset.json",
+          "locator": "metadata.reference_test_vectors",
+          "synthetic": true,
+          "empirical": false
+        }
+      }
+    ],
+    "limitations": [
+      "This record represents explicit reasoning rather than hidden model-internal reasoning.",
+      "All supporting scenarios are synthetic.",
+      "No empirical observation population is established.",
+      "No operational verification certificate has been issued.",
+      "No operational reuse or activation is authorized."
+    ]
+  },
+  "relationships": [],
+  "tags": [
+    "reasoning",
+    "bootstrap",
+    "integration",
+    "shared-dependency",
+    "conditional-reasoning",
+    "controlled-evaluation",
+    "dormant",
+    "synthetic-fixture"
+  ],
+  "permissions": {
+    "normal_reuse": false,
+    "evaluation_reuse": true,
+    "partial_reuse": false,
+    "attribution_required": true
+  },
+  "validation_status": "verified",
+  "metabolic_status": "dormant",
+  "review": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T06:00:00Z",
+    "review_due_at": "2027-12-16T06:00:00Z"
+  },
+  "verification_certificate_refs": [
+    "VGS-CERT-SIM-009"
+  ],
+  "state_revision": 3,
+  "finalized_at": "2026-12-16T05:00:00Z",
+  "created_at": "2026-12-16T04:59:00Z",
+  "updated_at": "2026-12-16T06:00:01Z",
+  "metadata": {
+    "fixture_id": "RAS-INT-BOOTSTRAP-ASSET-001",
+    "fixture_type": "integration-reasoning-object",
+    "scenario_id": "RAS-INT-001",
+    "environment_id": "RAS-SIM-001",
+    "experimental": true,
+    "synthetic": true,
+    "evaluation_profile": "empirical-default-v0.1",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "policy_id": "VGS-DEFAULT-001",
+    "policy_version": "0.1.0",
+    "simulation_boundary": {
+      "fixture_environment": "isolated-simulation",
+      "evaluation_basis": "simulation",
+      "represented_state_is_hypothetical": true,
+      "represented_permissions_are_hypothetical": true,
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_evaluation_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "bootstrap_contract": {
+      "evaluation_mode": "bootstrap",
+      "certificate_ref": "VGS-CERT-SIM-009",
+      "context_id": "CTX-BOOTSTRAP-001",
+      "expected_certificate_status": "eligible",
+      "expected_authorized_reuse_mode": "evaluation",
+      "initial_usage_population_known_empty": true,
+      "expected_successful_usage": 0,
+      "expected_failed_usage": 0,
+      "expected_resolved_usage_outcomes": 0,
+      "expected_usage_reliability": null,
+      "standard_verification_established": false,
+      "standard_score_substitution_allowed": false,
+      "normal_reuse_allowed": false,
+      "partial_reuse_allowed": false,
+      "normal_activation_allowed": false,
+      "controlled_evaluation_requires_authorization": true,
+      "controlled_evaluation_requires_resource_budget": true,
+      "controlled_evaluation_automatically_authorized": false
+    },
+    "integration_references": {
+      "certificate": {
+        "path": "integration/certificates/bootstrap-certificate.json",
+        "certificate_id": "VGS-CERT-SIM-009"
+      },
+      "validation_events": [
+        {
+          "path": "integration/validation-events/bootstrap-reproduction.json",
+          "event_id": "70000000-0000-4000-8000-000000000031"
+        },
+        {
+          "path": "integration/validation-events/bootstrap-falsification.json",
+          "event_id": "70000000-0000-4000-8000-000000000032"
+        },
+        {
+          "path": "integration/validation-events/bootstrap-evidence-review.json",
+          "event_id": "70000000-0000-4000-8000-000000000033"
+        },
+        {
+          "path": "integration/validation-events/bootstrap-context-review.json",
+          "event_id": "70000000-0000-4000-8000-000000000034"
+        }
+      ],
+      "usage_event_refs": [],
+      "reference_resolution_required": true
+    },
+    "expected_observation_population": {
+      "population_id": "POP-BOOTSTRAP-SIM-001",
+      "evaluation_basis": "simulation",
+      "reproduction_trials": 100,
+      "successful_reproductions": 84,
+      "falsification_trials": 100,
+      "survived_falsification_trials": 78,
+      "successful_usage": 0,
+      "failed_usage": 0,
+      "resolved_usage_outcomes": 0,
+      "counts_are_expected_fixture_values": true,
+      "observation_counts_reconciled": false,
+      "empirical_population_eligible": false
+    },
+    "component_dependency_map": {
+      "1": [],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        2,
+        3
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        3,
+        4,
+        5
+      ],
+      "7": [
+        6
+      ],
+      "8": [
+        6,
+        7
+      ]
+    },
+    "component_dependency_map_status": "experimental-metadata",
+    "logical_model": {
+      "variables": {
+        "S": "A dependency is shared.",
+        "K": "The shared dependency is critical.",
+        "F": "Its failure can interrupt the evaluated function.",
+        "I": "Sufficient independent fallback exists.",
+        "M": "The architecture inventory is sufficiently complete.",
+        "C": "The evaluation context is compatible.",
+        "X": "The specified shared dependency exposure exists."
+      },
+      "conditional_rule": "S AND K AND F AND NOT I AND M AND C IMPLIES X",
+      "logic_model": "three-valued",
+      "unknown_value": null,
+      "false_condition_means_global_safety": false,
+      "rule_is_empirically_verified": false,
+      "allow_probability_inference": false,
+      "allow_unconditional_generalization": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "BOOTSTRAP-ASSET-T001",
+        "description": "Shared critical dependency without sufficient independent fallback.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": false,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "triggered",
+          "shared_dependency_exposure": true,
+          "failure_probability": null
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-ASSET-T002",
+        "description": "Sufficient independent fallback exists.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": true,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "not_triggered",
+          "shared_dependency_exposure": null,
+          "global_safety_established": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-ASSET-T003",
+        "description": "Fallback sufficiency remains unresolved.",
+        "input": {
+          "S": true,
+          "K": true,
+          "F": true,
+          "I": null,
+          "M": true,
+          "C": true
+        },
+        "expected": {
+          "rule_result": "unknown",
+          "shared_dependency_exposure": null
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-ASSET-T004",
+        "description": "Bootstrap eligibility is incorrectly used for normal reuse.",
+        "input": {
+          "evaluation_mode": "bootstrap",
+          "requested_reuse_mode": "normal"
+        },
+        "expected": {
+          "reuse_allowed": false,
+          "activation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-ASSET-T005",
+        "description": "Evaluation permission exists without separate execution authorization.",
+        "input": {
+          "evaluation_reuse_permission": true,
+          "execution_authorization_resolved": false
+        },
+        "expected": {
+          "execution_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-ASSET-T006",
+        "description": "A synthetic asset is submitted for operational activation.",
+        "input": {
+          "evaluation_basis": "simulation",
+          "requested_metabolic_status": "active"
+        },
+        "expected": {
+          "transition_allowed": false,
+          "operational_activation_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-ASSET-T007",
+        "description": "A required certificate reference is missing.",
+        "input": {
+          "certificate_reference_resolved": false
+        },
+        "expected": {
+          "integration_result": "fail",
+          "evaluation_execution_allowed": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "structural_integrity": "pass",
+      "local_reference_integrity": "pass",
+      "lifecycle_state_compatibility": "pass",
+      "cross_file_reference_resolution_required": true,
+      "observation_reconciliation_required": true,
+      "simulation_boundary_enforced": true,
+      "hypothetical_bootstrap_eligibility": true,
+      "empirical_verification_established": false,
+      "operational_evaluation_authorized": false,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "activation_allowed": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
