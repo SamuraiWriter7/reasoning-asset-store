@@ -1763,6 +1763,8 @@ class TestRegistryIntegrity(unittest.TestCase):
         identifier = (
             entry.get("policy_id")
             or entry.get("profile_id")
+            or entry.get("formula_profile")
+            or entry.get("evidence_profile")
             or entry.get("formula_profile_id")
             or entry.get("evidence_profile_id")
             or entry.get("formula_id")
