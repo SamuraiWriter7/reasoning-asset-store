@@ -31,6 +31,7 @@ operational authorization, or database transaction safety.
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -228,7 +229,7 @@ class SchemaTestCase(unittest.TestCase):
             data,
         )
 
-    def assert_mutation_rejected(
+        def assert_mutation_rejected(
         self,
         fixture_name: str,
         mutate,
@@ -237,10 +238,6 @@ class SchemaTestCase(unittest.TestCase):
         original = self.fixture(
             fixture_name
         )
-
-        # A negative mutation must start from a valid
-        # baseline. Otherwise an unrelated schema error
-        # could produce a false-positive test result.
 
         self.assert_fixture_valid(
             fixture_name,
@@ -254,8 +251,8 @@ class SchemaTestCase(unittest.TestCase):
         mutate(modified)
 
         self.assertNotEqual(
-            original,
-            modified,
+            json.dumps(original, sort_keys=True),
+            json.dumps(modified, sort_keys=True),
             "Mutation did not change the fixture",
         )
 
@@ -263,7 +260,6 @@ class SchemaTestCase(unittest.TestCase):
             fixture_name,
             modified,
         )
-
 
 # ============================================================
 # 1. Repository and schema definition tests
@@ -1757,27 +1753,29 @@ class TestRegistryIntegrity(unittest.TestCase):
         ),
     }
 
-    @staticmethod
-    def identity(entry: dict) -> tuple:
+        @staticmethod
+        def identity(entry: dict) -> tuple:
 
-        identifier = (
-            entry.get("policy_id")
-            or entry.get("profile_id")
-            or entry.get("formula_profile_id")
-            or entry.get("evidence_profile_id")
-            or entry.get("formula_id")
-            or entry.get("id")
-        )
+            identifier = (
+                entry.get("policy_id")
+                or entry.get("profile_id")
+                or entry.get("formula_profile")
+                or entry.get("evidence_profile")
+                or entry.get("formula_profile_id")
+                or entry.get("evidence_profile_id")
+                or entry.get("formula_id")
+                or entry.get("id")
+            )
+    
+            version = (
+                entry.get("version")
+                or entry.get("policy_version")
+                or entry.get("profile_version")
+                or entry.get("formula_version")
+                or entry.get("evidence_profile_version")
+            )
 
-        version = (
-            entry.get("version")
-            or entry.get("policy_version")
-            or entry.get("profile_version")
-            or entry.get("formula_version")
-            or entry.get("evidence_profile_version")
-        )
-
-        return identifier, version
+            return identifier, version
 
     def test_registries_exist_and_are_nonempty(self):
 
