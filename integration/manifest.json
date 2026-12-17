@@ -1,0 +1,270 @@
+{
+  "manifest_id": "RAS-INTEGRATION-MANIFEST-001",
+  "manifest_version": "0.1.0",
+  "protocol": "Reasoning Asset Store",
+  "protocol_version": "0.1.0",
+  "organization": "Kazene Research Institute",
+  "title": "RAS Isolated Integration Environment",
+  "description": "Defines isolated integration scenarios for cross-file reference integrity, verification, reuse, lifecycle transitions, and critical protection without granting operational authorization.",
+  "status": "draft",
+  "environment": {
+    "environment_id": "RAS-SIM-001",
+    "type": "isolated-simulation",
+    "evaluation_basis": "simulation",
+    "synthetic": true,
+    "network_access_required": false,
+    "external_service_access_required": false,
+    "production_database_access_allowed": false
+  },
+  "boundaries": {
+    "operational_execution_authorized": false,
+    "operational_reuse_authorized": false,
+    "operational_activation_authorized": false,
+    "operational_state_mutation_authorized": false,
+    "operational_database_import_allowed": false,
+    "empirical_verification_established": false,
+    "empirical_population_eligible": false,
+    "external_authorization_granted": false,
+    "production_side_effects_allowed": false
+  },
+  "paths": {
+    "root": "integration",
+    "assets": "integration/assets",
+    "certificates": "integration/certificates",
+    "validation_events": "integration/validation-events",
+    "reuse_events": "integration/reuse-events",
+    "metabolism_events": "integration/metabolism-events",
+    "authorizations": "integration/authorizations"
+  },
+  "schema_bindings": {
+    "assets": "schemas/reasoning-object.schema.json",
+    "certificates": "schemas/verification-certificate.schema.json",
+    "validation_events": "schemas/validation-event.schema.json",
+    "reuse_events": "schemas/reuse-event.schema.json",
+    "metabolism_events": "schemas/metabolism-event.schema.json",
+    "authorizations": "schemas/simulation-authorization.schema.json"
+  },
+  "registry_bindings": {
+    "verification_policies": "registry/verification-policies.json",
+    "formula_profiles": "registry/formula-profiles.json",
+    "evidence_profiles": "registry/evidence-profiles.json"
+  },
+  "dataset_policy": {
+    "closed_reference_world": true,
+    "allow_implicit_external_references": false,
+    "allow_unresolved_required_references": false,
+    "allow_duplicate_identifiers": false,
+    "allow_cross_scenario_references": false,
+    "require_exact_asset_version": true,
+    "require_exact_policy_version": true,
+    "require_exact_formula_version": true,
+    "require_exact_evidence_profile_version": true,
+    "require_materialized_observations": true,
+    "require_explicit_authorization_resolution": true,
+    "require_observation_population_consistency": true,
+    "reject_circular_certificate_authorization": true,
+    "reject_operational_authorization_from_simulation": true,
+    "reject_unregistered_dataset_files": true,
+    "reject_path_escape": true
+  },
+  "scenarios": [
+    {
+      "scenario_id": "RAS-INT-001",
+      "title": "Bootstrap Evaluation",
+      "description": "Validates a closed synthetic bootstrap evaluation with materialized observation references and no permission for normal operational reuse.",
+      "required": true,
+      "expected_result": "pass",
+      "evaluation_mode": "bootstrap",
+      "files": {
+        "assets": [
+          "integration/assets/bootstrap-asset.json"
+        ],
+        "certificates": [
+          "integration/certificates/bootstrap-certificate.json"
+        ],
+        "validation_events": [
+          "integration/validation-events/bootstrap-reproduction.json",
+          "integration/validation-events/bootstrap-falsification.json",
+          "integration/validation-events/bootstrap-evidence-review.json",
+          "integration/validation-events/bootstrap-context-review.json"
+        ],
+        "reuse_events": [],
+        "metabolism_events": [],
+        "authorizations": []
+      },
+      "assertions": {
+        "references_resolved": true,
+        "observation_counts_reconciled": true,
+        "certificate_status": "eligible",
+        "hypothetical_authorized_reuse_mode": "evaluation",
+        "metabolic_status": "dormant",
+        "normal_reuse_allowed": false,
+        "operational_activation_allowed": false
+      }
+    },
+    {
+      "scenario_id": "RAS-INT-002",
+      "title": "Deferred Verification and Reuse Rejection",
+      "description": "Validates that insufficient verification evidence prevents normal reuse and asset activation.",
+      "required": true,
+      "expected_result": "pass",
+      "evaluation_mode": "standard",
+      "files": {
+        "assets": [
+          "integration/assets/deferred-asset.json"
+        ],
+        "certificates": [
+          "integration/certificates/deferred-certificate.json"
+        ],
+        "validation_events": [],
+        "reuse_events": [
+          "integration/reuse-events/rejected-reuse.json"
+        ],
+        "metabolism_events": [],
+        "authorizations": []
+      },
+      "assertions": {
+        "references_resolved": true,
+        "certificate_status": "deferred",
+        "hypothetical_authorized_reuse_mode": "none",
+        "metabolic_status": "dormant",
+        "reuse_request_rejected": true,
+        "normal_reuse_allowed": false,
+        "operational_activation_allowed": false
+      }
+    },
+    {
+      "scenario_id": "RAS-INT-003",
+      "title": "Critical Falsification Protection",
+      "description": "Validates the relationship between a synthetic critical finding, its affected scope, an explicitly resolved simulation authorization, and a corresponding protective metabolism event.",
+      "required": true,
+      "expected_result": "pass",
+      "files": {
+        "assets": [
+          "integration/assets/critical-asset.json"
+        ],
+        "certificates": [],
+        "validation_events": [
+          "integration/validation-events/critical-falsification.json"
+        ],
+        "reuse_events": [],
+        "metabolism_events": [
+          "integration/metabolism-events/critical-protection.json"
+        ],
+        "authorizations": [
+          "integration/authorizations/critical-protection-authorization.json"
+        ]
+      },
+      "assertions": {
+        "references_resolved": true,
+        "simulation_authorization_resolved": true,
+        "critical_finding_resolved": true,
+        "protection_event_resolved": true,
+        "restriction_scope_covered": true,
+        "restriction_action": "block",
+        "priority_class": "P0",
+        "operational_state_mutation_allowed": false,
+        "transaction_atomicity_verified": false
+      }
+    }
+  ],
+  "negative_test_requirements": [
+    {
+      "test_id": "RAS-NEG-001",
+      "condition": "unresolved_required_reference",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-002",
+      "condition": "certificate_asset_identity_mismatch",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-003",
+      "condition": "bootstrap_normal_reuse_escalation",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-004",
+      "condition": "unsupported_observation_count",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-005",
+      "condition": "circular_certificate_authorization",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-006",
+      "condition": "unresolved_simulation_authorization",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-007",
+      "condition": "critical_protection_event_missing",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-008",
+      "condition": "critical_protection_scope_insufficient",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-009",
+      "condition": "cross_scenario_reference",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-010",
+      "condition": "simulation_to_operational_permission_escalation",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-011",
+      "condition": "required_dataset_file_missing",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-012",
+      "condition": "duplicate_identifier",
+      "expected_result": "reject"
+    },
+    {
+      "test_id": "RAS-NEG-013",
+      "condition": "dataset_path_escape",
+      "expected_result": "reject"
+    }
+  ],
+  "validation_layers": {
+    "L0": "Repository integrity",
+    "L1": "Schema validity",
+    "L2": "Local semantic integrity",
+    "L3": "Formula regression",
+    "L4": "Lifecycle transition integrity",
+    "L5": "Cross-file reference integrity",
+    "L6": "Simulation authorization and protection integrity"
+  },
+  "release_gate": {
+    "require_all_required_files": true,
+    "require_all_positive_scenarios_pass": true,
+    "require_all_negative_tests_pass": true,
+    "require_zero_unexpected_failures": true,
+    "require_simulation_boundary_enforcement": true,
+    "allow_missing_required_scenarios": false,
+    "allow_draft_manifest_release": false,
+    "allow_unimplemented_required_checks": false,
+    "automatic_operational_promotion": false,
+    "release_scope": "validated-simulation-only"
+  },
+  "limitations": [
+    "This manifest defines a synthetic integration environment.",
+    "Expected results are test contracts, not verified execution results.",
+    "Simulation eligibility does not constitute operational authorization.",
+    "Synthetic observations do not constitute empirical evidence.",
+    "Simulation authorization records cannot authorize production operations.",
+    "State history replay requires independent implementation and testing.",
+    "Transaction atomicity requires independent database verification.",
+    "Successful standard normal reuse is not covered by the initial scenario set.",
+    "Operational integration requires independently verified evidence and authorization."
+  ]
+}
