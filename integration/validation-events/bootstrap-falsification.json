@@ -1,0 +1,607 @@
+{
+  "event_id": "70000000-0000-4000-8000-000000000032",
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "asset_version": 1,
+  "event_type": "falsification",
+  "context_id": "CTX-BOOTSTRAP-001",
+  "actor": "ras-simulation-bootstrap-evaluator-001",
+  "evaluation_profile": "empirical-default-v0.1",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "formula_profile": "vqs-bootstrap-v0.1",
+  "formula_version": "0.1.0",
+  "evaluated_state_revision": 2,
+  "result": "pass",
+  "reason_codes": [
+    "FALSIFICATION_EVALUATION_COMPLETED",
+    "MINIMUM_FALSIFICATION_OBSERVATIONS_SATISFIED",
+    "NO_CONFIRMED_CRITICAL_FALSIFICATION_IN_SCENARIO",
+    "BOOTSTRAP_EVALUATION",
+    "SIMULATION_ONLY"
+  ],
+  "valid_trials": 100,
+  "successful_trials": 78,
+  "critical_falsification": false,
+  "evidence_level": "E0",
+  "evidence_quality": null,
+  "context_compatibility": null,
+  "resource_cost": null,
+  "resource_unit": null,
+  "measurement_type": "simulation",
+  "certificate_id": null,
+  "certificate": null,
+  "payload": {
+    "evaluation_id": "BOOTSTRAP-FALS-SIM-001",
+    "evaluation_type": "reasoning-structure-falsification",
+    "evaluation_mode": "bootstrap",
+    "evaluation_status": "completed",
+    "outcome_basis": "simulation",
+    "evaluation_objective": "Validate falsification observation aggregation, criticality assessment, and applicability boundary preservation within an isolated bootstrap integration scenario.",
+    "evaluated_reasoning_question": "Does the conditional shared dependency reasoning structure remain valid when challenged by relevant counterexamples, alternative dependency conditions, and applicability boundary cases?",
+    "challenge_protocol": "RAS-BOOTSTRAP-FALS-PROTOCOL-001",
+    "evaluation_scope": {
+      "scope_type": "context",
+      "context_id": "CTX-BOOTSTRAP-001",
+      "component_refs": [],
+      "description": "Falsification assessment of the complete conditional reasoning structure within the declared synthetic bootstrap context."
+    },
+    "evaluation_conditions": {
+      "evaluation_environment": "isolated-simulation",
+      "asset_version": 1,
+      "evaluated_state_revision": 2,
+      "context_id": "CTX-BOOTSTRAP-001",
+      "challenge_population_predeclared": true,
+      "mandatory_assumption_scope_fixed": true,
+      "evaluation_criteria_fixed": true,
+      "evaluation_method_fixed": true,
+      "reproduction_population_separate": true,
+      "counterevidence_preservation_required": true,
+      "independent_evaluator_agreement_established": false,
+      "empirical_observation_established": false,
+      "operational_execution_allowed": false
+    },
+    "falsification_criteria": {
+      "criteria_id": "BOOTSTRAP-FALS-CRITERIA-001",
+      "criteria_version": "0.1.0",
+      "criteria_type": "conditional-claim-and-boundary-assessment",
+      "require_mandatory_assumption_inspection": true,
+      "require_counterexample_scope_validation": true,
+      "require_dependency_identity_resolution": true,
+      "require_dependency_criticality_inspection": true,
+      "require_failure_propagation_inspection": true,
+      "require_fallback_independence_inspection": true,
+      "require_conclusion_consistency": true,
+      "require_counterevidence_preservation": true,
+      "require_criticality_assessment": true,
+      "require_uncertainty_preservation": true,
+      "allow_scope_violation_as_automatic_refutation": false,
+      "allow_unresolved_challenge_as_survived": false,
+      "allow_reproduction_success_as_falsification_evidence": false,
+      "allow_score_based_criticality_determination": false,
+      "allow_exact_textual_match_as_sole_success_criterion": false,
+      "require_hidden_internal_reasoning_access": false
+    },
+    "observation_window_start": "2026-12-16T05:26:00Z",
+    "observation_window_end": "2026-12-16T05:40:00Z",
+    "observation_population": {
+      "population_id": "POP-BOOTSTRAP-FALS-SIM-001",
+      "parent_population_id": "POP-BOOTSTRAP-SIM-001",
+      "population_type": "synthetic-falsification-trials",
+      "population_basis": "simulation",
+      "population_predeclared_in_scenario": true,
+      "population_materialized": true,
+      "aggregate_record_materialized": true,
+      "trial_records_materialized": false,
+      "total_trials": 100,
+      "valid_trials": 100,
+      "survived_trials": 78,
+      "failed_trials": 22,
+      "excluded_trials": 0,
+      "unresolved_trials": 0,
+      "duplicate_trials": 0,
+      "confirmed_critical_findings": 0,
+      "noncritical_failed_trials": 22,
+      "counts_are_synthetic_fixture_values": true,
+      "aggregate_population_available": true,
+      "independent_empirical_observations_available": false,
+      "empirical_population_eligible": false,
+      "default_operational_population_eligible": false
+    },
+    "challenge_distribution": {
+      "categories_are_mutually_exclusive": true,
+      "categories": [
+        {
+          "challenge_type": "dependency-criticality",
+          "valid_trials": 25,
+          "survived_trials": 21,
+          "failed_trials": 4
+        },
+        {
+          "challenge_type": "fallback-independence",
+          "valid_trials": 25,
+          "survived_trials": 19,
+          "failed_trials": 6
+        },
+        {
+          "challenge_type": "failure-propagation",
+          "valid_trials": 20,
+          "survived_trials": 16,
+          "failed_trials": 4
+        },
+        {
+          "challenge_type": "assumption-boundary",
+          "valid_trials": 20,
+          "survived_trials": 14,
+          "failed_trials": 6
+        },
+        {
+          "challenge_type": "conclusion-consistency",
+          "valid_trials": 10,
+          "survived_trials": 8,
+          "failed_trials": 2
+        }
+      ],
+      "total_valid_trials": 100,
+      "total_survived_trials": 78,
+      "total_failed_trials": 22,
+      "distribution_is_synthetic": true
+    },
+    "representative_challenges": [
+      {
+        "challenge_id": "BOOTSTRAP-CHALLENGE-001",
+        "challenge_type": "fallback-independence",
+        "description": "Introduce sufficient independent fallback.",
+        "original_assumptions_satisfied": false,
+        "affected_assumption_refs": [
+          "A4"
+        ],
+        "expected_rule_result": "not_triggered",
+        "automatic_claim_refutation_allowed": false,
+        "global_safety_established": false,
+        "representative_only": true
+      },
+      {
+        "challenge_id": "BOOTSTRAP-CHALLENGE-002",
+        "challenge_type": "dependency-criticality",
+        "description": "Declare the shared dependency noncritical.",
+        "original_assumptions_satisfied": false,
+        "affected_assumption_refs": [
+          "A2"
+        ],
+        "expected_rule_result": "not_triggered",
+        "automatic_claim_refutation_allowed": false,
+        "representative_only": true
+      },
+      {
+        "challenge_id": "BOOTSTRAP-CHALLENGE-003",
+        "challenge_type": "assumption-boundary",
+        "description": "Leave fallback sufficiency unresolved.",
+        "original_assumptions_satisfied": null,
+        "affected_assumption_refs": [
+          "A4"
+        ],
+        "expected_rule_result": "unknown",
+        "unknown_value_preserved": true,
+        "representative_only": true
+      },
+      {
+        "challenge_id": "BOOTSTRAP-CHALLENGE-004",
+        "challenge_type": "conclusion-consistency",
+        "description": "Attempt to derive an unconditional probability of failure from a conditional structural exposure model.",
+        "unsupported_inference_detected": true,
+        "quantitative_prediction_supported": false,
+        "expected_probability": null,
+        "representative_only": true
+      }
+    ],
+    "critical_falsification_assessment": {
+      "assessment_basis": "simulation",
+      "assessment_completed_in_scenario": true,
+      "critical_falsification_confirmed_in_scenario": false,
+      "confirmed_critical_findings": 0,
+      "unresolved_criticality_findings_in_scenario": 0,
+      "noncritical_failed_trials": 22,
+      "central_conclusion_refuted_in_scenario": false,
+      "full_scope_invalidation_established": false,
+      "empirical_critical_falsification_established": false,
+      "empirical_absence_of_critical_falsification_established": false,
+      "criticality_may_be_inferred_from_failure_count_alone": false,
+      "criticality_may_be_inferred_from_score_alone": false,
+      "critical_falsification_overrides_numeric_scores": true,
+      "unknown_criticality_requires_deferral": true,
+      "protective_event_required_for_this_synthetic_result": false,
+      "operational_protective_action_authorized": false
+    },
+    "component_impact_assessment": {
+      "evaluated_component_refs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "confirmed_critically_defective_component_refs": [],
+      "confirmed_central_conclusion_defeated": false,
+      "noncritical_failure_analysis_required": true,
+      "automatic_component_invalidation_allowed": false,
+      "automatic_asset_wide_invalidation_allowed": false,
+      "partial_reuse_automatically_authorized": false
+    },
+    "score_calculation": {
+      "metric": "falsification-resistance",
+      "function_id": "calculate_fr",
+      "calculation_profile": "fr-ratio-v0.1",
+      "calculation_profile_version": "0.1.0",
+      "formula": "survived_falsification_trials / valid_falsification_trials",
+      "numerator": 78,
+      "denominator": 100,
+      "falsification_resistance_score": 0.78,
+      "calculation_status": "resolved",
+      "minimum_valid_trials": 10,
+      "minimum_observations_satisfied": true,
+      "standalone_fr_threshold": null,
+      "standalone_fr_threshold_applied": false,
+      "registry_is_authoritative": true,
+      "score_is_probability_of_truth": false,
+      "score_is_empirically_established": false
+    },
+    "gate_assessment": {
+      "gate_id": "G3",
+      "gate_name": "Falsification",
+      "reference_minimum_valid_trials": 10,
+      "observed_valid_trials": 100,
+      "observed_falsification_resistance": 0.78,
+      "minimum_observations_satisfied_in_scenario": true,
+      "resolved_falsification_observations_available": true,
+      "critical_falsification_confirmed_in_scenario": false,
+      "noncritical_failures_present": true,
+      "followup_assessment_required": true,
+      "simulated_gate_result": "pass",
+      "operational_gate_result": "unknown",
+      "full_verification_established": false,
+      "operational_reuse_authorized": false,
+      "registry_is_authoritative": true
+    },
+    "related_reproduction_observation": {
+      "event_id": "70000000-0000-4000-8000-000000000031",
+      "population_id": "POP-BOOTSTRAP-REPRO-SIM-001",
+      "valid_trials": 100,
+      "successful_trials": 84,
+      "reproducibility_score": 0.84,
+      "same_record_version": true,
+      "same_evaluation_context": true,
+      "separate_observation_population": true,
+      "reproduction_trials_counted_as_falsification_trials": false
+    },
+    "unresolved_verification_metrics": {
+      "evidence_quality": null,
+      "usage_reliability": null,
+      "context_compatibility": null,
+      "verification_quality_score": null,
+      "current_validity_score": null,
+      "bootstrap_verification_quality_score": null,
+      "bootstrap_current_validity_score": null
+    },
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "resource_accounting": {
+      "measurement_basis": "simulation",
+      "resource_cost": null,
+      "resource_unit": null,
+      "actual_measured_resource_cost": null,
+      "comparable_baseline_cost": null,
+      "resource_reduction": null,
+      "resource_reduction_rate": null,
+      "unknown_cost_substitution_allowed": false,
+      "empirical_resource_savings_established": false
+    },
+    "state_effect": {
+      "evaluated_state_revision": 2,
+      "latest_fixture_state_revision": 3,
+      "validation_event_directly_changes_projection": false,
+      "validation_status_changed": false,
+      "metabolic_status_changed": false,
+      "permissions_changed": false,
+      "content_mutated": false,
+      "certificate_issued": false,
+      "operational_state_changed": false
+    },
+    "termination": {
+      "termination_reason": "SYNTHETIC_FALSIFICATION_AGGREGATE_COMPLETE",
+      "falsification_assessment_completed_in_scenario": true,
+      "additional_trials_automatically_authorized": false,
+      "full_verification_established": false,
+      "automatic_certificate_issuance_allowed": false,
+      "automatic_activation_allowed": false,
+      "operational_execution_authorized": false
+    },
+    "limitations": [
+      "The observation counts are predefined synthetic fixture values.",
+      "The aggregate observation event is materialized.",
+      "Individual challenge trial records are not materialized.",
+      "The declared absence of critical findings is limited to the synthetic scenario.",
+      "The falsification resistance score does not establish probability of truth.",
+      "The passing simulated gate does not establish empirical validity.",
+      "No operational evaluation or reuse authorization is granted."
+    ]
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Predefined synthetic aggregate falsification assessment of a conditional reasoning structure under the isolated bootstrap integration scenario.",
+    "source_refs": [
+      "BOOTSTRAP-ASSET-T001",
+      "BOOTSTRAP-ASSET-T002",
+      "BOOTSTRAP-ASSET-T003",
+      "POP-BOOTSTRAP-FALS-SIM-001"
+    ],
+    "evaluator_refs": [
+      "ras-simulation-bootstrap-evaluator-001"
+    ],
+    "model_refs": [],
+    "external_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "All numerical observations are synthetic integration fixture values.",
+      "Representative challenges are not individual trial records.",
+      "The declared noncritical failures are hypothetical.",
+      "No empirical falsification experiment has been executed.",
+      "Independent evaluator agreement has not been established.",
+      "No empirical absence of critical falsification is established.",
+      "The event cannot authorize operational verification, reuse, activation, or invalidation."
+    ],
+    "metadata": {
+      "repository_path": "integration/assets/bootstrap-asset.json",
+      "scenario_id": "RAS-INT-001",
+      "synthetic": true,
+      "empirical": false
+    }
+  },
+  "occurred_at": "2026-12-16T05:40:00Z",
+  "recorded_at": "2026-12-16T05:40:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-BOOTSTRAP-FALSIFICATION-001",
+    "fixture_type": "integration-validation-event",
+    "scenario_id": "RAS-INT-001",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "evaluation_basis": "simulation",
+    "simulation_boundary": {
+      "represented_observations_are_hypothetical": true,
+      "aggregate_observation_record_materialized": true,
+      "individual_trial_records_materialized": false,
+      "empirical_falsification_established": false,
+      "empirical_critical_falsification_established": false,
+      "empirical_verification_established": false,
+      "empirical_observation_population_eligible": false,
+      "operational_execution_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_invalidation_authorized": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false
+    },
+    "related_asset": {
+      "repository_path": "integration/assets/bootstrap-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000028",
+      "asset_id": "20000000-0000-4000-8000-000000000028",
+      "asset_version": 1,
+      "evaluated_state_revision": 2,
+      "latest_fixture_state_revision": 3,
+      "historical_state_resolution_required": true,
+      "state_history_replay_verified": false
+    },
+    "expected_certificate_integration": {
+      "certificate_path": "integration/certificates/bootstrap-certificate.json",
+      "certificate_ref": "VGS-CERT-SIM-009",
+      "evaluation_mode": "bootstrap",
+      "expected_observation_role": "falsification",
+      "parent_population_id": "POP-BOOTSTRAP-SIM-001",
+      "expected_falsification_trials": 100,
+      "expected_survived_falsification_trials": 78,
+      "expected_falsification_resistance": 0.78,
+      "expected_critical_falsification": false,
+      "certificate_evaluation_cutoff": "2026-12-16T06:00:00Z",
+      "observation_count_reconciliation_required": true,
+      "full_certificate_population_reconciliation_required": true,
+      "operational_certificate_population_eligible": false
+    },
+    "observation_contract": {
+      "append_only_event": true,
+      "event_identity_immutable": true,
+      "observation_counts_immutable": true,
+      "original_event_overwrite_allowed": false,
+      "correction_requires_new_event": true,
+      "correction_requires_supersedes_event_id": true,
+      "correction_requires_documented_reason": true,
+      "duplicate_event_double_counting_allowed": false,
+      "duplicate_population_double_counting_allowed": false,
+      "superseded_observation_double_counting_allowed": false,
+      "cross_scenario_aggregation_allowed": false,
+      "cross_asset_version_aggregation_allowed": false,
+      "reproduction_population_double_counting_allowed": false,
+      "unresolved_challenge_counted_as_survived": false,
+      "simulation_to_empirical_promotion_allowed": false
+    },
+    "reference_test_vectors": [
+      {
+        "test_id": "BOOTSTRAP-FALS-T001",
+        "description": "Calculate falsification resistance from resolved synthetic observations.",
+        "input": {
+          "valid_trials": 100,
+          "successful_trials": 78
+        },
+        "expected": {
+          "falsification_resistance_score": 0.78
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T002",
+        "description": "Reconcile survived and failed challenge counts.",
+        "input": {
+          "valid_trials": 100,
+          "survived_trials": 78,
+          "failed_trials": 22
+        },
+        "expected": {
+          "observation_count_consistent": true
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T003",
+        "description": "Successful challenge count exceeds the valid denominator.",
+        "input": {
+          "valid_trials": 100,
+          "successful_trials": 101
+        },
+        "expected": {
+          "observation_validation": "fail"
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T004",
+        "description": "The falsification observation denominator is zero.",
+        "input": {
+          "valid_trials": 0,
+          "successful_trials": 0
+        },
+        "expected": {
+          "falsification_resistance_score": null,
+          "resolved_pass_event_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T005",
+        "description": "A high falsification resistance score coexists with insufficient observations.",
+        "input": {
+          "valid_trials": 5,
+          "successful_trials": 5,
+          "minimum_valid_trials": 10
+        },
+        "expected": {
+          "falsification_resistance_score": 1,
+          "minimum_observations_satisfied": false,
+          "falsification_gate_eligible": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T006",
+        "description": "A passing falsification event has unresolved criticality.",
+        "input": {
+          "result": "pass",
+          "critical_falsification": null
+        },
+        "expected": {
+          "schema": "fail"
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T007",
+        "description": "A high numerical score coexists with confirmed critical falsification.",
+        "input": {
+          "falsification_resistance_score": 0.99,
+          "critical_falsification": true
+        },
+        "expected": {
+          "verification_eligible": false,
+          "protective_action_required": true,
+          "numeric_score_override_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T008",
+        "description": "A challenge violates the original mandatory applicability assumptions.",
+        "input": {
+          "original_assumptions_satisfied": false,
+          "conclusion_not_observed": true
+        },
+        "expected": {
+          "automatic_claim_refutation_allowed": false,
+          "scope_assessment_required": true
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T009",
+        "description": "A reproduction population is incorrectly counted as falsification evidence.",
+        "input": {
+          "source_population_type": "reproduction",
+          "target_population_type": "falsification"
+        },
+        "expected": {
+          "population_admission_allowed": false,
+          "double_counting_allowed": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T010",
+        "description": "A certificate declares more survived trials than its resolved aggregate supports.",
+        "input": {
+          "resolved_survived_falsification_trials": 78,
+          "declared_survived_falsification_trials": 90
+        },
+        "expected": {
+          "integration_result": "fail",
+          "reason_code": "CERTIFICATE_OBSERVATION_COUNT_MISMATCH"
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T011",
+        "description": "A synthetic falsification result is submitted as empirical evidence.",
+        "input": {
+          "outcome_basis": "simulation",
+          "target_population_basis": "empirical"
+        },
+        "expected": {
+          "population_admission_allowed": false,
+          "empirical_verification_updated": false
+        }
+      },
+      {
+        "test_id": "BOOTSTRAP-FALS-T012",
+        "description": "A passing falsification event attempts to authorize normal reuse.",
+        "input": {
+          "result": "pass",
+          "evaluation_mode": "bootstrap",
+          "requested_reuse_mode": "normal"
+        },
+        "expected": {
+          "normal_reuse_allowed": false,
+          "activation_allowed": false
+        }
+      }
+    ],
+    "expected_validation": {
+      "schema": "pass",
+      "event_structure": "pass",
+      "observation_count_consistency": "pass",
+      "score_arithmetic": "pass",
+      "challenge_distribution_arithmetic": "pass",
+      "temporal_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "registry_reference_resolution_required": true,
+      "historical_state_resolution_required": true,
+      "certificate_observation_reconciliation_required": true,
+      "aggregate_observation_materialized": true,
+      "individual_trial_records_materialized": false,
+      "hypothetical_falsification_gate_passed": true,
+      "critical_falsification_confirmed_in_scenario": false,
+      "empirical_falsification_established": false,
+      "empirical_population_contribution": false,
+      "full_bootstrap_eligibility_established": false,
+      "certificate_issued": false,
+      "asset_state_changed": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
