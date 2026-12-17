@@ -229,7 +229,7 @@ class SchemaTestCase(unittest.TestCase):
             data,
         )
 
-        def assert_mutation_rejected(
+    def assert_mutation_rejected(
         self,
         fixture_name: str,
         mutate,
