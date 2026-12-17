@@ -1,9 +1,8 @@
-
-{
+    {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kazene:ras:schema:verification-certificate:0.1.0",
   "title": "RAS Verification Certificate",
-  "description": "Immutable, version-specific, context-dependent verification snapshot under Reasoning Asset Store and Verification Gate Specification v0.1.0.",
+  "description": "Immutable, version-specific, context-dependent verification snapshot under RAS and VGS v0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -94,8 +93,7 @@
       "$ref": "#/$defs/metabolicStatus"
     },
     "evaluated_state_revision": {
-      "type": "integer",
-      "minimum": 0
+      "$ref": "#/$defs/count"
     },
     "hard_gates": {
       "$ref": "#/$defs/hardGates"
@@ -142,13 +140,12 @@
       "type": "boolean"
     },
     "metadata": {
-      "type": "object",
-      "description": "Optional non-authoritative extension metadata."
+      "type": "object"
     }
   },
   "allOf": [
     {
-      "$comment": "An active asset snapshot requires verified validation status.",
+      "$comment": "An active snapshot requires verified status.",
       "if": {
         "properties": {
           "metabolic_status": {
@@ -165,7 +162,6 @@
       }
     },
     {
-      "$comment": "Draft snapshots may only be dormant or archived.",
       "if": {
         "properties": {
           "validation_status": {
@@ -205,7 +201,6 @@
       }
     },
     {
-      "$comment": "Candidate snapshots cannot be active or obsolete.",
       "if": {
         "properties": {
           "validation_status": {
@@ -227,7 +222,6 @@
       }
     },
     {
-      "$comment": "Revision zero represents an initial draft snapshot.",
       "if": {
         "properties": {
           "evaluated_state_revision": {
@@ -247,7 +241,6 @@
       }
     },
     {
-      "$comment": "The reference standard formula is not a bootstrap formula.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -276,7 +269,6 @@
       }
     },
     {
-      "$comment": "Bootstrap evaluation preserves standard VQS, CVS, and UR as unknown.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -323,7 +315,6 @@
       }
     },
     {
-      "$comment": "A known standard VQS requires all four component metrics.",
       "if": {
         "properties": {
           "scores": {
@@ -360,7 +351,6 @@
       }
     },
     {
-      "$comment": "Complete standard component metrics require a calculated standard VQS.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -397,7 +387,6 @@
       }
     },
     {
-      "$comment": "A known standard CVS requires known VQS and context compatibility.",
       "if": {
         "properties": {
           "scores": {
@@ -428,7 +417,6 @@
       }
     },
     {
-      "$comment": "Complete standard VQS and context compatibility require a calculated CVS.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -459,7 +447,6 @@
       }
     },
     {
-      "$comment": "A calculated bootstrap VQS requires known RS, FR, and EV.",
       "if": {
         "properties": {
           "scores": {
@@ -493,7 +480,6 @@
       }
     },
     {
-      "$comment": "Complete bootstrap components require a calculated bootstrap VQS.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -527,7 +513,6 @@
       }
     },
     {
-      "$comment": "A calculated bootstrap CVS requires bootstrap VQS and context compatibility.",
       "if": {
         "properties": {
           "scores": {
@@ -558,7 +543,6 @@
       }
     },
     {
-      "$comment": "Complete bootstrap VQS and context compatibility require bootstrap CVS.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -589,7 +573,6 @@
       }
     },
     {
-      "$comment": "Reproduction counts determine whether RS can be calculated.",
       "if": {
         "properties": {
           "observations": {
@@ -626,7 +609,6 @@
       }
     },
     {
-      "$comment": "Falsification counts determine whether FR can be calculated.",
       "if": {
         "properties": {
           "observations": {
@@ -663,7 +645,6 @@
       }
     },
     {
-      "$comment": "Standard UR requires a nonempty known eligible usage population.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -727,7 +708,7 @@
       }
     },
     {
-      "$comment": "Confirmed critical falsification overrides all aggregate scores.",
+      "$comment": "Critical falsification overrides aggregate scores.",
       "if": {
         "properties": {
           "hard_gates": {
@@ -763,7 +744,6 @@
       }
     },
     {
-      "$comment": "An eligible decision requires all applicable mandatory gates to pass.",
       "if": {
         "properties": {
           "decision": {
@@ -796,6 +776,17 @@
                   "normal",
                   "evaluation"
                 ]
+              },
+              "scope": {
+                "properties": {
+                  "scope_type": {
+                    "enum": [
+                      "asset-wide",
+                      "context",
+                      "component"
+                    ]
+                  }
+                }
               }
             }
           },
@@ -826,7 +817,6 @@
       }
     },
     {
-      "$comment": "Normal reuse eligibility requires standard evaluation and known standard scores.",
       "if": {
         "properties": {
           "decision": {
@@ -892,7 +882,6 @@
       }
     },
     {
-      "$comment": "Eligible bootstrap evaluation requires a known empty resolved usage population.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -953,12 +942,31 @@
                 "const": "dormant"
               }
             }
+          },
+          "validation_status": {
+            "const": "verified"
+          },
+          "metabolic_status": {
+            "const": "dormant"
+          },
+          "provenance": {
+            "properties": {
+              "observation_population": {
+                "required": [
+                  "usage_population_known_empty"
+                ],
+                "properties": {
+                  "usage_population_known_empty": {
+                    "const": true
+                  }
+                }
+              }
+            }
           }
         }
       }
     },
     {
-      "$comment": "Bootstrap evaluation cannot exclude an already known resolved usage population.",
       "if": {
         "properties": {
           "evaluation_mode": {
@@ -1005,7 +1013,6 @@
       }
     },
     {
-      "$comment": "Unknown evaluation basis cannot establish eligible reuse.",
       "if": {
         "properties": {
           "evaluation_basis": {
@@ -1032,7 +1039,6 @@
       }
     },
     {
-      "$comment": "Simulation certificates must preserve an explicit limitation.",
       "if": {
         "properties": {
           "evaluation_basis": {
@@ -1060,7 +1066,6 @@
       }
     },
     {
-      "$comment": "Empirical certificate populations must be classified as empirical.",
       "if": {
         "properties": {
           "evaluation_basis": {
@@ -1085,7 +1090,6 @@
       }
     },
     {
-      "$comment": "A passing verification result requires a recorded verification timestamp.",
       "if": {
         "properties": {
           "decision": {
@@ -1117,7 +1121,6 @@
       }
     },
     {
-      "$comment": "An active state recommendation cannot bypass verification or standard eligibility.",
       "if": {
         "properties": {
           "decision": {
@@ -1157,7 +1160,6 @@
       }
     },
     {
-      "$comment": "A component-specific certificate cannot claim unrestricted full-asset scope.",
       "if": {
         "properties": {
           "applicability": {
@@ -1174,9 +1176,43 @@
           "decision": {
             "properties": {
               "scope": {
-                "not": {
-                  "const": "full-asset"
+                "properties": {
+                  "scope_type": {
+                    "enum": [
+                      "component",
+                      "unresolved"
+                    ]
+                  }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Simulation shorthand is forbidden for empirical or unknown-basis certificates.",
+      "if": {
+        "properties": {
+          "evaluation_basis": {
+            "enum": [
+              "empirical",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "evaluators": {
+                "items": {
+                  "$ref": "#/$defs/evaluator"
+                }
+              },
+              "observation_population": {
+                "$ref": "#/$defs/observationPopulation"
               }
             }
           }
@@ -1384,13 +1420,15 @@
           ]
         },
         "blocking_restriction": {
-          "$ref": "#/$defs/gateResult",
-          "description": "Optional restriction-clearance result. Pass means no applicable blocking restriction was identified."
+          "$ref": "#/$defs/gateResult"
         }
       }
     },
     "passedHardGates": {
       "type": "object",
+      "required": [
+        "blocking_restriction"
+      ],
       "properties": {
         "structural_integrity": {
           "const": "pass"
@@ -1410,14 +1448,14 @@
         "required_observations": {
           "const": "pass"
         },
+        "blocking_restriction": {
+          "const": "pass"
+        },
         "critical_falsification": {
           "const": false
         },
         "mandatory_review_pending": {
           "const": false
-        },
-        "blocking_restriction": {
-          "const": "pass"
         }
       }
     },
@@ -1748,6 +1786,91 @@
         }
       ]
     },
+    "decisionScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_type",
+        "context_id",
+        "component_refs",
+        "description"
+      ],
+      "properties": {
+        "scope_type": {
+          "enum": [
+            "asset-wide",
+            "context",
+            "component",
+            "unresolved"
+          ]
+        },
+        "context_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "component_refs": {
+          "$ref": "#/$defs/componentRefs"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "asset-wide"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context_id": {
+                "type": "null"
+              },
+              "component_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "context"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "component_refs": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "component"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "component_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
     "decision": {
       "type": "object",
       "additionalProperties": false,
@@ -1771,7 +1894,7 @@
           "$ref": "#/$defs/authorizedReuseMode"
         },
         "scope": {
-          "$ref": "#/$defs/nonEmptyString"
+          "$ref": "#/$defs/decisionScope"
         },
         "reason_codes": {
           "$ref": "#/$defs/stringArray",
@@ -1806,7 +1929,6 @@
       },
       "allOf": [
         {
-          "$comment": "Rejected and deferred decisions cannot declare authorized reuse.",
           "if": {
             "properties": {
               "status": {
@@ -1826,7 +1948,6 @@
           }
         },
         {
-          "$comment": "An eligible decision must identify its permitted evaluation mode.",
           "if": {
             "properties": {
               "status": {
@@ -1849,7 +1970,6 @@
           }
         },
         {
-          "$comment": "A failed verification result cannot establish eligibility.",
           "if": {
             "properties": {
               "verification_result": {
@@ -1869,7 +1989,6 @@
           }
         },
         {
-          "$comment": "Unresolved verification and evaluation errors cannot establish eligibility.",
           "if": {
             "properties": {
               "verification_result": {
@@ -1895,7 +2014,6 @@
           }
         },
         {
-          "$comment": "Recommended active status requires recommended verified status.",
           "if": {
             "properties": {
               "recommended_metabolic_status": {
@@ -2018,6 +2136,153 @@
         },
         "limitations": {
           "$ref": "#/$defs/stringArray"
+        },
+        "usage_population_known_empty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "simulationObservationPopulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "population_id",
+        "evaluation_basis",
+        "population_cutoff_at",
+        "usage_population_known_empty"
+      ],
+      "properties": {
+        "population_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evaluation_basis": {
+          "const": "simulation"
+        },
+        "population_cutoff_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "reproduction_population_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "falsification_population_ref": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resolved_usage_outcomes": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "reproduction_aggregate_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "falsification_aggregate_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "individual_trial_records_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_review_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "applicability_review_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "usage_population_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "usage_population_known_empty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "population_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "population_independence_established": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "empirical_population_eligible": {
+          "const": false
+        },
+        "duplicate_trial_exclusion_verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "superseded_event_resolution_verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reproduction_population_materialized": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "falsification_population_materialized": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "evidence_review_event_materialized": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "applicability_review_event_materialized": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "usage_population_materialized": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "population_complete_in_hypothetical_scenario": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "actual_population_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       }
     },
@@ -2040,7 +2305,14 @@
         "evaluators": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/evaluator"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/evaluator"
+              },
+              {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            ]
           },
           "uniqueItems": true
         },
@@ -2054,7 +2326,14 @@
           "$ref": "#/$defs/uuidArray"
         },
         "observation_population": {
-          "$ref": "#/$defs/observationPopulation"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/observationPopulation"
+            },
+            {
+              "$ref": "#/$defs/simulationObservationPopulation"
+            }
+          ]
         },
         "supersedes_certificate_refs": {
           "$ref": "#/$defs/stringArray"
@@ -2080,5 +2359,5 @@
       }
     }
   },
-  "$comment": "JSON Schema validates certificate representation and selected logical constraints only. Formula recalculation, policy thresholds, successful-count comparisons, observation authenticity and completeness, profile resolution, asset-version association, context equality, temporal ordering, certificate immutability, supersession cycles, current eligibility, and simulation isolation must be enforced by the application validator, VGS, and transactional persistence. A simulation certificate may describe hypothetical eligibility but must never authorize actual normal reuse."
+  "$comment": "Schema validation is structural only. Arithmetic, exact scope identity and component coverage, thresholds, reference resolution, observation authenticity, temporal ordering, authorization and simulation isolation require application and database enforcement."
 }
