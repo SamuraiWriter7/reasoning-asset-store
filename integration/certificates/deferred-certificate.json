@@ -1,0 +1,303 @@
+{
+  "certificate_id": "VGS-CERT-SIM-008",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "asset_id": "20000000-0000-4000-8000-000000000020",
+  "record_id": "10000000-0000-4000-8000-000000000020",
+  "asset_version": 1,
+  "evaluation_mode": "standard",
+  "evaluation_basis": "simulation",
+  "evaluation_profile": "empirical-default-v0.1",
+  "formula_profile": "vqs-weighted-v0.1",
+  "formula_version": "0.1.0",
+  "evidence_profile": "empirical-default-v0.1",
+  "evidence_profile_version": "0.1.0",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "context_id": "CTX-ACCOUNTING-001",
+  "validation_status": "review",
+  "metabolic_status": "dormant",
+  "evaluated_state_revision": 2,
+  "hard_gates": {
+    "structural_integrity": "pass",
+    "mandatory_assumptions": "unknown",
+    "required_dependencies": "pass",
+    "reuse_permission": "fail",
+    "required_evidence": "fail",
+    "required_observations": "fail",
+    "blocking_restriction": "unknown",
+    "critical_falsification": null,
+    "mandatory_review_pending": true
+  },
+  "scores": {
+    "reproducibility": null,
+    "falsification_resistance": null,
+    "evidence_quality": null,
+    "usage_reliability": null,
+    "verification_quality_score": null,
+    "context_compatibility": null,
+    "current_validity_score": null,
+    "bootstrap_verification_quality_score": null,
+    "bootstrap_current_validity_score": null
+  },
+  "observations": {
+    "reproduction_trials": null,
+    "successful_reproductions": null,
+    "falsification_trials": null,
+    "survived_falsification_trials": null,
+    "successful_usage": null,
+    "failed_usage": null,
+    "unknown_usage": null,
+    "rejected_usage": null
+  },
+  "applicability": {
+    "domain": "reasoning-resource-accounting",
+    "scope": "Evaluation of conditional resource efficiency achieved through reasoning asset reuse under comparable task, quality, and accounting conditions.",
+    "context_id": "CTX-ACCOUNTING-001",
+    "assumptions": [
+      "The baseline reasoning task and reuse task are equivalent.",
+      "Both approaches satisfy comparable output quality requirements.",
+      "Resource measurement units and accounting boundaries are compatible.",
+      "All relevant creation, verification, adaptation, reuse, and maintenance costs are included.",
+      "The reasoning asset satisfies current eligibility requirements before reuse execution.",
+      "Unknown resource measurements remain unresolved and are not substituted with zero."
+    ],
+    "assumption_refs": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "component_refs": [],
+    "invalidation_conditions": [
+      "Baseline and reuse tasks are not equivalent.",
+      "Required output quality differs materially.",
+      "Resource accounting boundaries are incompatible.",
+      "Mandatory resource costs are omitted.",
+      "The reasoning asset is not eligible for reuse.",
+      "Unknown measurements are represented as resolved values.",
+      "A confirmed material counterexample defeats the scoped efficiency hypothesis.",
+      "The isolated simulation boundary is violated."
+    ],
+    "limitations": [
+      "The declared context is an assessment target, not an authorized reuse scope.",
+      "Current applicability has not been established.",
+      "No measured resource reduction has been established."
+    ]
+  },
+  "assumption_results": [
+    {
+      "assumption_id": "A1",
+      "result": "unknown",
+      "reason": "No materialized applicability review establishes this assumption."
+    },
+    {
+      "assumption_id": "A2",
+      "result": "unknown",
+      "reason": "No materialized applicability review establishes this assumption."
+    },
+    {
+      "assumption_id": "A3",
+      "result": "unknown",
+      "reason": "No materialized applicability review establishes this assumption."
+    },
+    {
+      "assumption_id": "A4",
+      "result": "unknown",
+      "reason": "No materialized applicability review establishes this assumption."
+    },
+    {
+      "assumption_id": "A5",
+      "result": "unknown",
+      "reason": "No materialized applicability review establishes this assumption."
+    },
+    {
+      "assumption_id": "A6",
+      "result": "unknown",
+      "reason": "No materialized applicability review establishes this assumption."
+    }
+  ],
+  "dependency_results": [],
+  "review": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null
+  },
+  "decision": {
+    "verification_result": "unknown",
+    "status": "deferred",
+    "authorized_reuse_mode": "none",
+    "scope": {
+      "scope_type": "context",
+      "context_id": "CTX-ACCOUNTING-001",
+      "component_refs": [],
+      "description": "Deferred verification assessment within the declared accounting context. No reuse or execution is authorized."
+    },
+    "reason_codes": [
+      "INSUFFICIENT_EVIDENCE",
+      "EVIDENCE_QUALITY_UNRESOLVED",
+      "INSUFFICIENT_VERIFICATION_OBSERVATIONS",
+      "USAGE_RELIABILITY_UNRESOLVED",
+      "CONTEXT_COMPATIBILITY_UNRESOLVED",
+      "NORMAL_REUSE_PERMISSION_NOT_GRANTED",
+      "REVIEW_REQUIRED",
+      "SIMULATION_ONLY"
+    ],
+    "recommended_validation_status": "review",
+    "recommended_metabolic_status": "dormant",
+    "limitations": [
+      "Insufficient evidence does not establish that the claim is false.",
+      "A normal reuse request must be rejected without execution.",
+      "No automatic permission escalation or bootstrap substitution is allowed."
+    ]
+  },
+  "provenance": {
+    "evaluation_method": "Inspect the declared conceptual evidence and missing observation population in the isolated deferred integration scenario.",
+    "evaluators": [
+      {
+        "actor_id": "ras-simulation-evidence-reviewer-001",
+        "role": "synthetic-evidence-reviewer",
+        "source_type": "hybrid",
+        "authorization_ref": null
+      }
+    ],
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "validation_event_refs": [],
+    "usage_event_refs": [],
+    "observation_population": {
+      "population_id": "POP-INSUFFICIENT-SIM-001",
+      "evaluation_basis": "simulation",
+      "population_cutoff_at": "2026-12-16T05:00:00Z",
+      "resolved_usage_outcomes": null,
+      "reproduction_population_materialized": false,
+      "falsification_population_materialized": false,
+      "evidence_review_event_materialized": false,
+      "applicability_review_event_materialized": false,
+      "usage_population_materialized": false,
+      "usage_population_known_empty": false,
+      "population_complete": false,
+      "actual_population_complete": false,
+      "population_complete_in_hypothetical_scenario": false,
+      "population_independence_established": false,
+      "empirical_population_eligible": false
+    },
+    "evidence_assessment": {
+      "assessment_basis": "simulation",
+      "evidence_level": "E0",
+      "minimum_empirical_evidence_level": "E2",
+      "evidence_quality": null,
+      "conceptual_evidence_count": 3,
+      "sufficiency_result": "fail",
+      "empirical_evidence_sufficient": false,
+      "evidence_level_converted_to_numeric_quality": false,
+      "classification_justification": "Available evidence consists of conceptual specifications and synthetic examples; no supporting empirical observation population is materialized."
+    },
+    "context_assessment": {
+      "context_id": "CTX-ACCOUNTING-001",
+      "assessment_basis": "simulation",
+      "context_compatibility": null,
+      "mandatory_assumptions_resolved": false,
+      "external_asset_dependency_population_known_empty": true,
+      "empirical_context_established": false
+    },
+    "supersedes_certificate_refs": [],
+    "resource_event_refs": [],
+    "external_refs": [],
+    "limitations": [
+      "No supporting validation events are declared in this scenario.",
+      "Unknown reproduction, falsification and usage counts must remain null.",
+      "The evidence and context assessments describe fixture conditions, not executed empirical reviews.",
+      "No absence of critical falsification is established.",
+      "Insufficient evidence does not establish claim falsity."
+    ]
+  },
+  "evaluated_at": "2026-12-16T05:00:00Z",
+  "issued_at": "2026-12-16T05:00:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-DEFERRED-CERTIFICATE-001",
+    "fixture_type": "integration-verification-certificate",
+    "scenario_id": "RAS-INT-002",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "certificate_kind": "insufficient-evidence-assessment",
+    "related_asset": {
+      "repository_path": "integration/assets/deferred-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000020",
+      "asset_version": 1,
+      "evaluated_state_revision": 2,
+      "reference_asset_materialized": true,
+      "historical_state_replay_verified": false
+    },
+    "score_calculation": {
+      "missing_inputs": [
+        "RS",
+        "FR",
+        "EV",
+        "UR",
+        "C"
+      ],
+      "standard_verification_quality_score": null,
+      "standard_current_validity_score": null,
+      "bootstrap_verification_quality_score": null,
+      "bootstrap_current_validity_score": null,
+      "missing_inputs_imputed": false,
+      "weights_renormalized": false
+    },
+    "bootstrap_assessment": {
+      "bootstrap_requested": false,
+      "usage_population_known_empty": false,
+      "evidence_quality_resolved": false,
+      "context_compatibility_resolved": false,
+      "bootstrap_eligible": false,
+      "allow_unknown_usage_history_as_empty": false
+    },
+    "expected_reuse_rejection": {
+      "event_path": "integration/reuse-events/rejected-reuse.json",
+      "event_id": "40000000-0000-4000-8000-000000000014",
+      "requested_reuse_mode": "normal",
+      "expected_reuse_type": "rejected",
+      "expected_outcome": "unknown",
+      "expected_executed_certificate_ref": null,
+      "execution_allowed": false,
+      "contributes_to_usage_reliability": false,
+      "state_mutation_allowed": false
+    },
+    "simulation_boundary": {
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_evaluation_authorized": false,
+      "operational_normal_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false,
+      "empirical_population_eligible": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "score_arithmetic": "pass",
+      "null_propagation": "pass",
+      "observation_count_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "observation_population_complete": false,
+      "evidence_sufficiency": "fail",
+      "verification_result": "unknown",
+      "decision_status": "deferred",
+      "authorized_reuse_mode": "none",
+      "reuse_request_rejected": true,
+      "claim_falsity_established": false,
+      "standard_verification_eligible": false,
+      "bootstrap_verification_eligible": false,
+      "operational_activation_allowed": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
