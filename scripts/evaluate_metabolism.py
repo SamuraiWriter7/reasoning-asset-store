@@ -432,9 +432,24 @@ class BudgetLedger:
         estimated_cost: Decimal | None,
     ) -> str:
 
+        # The public ledger must reject invalid input even when
+        # called directly, outside the maintenance scheduler.
+        if not isinstance(priority, str) or priority not in PRIORITY_ORDER:
+            raise MetabolismEvaluationError(
+                f"Unsupported maintenance priority: {priority!r}"
+            )
+
+        # Reject negative, boolean, non-finite and non-numeric
+        # costs before changing either reservation counter.
+        estimated_cost = nonnegative_cost(estimated_cost)
+
         if estimated_cost is None:
 
             return "cost-unresolved"
+
+        # Validate direct budget inputs, including a strictly
+        # boolean approval flag, before allowing reservations.
+        self.budget.validate()
 
         if not self.budget.budget_approved:
 
