@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kazene:ras:schema:simulation-authorization:0.1.0",
+  "title": "RAS Simulation Authorization",
+  "description": "Closed-world synthetic authorization record for one P0 asset-wide critical protection event. This initial profile cannot grant operational authority or authorize other lifecycle operations. Schema validity alone does not establish authorization resolution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "authorization_ref",
+    "schema_version",
+    "authorization_basis",
+    "authorization_status",
+    "scenario_id",
+    "environment_id",
+    "environment_type",
+    "synthetic",
+    "experimental",
+    "issued_by",
+    "issuer_authority_basis",
+    "authorized_actor",
+    "authorized_operation",
+    "authorized_metabolism_event_id",
+    "supporting_validation_event_id",
+    "authorized_record_id",
+    "authorized_asset_id",
+    "authorized_asset_version",
+    "policy_id",
+    "policy_version",
+    "expected_state_revision",
+    "authorized_new_state_revision",
+    "expected_validation_status",
+    "expected_metabolic_status",
+    "authorized_validation_status",
+    "authorized_metabolic_status",
+    "authorized_scope",
+    "authorized_restriction_id",
+    "authorized_restriction_action",
+    "priority_class",
+    "require_confirmed_critical_falsification",
+    "require_full_scope_invalidation",
+    "issued_at",
+    "valid_from",
+    "expires_at",
+    "revoked_at",
+    "operational_authorization_granted",
+    "operational_execution_authorized",
+    "operational_reuse_authorized",
+    "operational_state_mutation_allowed",
+    "operational_database_import_allowed",
+    "allow_content_mutation",
+    "allow_permission_escalation",
+    "allow_restriction_release",
+    "allow_automatic_activation",
+    "allow_asset_deletion",
+    "allow_cross_scenario_use",
+    "allow_authority_delegation",
+    "limitations"
+  ],
+  "properties": {
+    "authorization_ref": {
+      "type": "string",
+      "pattern": "^AUTH-SIM-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "authorization_basis": {
+      "const": "simulation"
+    },
+    "authorization_status": {
+      "enum": [
+        "granted",
+        "revoked"
+      ]
+    },
+    "scenario_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "environment_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "environment_type": {
+      "const": "isolated-simulation"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "experimental": {
+      "const": true
+    },
+    "issued_by": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "issuer_authority_basis": {
+      "const": "simulation-fixture"
+    },
+    "authorized_actor": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "authorized_operation": {
+      "const": "invalidation"
+    },
+    "authorized_metabolism_event_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "supporting_validation_event_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "authorized_record_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "authorized_asset_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "authorized_asset_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "policy_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "policy_version": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "expected_state_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "authorized_new_state_revision": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "expected_validation_status": {
+      "const": "review"
+    },
+    "expected_metabolic_status": {
+      "const": "dormant"
+    },
+    "authorized_validation_status": {
+      "const": "rejected"
+    },
+    "authorized_metabolic_status": {
+      "const": "obsolete"
+    },
+    "authorized_scope": {
+      "$ref": "#/$defs/assetWideScope"
+    },
+    "authorized_restriction_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "authorized_restriction_action": {
+      "const": "block"
+    },
+    "priority_class": {
+      "const": "P0"
+    },
+    "require_confirmed_critical_falsification": {
+      "const": true
+    },
+    "require_full_scope_invalidation": {
+      "const": true
+    },
+    "issued_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "valid_from": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "expires_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "revoked_at": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/dateTime"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "operational_authorization_granted": {
+      "const": false
+    },
+    "operational_execution_authorized": {
+      "const": false
+    },
+    "operational_reuse_authorized": {
+      "const": false
+    },
+    "operational_state_mutation_allowed": {
+      "const": false
+    },
+    "operational_database_import_allowed": {
+      "const": false
+    },
+    "allow_content_mutation": {
+      "const": false
+    },
+    "allow_permission_escalation": {
+      "const": false
+    },
+    "allow_restriction_release": {
+      "const": false
+    },
+    "allow_automatic_activation": {
+      "const": false
+    },
+    "allow_asset_deletion": {
+      "const": false
+    },
+    "allow_cross_scenario_use": {
+      "const": false
+    },
+    "allow_authority_delegation": {
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Non-authoritative extension metadata. Cannot expand the declared authorization."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authorization_status": {
+            "const": "granted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "revoked_at": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "revoked_at": {
+            "$ref": "#/$defs/dateTime"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$",
+      "description": "UTC RFC 3339 timestamp with Z suffix. Calendar validity and chronological relations must also be checked by the validator."
+    },
+    "assetWideScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_type",
+        "context_id",
+        "component_refs",
+        "description"
+      ],
+      "properties": {
+        "scope_type": {
+          "const": "asset-wide"
+        },
+        "context_id": {
+          "type": "null"
+        },
+        "component_refs": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
