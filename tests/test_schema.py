@@ -45,11 +45,11 @@ Draft202012Validator,
 FormatChecker,
 )
 
-============================================================
+# ============================================================
 
-Repository configuration
+# Repository configuration
 
-============================================================
+# ============================================================
 
 ROOT = Path(file).resolve().parents[1]
 
@@ -88,11 +88,11 @@ REQUIRED_NEGATIVE_FIXTURES = {
 
 EXPECTED_EXAMPLE_COUNT = 25
 
-============================================================
+# ============================================================
 
-Shared test utilities
+# Shared test utilities
 
-============================================================
+# ============================================================
 
 class SchemaTestCase(unittest.TestCase):
 
@@ -269,11 +269,11 @@ def assert_schema_mutation_rejected(
 
     self.assert_schema_invalid(schema_name, modified)
 
-============================================================
+# ============================================================
 
-1. Repository and schema definition tests
+# 1. Repository and schema definition tests
 
-============================================================
+# ============================================================
 
 class TestSchemaDefinitions(SchemaTestCase):
 
@@ -347,11 +347,11 @@ def test_non_object_documents_are_rejected(self):
                     document,
                 )
 
-============================================================
+# ============================================================
 
-Simulation authorization schema tests
+# Simulation authorization schema tests
 
-============================================================
+# ============================================================
 
 class TestSimulationAuthorizationSchema(SchemaTestCase):
 
@@ -464,11 +464,11 @@ def test_invalid_authorization_timestamp(self):
         lambda data: data.update(issued_at="not-a-timestamp")
     )
 
-============================================================
+# ============================================================
 
-2. Reference fixture tests
+# 2. Reference fixture tests
 
-============================================================
+# ============================================================
 
 class TestReferenceFixtures(SchemaTestCase):
 
@@ -599,11 +599,11 @@ def test_certificate_ids_are_unique(self):
         len(set(identities)),
     )
 
-============================================================
+# ============================================================
 
-3. Required property tests
+# 3. Required property tests
 
-============================================================
+# ============================================================
 
 class TestRequiredProperties(SchemaTestCase):
 
@@ -675,11 +675,11 @@ def test_required_root_properties(self):
                     modified,
                 )
 
-============================================================
+# ===========================================================
 
-4. Reasoning object schema tests
+# 4. Reasoning object schema tests
 
-============================================================
+# ============================================================
 
 class TestReasoningObjectSchema(SchemaTestCase):
 
@@ -900,11 +900,11 @@ def test_invalid_timestamp(self):
         ),
     )
 
-============================================================
+# ============================================================
 
-5. Reasoning object semantic integrity
+# 5. Reasoning object semantic integrity
 
-============================================================
+# ============================================================
 
 class TestReasoningObjectIntegrity(SchemaTestCase):
 
@@ -1098,11 +1098,11 @@ def test_timestamp_order(self):
         errors,
     )
 
-============================================================
+# ============================================================
 
-6. Reuse event tests
+# 6. Reuse event tests
 
-============================================================
+# ============================================================
 
 class TestReuseEventSchema(SchemaTestCase):
 
@@ -1256,11 +1256,11 @@ def test_reuse_temporal_order(self):
         errors
     )
 
-============================================================
+# ============================================================
 
-7. Validation event tests
+# 7. Validation event tests
 
-============================================================
+# ============================================================
 
 class TestValidationEventSchema(SchemaTestCase):
 
@@ -1403,11 +1403,11 @@ def test_simulated_critical_event_is_not_empirical(self):
         False,
     )
 
-============================================================
+# ============================================================
 
-8. Metabolism event tests
+# 8. Metabolism event tests
 
-============================================================
+# ============================================================
 
 class TestMetabolismEventSchema(SchemaTestCase):
 
@@ -1593,11 +1593,11 @@ def test_negative_transition_is_not_committed(self):
     # behavior. Actual rollback is tested separately
     # against PostgreSQL.
 
-============================================================
+# ============================================================
 
-9. Verification certificate tests
+# 9. Verification certificate tests
 
-============================================================
+# ===========================================================
 
 class TestVerificationCertificateSchema(SchemaTestCase):
 
@@ -1879,11 +1879,11 @@ def test_certificate_context_mismatch(self):
         errors,
     )
 
-============================================================
+# ============================================================
 
-10. Registry tests
+# 10. Registry tests
 
-============================================================
+# ============================================================
 
 class TestRegistryIntegrity(unittest.TestCase):
 
@@ -2082,11 +2082,11 @@ def test_default_evidence_profile_exists(self):
         identities,
     )
 
-============================================================
+# ============================================================
 
-11. Strict JSON parsing tests
+# 11. Strict JSON parsing tests
 
-============================================================
+# ============================================================
 
 class TestStrictJSONParsing(unittest.TestCase):
 
@@ -2170,11 +2170,11 @@ def test_malformed_json_is_rejected(self):
             '{"value": }'
         )
 
-============================================================
+# ============================================================
 
-Test entry point
+# Test entry point
 
-============================================================
+# ============================================================
 
 if name == "main":
 
