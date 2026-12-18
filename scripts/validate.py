@@ -4458,11 +4458,15 @@ def report_simulation_boundaries(
         f"{synthetic_count}"
     )
 
-    report.warning(
-        "NO_OPERATIONAL_AUTHORIZATION",
-        "Passing static validation does not authorize "
-        "execution, reuse, activation, or invalidation",
-    )
+    if not any(
+        finding["code"] == "NO_OPERATIONAL_AUTHORIZATION"
+        for finding in report.findings
+    ):
+        report.warning(
+            "NO_OPERATIONAL_AUTHORIZATION",
+            "Passing static validation does not authorize "
+            "execution, reuse, activation, or invalidation",
+        )
 
 
 # ============================================================
@@ -4505,7 +4509,18 @@ def parse_arguments() -> argparse.Namespace:
         version=f"RAS Validator {VERSION}",
     )
 
-    return parser.parse_args()
+    parser.add_argument(
+        "--release",
+        action="store_true",
+        help="Require a validated integration manifest.",
+    )
+
+    args = parser.parse_args()
+
+    if args.release and args.mode == "fixture":
+        parser.error("--release requires --mode integration or --mode all")
+
+    return args
 
 
 def main() -> int:
@@ -4550,10 +4565,22 @@ def main() -> int:
         "all",
     }:
 
-        validate_integration(
-            valid_examples,
-            report,
-        )
+        print()
+        print("L5-L6 — MANIFEST-DRIVEN INTEGRATION VALIDATION")
+
+        try:
+            if __package__:
+                from .validate_integration import validate_manifest_integration
+            else:
+                from validate_integration import validate_manifest_integration
+        except (ImportError, SyntaxError) as exc:
+            report.failure("INTEGRATION_MODULE_LOAD_ERROR", str(exc))
+        else:
+            validate_manifest_integration(
+                report,
+                root=ROOT,
+                release=args.release,
+            )
 
     report_simulation_boundaries(
         valid_examples,
