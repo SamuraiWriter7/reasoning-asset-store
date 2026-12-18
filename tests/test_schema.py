@@ -58,7 +58,7 @@ EXAMPLE_DIR = ROOT / "examples"
 REGISTRY_DIR = ROOT / "registry"
 
 if str(ROOT) not in sys.path:
-sys.path.insert(0, str(ROOT))
+   sys.path.insert(0, str(ROOT))
 
 from scripts.validate import (
 EXAMPLE_SCHEMA_MAP,
