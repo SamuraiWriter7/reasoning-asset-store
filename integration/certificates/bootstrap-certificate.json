@@ -1,0 +1,339 @@
+{
+  "certificate_id": "VGS-CERT-SIM-009",
+  "protocol": "VGS",
+  "protocol_version": "0.1.0",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_version": 1,
+  "evaluation_mode": "bootstrap",
+  "evaluation_basis": "simulation",
+  "evaluation_profile": "empirical-default-v0.1",
+  "formula_profile": "vqs-bootstrap-v0.1",
+  "formula_version": "0.1.0",
+  "evidence_profile": "empirical-default-v0.1",
+  "evidence_profile_version": "0.1.0",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "context_id": "CTX-BOOTSTRAP-001",
+  "validation_status": "verified",
+  "metabolic_status": "dormant",
+  "evaluated_state_revision": 3,
+  "hard_gates": {
+    "structural_integrity": "pass",
+    "mandatory_assumptions": "pass",
+    "required_dependencies": "pass",
+    "reuse_permission": "pass",
+    "required_evidence": "pass",
+    "required_observations": "pass",
+    "blocking_restriction": "pass",
+    "critical_falsification": false,
+    "mandatory_review_pending": false
+  },
+  "scores": {
+    "reproducibility": 0.84,
+    "falsification_resistance": 0.78,
+    "evidence_quality": 0.9,
+    "usage_reliability": null,
+    "verification_quality_score": null,
+    "context_compatibility": 0.95,
+    "current_validity_score": null,
+    "bootstrap_verification_quality_score": 0.8325,
+    "bootstrap_current_validity_score": 0.790875
+  },
+  "observations": {
+    "reproduction_trials": 100,
+    "successful_reproductions": 84,
+    "falsification_trials": 100,
+    "survived_falsification_trials": 78,
+    "successful_usage": 0,
+    "failed_usage": 0,
+    "unknown_usage": 0,
+    "rejected_usage": 0
+  },
+  "applicability": {
+    "domain": "distributed-ai-architecture",
+    "scope": "Bounded evaluation of a conditional shared dependency reasoning model before standard reuse reliability has been established.",
+    "context_id": "CTX-BOOTSTRAP-001",
+    "assumptions": [
+      "Two or more evaluated components share a dependency.",
+      "The shared dependency is critical to the evaluated function.",
+      "Failure of the shared dependency can interrupt the evaluated function.",
+      "Sufficient independent fallback is unavailable within the evaluated scenario.",
+      "The architecture and dependency inventory are sufficiently complete for the scoped assessment.",
+      "The evaluation context and failure scenario are explicitly declared and compatible.",
+      "The assessment concerns conditional structural exposure rather than measured failure probability."
+    ],
+    "assumption_refs": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+    ],
+    "component_refs": [],
+    "invalidation_conditions": [
+      "A mandatory assumption becomes invalid or unresolved.",
+      "A required dependency becomes invalid or unresolved.",
+      "The evaluation context becomes incompatible.",
+      "An applicable blocking restriction is established.",
+      "A material counterexample defeats the scoped conclusion.",
+      "The hypothetical evaluation scope is exceeded.",
+      "The hypothetical evaluation budget is exhausted.",
+      "The isolated simulation boundary is violated."
+    ],
+    "constraints": [
+      "Restrict hypothetical eligibility to RAS-INT-001 and CTX-BOOTSTRAP-001.",
+      "Require separate authorization and a bounded resource budget before any controlled evaluation.",
+      "Do not treat this certificate as operational authorization."
+    ],
+    "limitations": [
+      "All gates refer to the isolated synthetic scenario.",
+      "Normal and partial reuse are prohibited.",
+      "No empirical verification or measured failure probability is established."
+    ]
+  },
+  "assumption_results": [
+    {
+      "assumption_id": "A1",
+      "result": "satisfied",
+      "reason": "The synthetic scenario declares a dependency shared by two or more evaluated components.",
+      "evidence_refs": ["E2"]
+    },
+    {
+      "assumption_id": "A2",
+      "result": "satisfied",
+      "reason": "The shared dependency is declared critical to the evaluated function.",
+      "evidence_refs": ["E2"]
+    },
+    {
+      "assumption_id": "A3",
+      "result": "satisfied",
+      "reason": "The synthetic scenario permits interruption of the function following dependency failure.",
+      "evidence_refs": ["E2"]
+    },
+    {
+      "assumption_id": "A4",
+      "result": "satisfied",
+      "reason": "Sufficient independent fallback is explicitly absent in the selected synthetic scenario.",
+      "evidence_refs": ["E2", "E3"]
+    },
+    {
+      "assumption_id": "A5",
+      "result": "satisfied",
+      "reason": "The declared synthetic inventory is treated as complete for the bounded assessment.",
+      "evidence_refs": ["E1"]
+    },
+    {
+      "assumption_id": "A6",
+      "result": "satisfied",
+      "reason": "The declared evaluation context and failure scenario are compatible within RAS-INT-001.",
+      "evidence_refs": ["E1"]
+    },
+    {
+      "assumption_id": "A7",
+      "result": "satisfied",
+      "reason": "The conclusion is restricted to conditional structural exposure; failure probability remains unknown.",
+      "evidence_refs": ["E2", "E3"]
+    }
+  ],
+  "dependency_results": [],
+  "review": {
+    "review_required": false,
+    "last_verified_at": "2026-12-16T06:00:00Z",
+    "review_due_at": "2027-12-16T06:00:00Z"
+  },
+  "decision": {
+    "verification_result": "pass",
+    "status": "eligible",
+    "authorized_reuse_mode": "evaluation",
+    "scope": {
+      "scope_type": "context",
+      "context_id": "CTX-BOOTSTRAP-001",
+      "component_refs": [],
+      "description": "Hypothetical evaluation eligibility within the isolated bootstrap integration scenario only."
+    },
+    "reason_codes": [
+      "BOOTSTRAP_SCORE_THRESHOLD_SATISFIED",
+      "BOOTSTRAP_OBSERVATION_REQUIREMENTS_SATISFIED",
+      "KNOWN_EMPTY_USAGE_POPULATION",
+      "MANDATORY_GATES_SATISFIED_IN_SCENARIO",
+      "CONTROLLED_EVALUATION_ONLY",
+      "NORMAL_ACTIVATION_PROHIBITED",
+      "SIMULATION_ONLY"
+    ],
+    "recommended_validation_status": "verified",
+    "recommended_metabolic_status": "dormant",
+    "limitations": [
+      "Eligibility does not grant execution authorization.",
+      "Operational reuse, activation, and state mutation are prohibited."
+    ]
+  },
+  "provenance": {
+    "evaluation_method": "Reconcile the four materialized synthetic aggregate observation events in RAS-INT-001 and recalculate bootstrap scores from the declared fixture inputs.",
+    "evaluators": [
+      {
+        "actor_id": "ras-simulation-bootstrap-evaluator-001",
+        "role": "synthetic-bootstrap-evaluator",
+        "source_type": "hybrid",
+        "authorization_ref": null
+      }
+    ],
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "validation_event_refs": [
+      "70000000-0000-4000-8000-000000000031",
+      "70000000-0000-4000-8000-000000000032",
+      "70000000-0000-4000-8000-000000000033",
+      "70000000-0000-4000-8000-000000000034"
+    ],
+    "usage_event_refs": [],
+    "observation_population": {
+      "population_id": "POP-BOOTSTRAP-SIM-001",
+      "evaluation_basis": "simulation",
+      "population_cutoff_at": "2026-12-16T06:00:00Z",
+      "reproduction_population_ref": "POP-BOOTSTRAP-REPRO-SIM-001",
+      "falsification_population_ref": "POP-BOOTSTRAP-FALS-SIM-001",
+      "resolved_usage_outcomes": 0,
+      "reproduction_aggregate_available": true,
+      "falsification_aggregate_available": true,
+      "individual_trial_records_available": false,
+      "evidence_review_available": true,
+      "applicability_review_available": true,
+      "usage_population_available": true,
+      "usage_population_known_empty": true,
+      "population_complete": true,
+      "population_complete_in_hypothetical_scenario": true,
+      "actual_population_complete": false,
+      "population_independence_established": false,
+      "empirical_population_eligible": false,
+      "reproduction_population_materialized": true,
+      "falsification_population_materialized": true,
+      "evidence_review_event_materialized": true,
+      "applicability_review_event_materialized": true,
+      "usage_population_materialized": true,
+      "duplicate_trial_exclusion_verified": false
+    },
+    "supersedes_certificate_refs": [],
+    "resource_event_refs": [],
+    "external_refs": [],
+    "evidence_assessment": {
+      "evidence_level": "E0",
+      "evidence_quality": 0.9,
+      "assessment_basis": "simulation",
+      "empirical_minimum_evidence_level": "E2",
+      "hypothetical_evidence_gate": "pass",
+      "empirical_evidence_gate": "fail",
+      "empirical_evidence_sufficient": false
+    },
+    "context_assessment": {
+      "context_id": "CTX-BOOTSTRAP-001",
+      "assessment_basis": "simulation",
+      "context_compatibility": 0.95,
+      "mandatory_assumptions_satisfied": 7,
+      "empirical_context_established": false
+    },
+    "limitations": [
+      "Population completeness refers only to the materialized aggregate fixture and the manifest-defined empty reuse population.",
+      "No individual trial records or independent empirical observations exist.",
+      "Evidence quality and context compatibility are predeclared synthetic inputs.",
+      "Contributing observations reference revision 2; the certificate represents the declared hypothetical verified/dormant snapshot at revision 3. Historical replay is not verified.",
+      "No execution authorization or operational certificate has been issued."
+    ]
+  },
+  "evaluated_at": "2026-12-16T06:00:00Z",
+  "issued_at": "2026-12-16T06:00:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-BOOTSTRAP-CERTIFICATE-001",
+    "fixture_type": "integration-verification-certificate",
+    "scenario_id": "RAS-INT-001",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "certificate_kind": "bootstrap-evaluation",
+    "asset_reference": {
+      "repository_path": "integration/assets/bootstrap-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000028",
+      "asset_version": 1,
+      "reference_asset_materialized": true,
+      "observation_state_revision": 2,
+      "certificate_snapshot_state_revision": 3,
+      "historical_state_replay_verified": false
+    },
+    "score_calculation": {
+      "RS": {
+        "numerator": 84,
+        "denominator": 100,
+        "result": 0.84
+      },
+      "FR": {
+        "numerator": 78,
+        "denominator": 100,
+        "result": 0.78
+      },
+      "UR": {
+        "numerator": 0,
+        "denominator": 0,
+        "result": null,
+        "population_known_empty": true
+      },
+      "BVQS": {
+        "formula": "(0.3 * RS + 0.3 * FR + 0.2 * EV) / 0.8",
+        "result": 0.8325
+      },
+      "BCVS": {
+        "formula": "BVQS * C",
+        "result": 0.790875
+      }
+    },
+    "reference_threshold_assessment": {
+      "minimum_reproduction_trials": 10,
+      "minimum_falsification_trials": 10,
+      "minimum_reproducibility": 0.7,
+      "reference_bootstrap_current_validity_threshold": 0.75,
+      "bootstrap_threshold_satisfied_in_scenario": true,
+      "standard_usage_observation_requirement_satisfied": false,
+      "registry_is_authoritative": true
+    },
+    "controlled_evaluation": {
+      "authorization_ref": null,
+      "authorization_materialized": false,
+      "execution_allowed": false,
+      "requires_separate_authorization": true,
+      "requires_declared_cohort": true,
+      "requires_bounded_resource_budget": true,
+      "cohort_executed": false
+    },
+    "simulation_boundary": {
+      "hypothetical_bootstrap_eligibility": true,
+      "empirical_verification_established": false,
+      "operational_evaluation_authorized": false,
+      "operational_normal_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false,
+      "empirical_population_eligible": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "score_arithmetic": "pass",
+      "observation_count_consistency": "pass",
+      "asset_reference_resolution_required": true,
+      "validation_event_reference_resolution_required": true,
+      "aggregate_fixture_population_complete": true,
+      "individual_trial_records_materialized": false,
+      "hypothetical_bootstrap_eligible": true,
+      "hypothetical_authorized_reuse_mode": "evaluation",
+      "standard_verification_quality_score": null,
+      "standard_current_validity_score": null,
+      "operational_evaluation_authorized": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
