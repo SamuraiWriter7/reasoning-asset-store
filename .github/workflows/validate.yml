@@ -28,6 +28,12 @@ on:
       - master
 
   workflow_dispatch:
+    inputs:
+      require_release_manifest:
+        description: "Require validated simulation manifest for release readiness"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -112,6 +118,7 @@ jobs:
               "schemas/validation-event.schema.json",
               "schemas/metabolism-event.schema.json",
               "schemas/verification-certificate.schema.json",
+              "schemas/simulation-authorization.schema.json",
 
               # Registries
               "registry/verification-policies.json",
@@ -153,8 +160,25 @@ jobs:
               "examples/bootstrap-evaluation.json",
               "examples/invalid-transition.json",
 
+              # Isolated integration dataset
+              "integration/manifest.json",
+              "integration/assets/bootstrap-asset.json",
+              "integration/assets/deferred-asset.json",
+              "integration/assets/critical-asset.json",
+              "integration/validation-events/bootstrap-reproduction.json",
+              "integration/validation-events/bootstrap-falsification.json",
+              "integration/validation-events/bootstrap-evidence-review.json",
+              "integration/validation-events/bootstrap-context-review.json",
+              "integration/validation-events/critical-falsification.json",
+              "integration/certificates/bootstrap-certificate.json",
+              "integration/certificates/deferred-certificate.json",
+              "integration/reuse-events/rejected-reuse.json",
+              "integration/metabolism-events/critical-protection.json",
+              "integration/authorizations/critical-protection-authorization.json",
+
               # Python implementation
               "scripts/validate.py",
+              "scripts/validate_integration.py",
               "scripts/search.py",
               "scripts/evaluate_reuse.py",
               "scripts/evaluate_gate.py",
@@ -228,7 +252,7 @@ jobs:
 
           failures = []
 
-          for directory in ("schemas", "registry", "examples"):
+          for directory in ("schemas", "registry", "examples", "integration"):
 
               paths = sorted(
                   Path(directory).rglob("*.json")
@@ -275,9 +299,22 @@ jobs:
               Path("schemas").glob("*.schema.json")
           )
 
-          if len(schemas) != 5:
+          expected = {
+              "reasoning-object.schema.json",
+              "reuse-event.schema.json",
+              "validation-event.schema.json",
+              "metabolism-event.schema.json",
+              "verification-certificate.schema.json",
+              "simulation-authorization.schema.json",
+          }
+
+          actual = {path.name for path in schemas}
+
+          if actual != expected:
               raise SystemExit(
-                  f"Expected 5 schemas, found {len(schemas)}"
+                  "Schema set mismatch: "
+                  f"missing={sorted(expected - actual)}, "
+                  f"unexpected={sorted(actual - expected)}"
               )
 
           for path in schemas:
@@ -598,6 +635,19 @@ jobs:
             --report reports/integration-validation.json \
             2>&1 | tee reports/integration-validation.log
 
+      - name: Require validated simulation manifest for release
+        if: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.require_release_manifest == true) }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p reports
+
+          python scripts/validate.py \
+            --mode integration \
+            --release \
+            --report reports/integration-release-validation.json \
+            2>&1 | tee reports/integration-release-validation.log
+
       - name: Upload integration validation report
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -641,11 +691,14 @@ jobs:
 
           INTEGRATION_RESULT: ${{ needs.integration-validation.result }}
 
+          RELEASE_CHECK_REQUIRED: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.require_release_manifest == true) }}
+
         run: |
           set -euo pipefail
 
-          echo "RAS v0.1.0 Release Readiness"
+          echo "RAS v0.1.0 Validation Gate"
           echo "========================================"
+          echo "Release check requested: $RELEASE_CHECK_REQUIRED"
 
           echo "Structural validation: $STRUCTURAL_RESULT"
           echo "Python tests:          $PYTHON_RESULT"
@@ -662,6 +715,8 @@ jobs:
             echo "| PostgreSQL Integrity Tests | $DATABASE_RESULT |"
             echo "| Integration Validation | $INTEGRATION_RESULT |"
             echo ""
+            echo "Release check requested: $RELEASE_CHECK_REQUIRED"
+            echo ""
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [[ "$STRUCTURAL_RESULT" != "success" ]] ||
@@ -670,7 +725,7 @@ jobs:
              [[ "$INTEGRATION_RESULT" != "success" ]]; then
 
             {
-              echo "## Release Gate: FAILED"
+              echo "## Validation Gate: FAILED"
               echo ""
               echo "One or more mandatory validation layers failed,"
               echo "were cancelled, or were skipped."
@@ -678,16 +733,33 @@ jobs:
               echo "Release readiness has not been established."
             } >> "$GITHUB_STEP_SUMMARY"
 
-            echo "[FAIL] RAS release readiness"
+            echo "[FAIL] RAS mandatory validation"
 
             exit 1
 
           fi
 
+          if [[ "$RELEASE_CHECK_REQUIRED" == "true" ]]; then
+            {
+              echo "## Release Gate: PASSED (validated simulation only)"
+              echo ""
+              echo "All mandatory validation jobs and the strict manifest check succeeded."
+              echo ""
+              echo "A release has not been published by this workflow."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "[PASS] RAS simulation release readiness"
+          else
+            {
+              echo "## CI Validation Gate: PASSED"
+              echo ""
+              echo "All mandatory CI validation jobs succeeded."
+              echo ""
+              echo "Formal release readiness was not requested or established."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "[PASS] RAS CI validation"
+          fi
+
           {
-            echo "## Release Gate: PASSED"
-            echo ""
-            echo "All mandatory validation jobs succeeded."
             echo ""
             echo "This result establishes CI-level validation only."
             echo ""
@@ -700,4 +772,3 @@ jobs:
             echo "- Measured resource savings"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          echo "[PASS] RAS release readiness"
