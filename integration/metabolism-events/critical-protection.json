@@ -1,0 +1,280 @@
+{
+  "event_id": "80000000-0000-4000-8000-000000000026",
+  "record_id": "10000000-0000-4000-8000-000000000026",
+  "asset_id": "20000000-0000-4000-8000-000000000026",
+  "asset_version": 1,
+  "event_type": "invalidation",
+  "context_id": null,
+  "actor": "ras-simulation-governor-001",
+  "actor_type": "human",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "authorization_ref": "AUTH-SIM-INVALIDATION-001",
+  "previous_validation_status": "review",
+  "new_validation_status": "rejected",
+  "previous_metabolic_status": "dormant",
+  "new_metabolic_status": "obsolete",
+  "previous_state_revision": 2,
+  "new_state_revision": 3,
+  "trigger": "critical_falsification",
+  "reason": "An admissible conceptual counterexample defeats the original unconditional guarantee throughout its declared applicability scope. This isolated simulation records the required asset-wide P0 protective transition without granting operational authority.",
+  "reason_codes": [
+    "CRITICAL_FALSIFICATION",
+    "CENTRAL_CONCLUSION_DEFEATED",
+    "FULL_SCOPE_INVALIDATION",
+    "P0_PROTECTION_REQUIRED_IN_SIMULATION",
+    "ASSET_WIDE_REUSE_BLOCK",
+    "SIMULATION_ONLY"
+  ],
+  "validation_event_ref": "70000000-0000-4000-8000-000000000026",
+  "previous_metadata": {
+    "review_required": true,
+    "last_verified_at": null,
+    "review_due_at": null,
+    "finalized_at": "2026-12-16T00:31:00Z",
+    "normal_reuse": false,
+    "evaluation_reuse": false,
+    "partial_reuse": false,
+    "attribution_required": true,
+    "verification_certificate_refs": []
+  },
+  "new_metadata": {
+    "review_required": false,
+    "last_verified_at": null,
+    "review_due_at": null,
+    "finalized_at": "2026-12-16T00:31:00Z",
+    "normal_reuse": false,
+    "evaluation_reuse": false,
+    "partial_reuse": false,
+    "attribution_required": true,
+    "verification_certificate_refs": []
+  },
+  "payload": {
+    "restriction_action": "block",
+    "restriction_id": "RST-SIM-OBS-001",
+    "restriction_scope": {
+      "scope_type": "asset-wide",
+      "context_id": null,
+      "component_refs": [],
+      "description": "Block reuse of the invalidated unconditional reasoning asset throughout its declared applicability scope."
+    },
+    "priority_class": "P0",
+    "priority_score": null,
+    "certificate_ref": null,
+    "certificate_refs": [],
+    "evaluation_mode": "standard",
+    "evaluation_basis": "simulation",
+    "transition_basis": "simulation",
+    "critical_falsification": true,
+    "full_scope_invalidation": true,
+    "current_context_compatibility": null,
+    "verification_quality": null,
+    "current_validity": null,
+    "evidence_refs": [
+      "E1"
+    ],
+    "validation_event_refs": [
+      "70000000-0000-4000-8000-000000000026"
+    ],
+    "usage_event_refs": [],
+    "resource_cost": null,
+    "cost_unit": null,
+    "measurement_type": null,
+    "trigger_assessment": {
+      "assessment_basis": "simulation",
+      "claim_id": "CLAIM-OBSOLETE-001",
+      "counterexample_ref": "OBSOLETE-SCENARIO-001",
+      "counterevidence_ref": "CE-SIM-001",
+      "supporting_validation_event_ref": "70000000-0000-4000-8000-000000000026",
+      "critical_falsification_confirmed_in_scenario": true,
+      "empirical_critical_falsification_confirmed": false,
+      "all_original_mandatory_assumptions_satisfied": true,
+      "central_conclusion_defeated": true,
+      "full_scope_invalidation_supported_in_scenario": true,
+      "numeric_score_override_allowed": false
+    },
+    "authorization_assessment": {
+      "authorization_ref": "AUTH-SIM-INVALIDATION-001",
+      "authorization_path": "integration/authorizations/critical-protection-authorization.json",
+      "authorization_basis": "simulation",
+      "authorized_actor": "ras-simulation-governor-001",
+      "authorized_operation": "invalidation",
+      "authorized_record_id": "10000000-0000-4000-8000-000000000026",
+      "authorized_asset_version": 1,
+      "authorized_scope": {
+        "scope_type": "asset-wide",
+        "context_id": null,
+        "component_refs": [],
+        "description": "Block reuse of the invalidated unconditional reasoning asset throughout its declared applicability scope."
+      },
+      "expected_state_revision": 2,
+      "simulation_authorization_required": true,
+      "authorization_reference_resolution_required": true,
+      "operational_authorization_granted": false,
+      "allow_content_mutation": false,
+      "allow_permission_escalation": false,
+      "allow_restriction_release": false,
+      "allow_automatic_activation": false
+    },
+    "state_projection": {
+      "content_version_before": 1,
+      "content_version_after": 1,
+      "validation_status_before": "review",
+      "validation_status_after": "rejected",
+      "metabolic_status_before": "dormant",
+      "metabolic_status_after": "obsolete",
+      "state_revision_before": 2,
+      "state_revision_after": 3,
+      "state_revision_increment": 1,
+      "global_review_required_before": true,
+      "global_review_required_after": false,
+      "open_restrictions_before": [],
+      "open_restrictions_after": [
+        "RST-SIM-OBS-001"
+      ],
+      "content_mutated": false,
+      "permissions_changed": false,
+      "historical_record_preserved": true,
+      "projection_is_hypothetical": true,
+      "projection_applied_to_operational_database": false
+    },
+    "restriction_effect": {
+      "restriction_id": "RST-SIM-OBS-001",
+      "restriction_status_before": "absent",
+      "restriction_status_after": "open",
+      "asset_wide_restriction": true,
+      "affected_context_id": null,
+      "affected_component_refs": [],
+      "blocks_normal_reuse": true,
+      "blocks_partial_reuse": true,
+      "blocks_controlled_reuse": true,
+      "blocks_historical_discovery": false,
+      "automatic_release_allowed": false,
+      "restriction_expiration_at": null,
+      "operational_restriction_applied": false
+    },
+    "historical_verification": {
+      "certificate_refs": [],
+      "standard_verification_established": false,
+      "historical_content_preserved": true,
+      "historical_observations_preserved": true,
+      "certificate_history_overwritten": false,
+      "illustrative_score_is_authoritative": false,
+      "operational_certificate_eligibility_established": false
+    },
+    "resource_accounting": {
+      "measurement_type": null,
+      "cost_unit": null,
+      "actual_measured_resource_cost": null,
+      "protective_event_execution_cost": null,
+      "ordinary_budget_may_delay_protection": false,
+      "empirical_resource_savings_established": false
+    },
+    "transaction_contract": {
+      "require_exact_record_resolution": true,
+      "require_actor_authorization": true,
+      "require_current_policy_resolution": true,
+      "require_current_state_revision_match": true,
+      "require_previous_state_match": true,
+      "require_previous_metadata_match": true,
+      "require_supporting_validation_event": true,
+      "require_matching_critical_finding": true,
+      "require_affected_scope_coverage": true,
+      "require_restriction_identity_uniqueness": true,
+      "require_append_only_event_record": true,
+      "require_atomic_finding_and_protection_commit": true,
+      "require_atomic_event_and_projection_update": true,
+      "require_finalized_content_preservation": true,
+      "allow_partial_commit": false,
+      "allow_unlogged_projection_update": false,
+      "allow_event_overwrite": false,
+      "allow_stale_revision_commit": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    },
+    "termination": {
+      "termination_reason": "P0_PROTECTION_DEFINED_IN_SIMULATION",
+      "normal_reuse_allowed": false,
+      "partial_reuse_allowed": false,
+      "controlled_reuse_allowed": false,
+      "additional_evaluation_automatically_authorized": false,
+      "automatic_restriction_release_allowed": false,
+      "automatic_asset_deletion_allowed": false,
+      "operational_execution_authorized": false
+    }
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Static synthetic lifecycle protection assessment based on the materialized critical falsification event and declared hypothetical state projection.",
+    "source_refs": [
+      "integration/assets/critical-asset.json",
+      "integration/validation-events/critical-falsification.json"
+    ],
+    "evaluator_refs": [
+      "ras-simulation-evaluator-003"
+    ],
+    "external_refs": [],
+    "limitations": [
+      "The proposed before-state at revision 2 is a declared synthetic prestate, not a replayed persisted state.",
+      "The asset-wide restriction and revision 3 projection are hypothetical.",
+      "The simulation authorization must be independently resolved.",
+      "No empirical critical finding or operational state mutation has occurred.",
+      "Static JSON references do not establish atomic database commits."
+    ]
+  },
+  "occurred_at": "2026-12-16T03:30:00Z",
+  "recorded_at": "2026-12-16T03:30:00Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-CRITICAL-PROTECTION-001",
+    "fixture_type": "integration-metabolism-event",
+    "scenario_id": "RAS-INT-003",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "transition_is_hypothetical": true,
+    "related_asset": {
+      "repository_path": "integration/assets/critical-asset.json",
+      "record_id": "10000000-0000-4000-8000-000000000026",
+      "asset_version": 1,
+      "source_state_revision": 2,
+      "projected_state_revision": 3
+    },
+    "supporting_validation": {
+      "repository_path": "integration/validation-events/critical-falsification.json",
+      "event_id": "70000000-0000-4000-8000-000000000026",
+      "evaluation_basis": "simulation",
+      "expected_affected_scope": {
+        "scope_type": "asset-wide",
+        "context_id": null,
+        "component_refs": [],
+        "description": "Block reuse of the invalidated unconditional reasoning asset throughout its declared applicability scope."
+      }
+    },
+    "simulation_boundary": {
+      "empirical_critical_falsification_established": false,
+      "operational_authorization_granted": false,
+      "operational_state_mutation_allowed": false,
+      "operational_invalidation_authorized": false,
+      "operational_database_import_allowed": false,
+      "empirical_observation_population_eligible": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "revision_consistency": "pass",
+      "state_compatibility": "pass",
+      "restriction_scope_consistency": "pass",
+      "record_reference_resolution_required": true,
+      "supporting_validation_reference_resolution_required": true,
+      "authorization_reference_resolution_required": true,
+      "critical_protection_scope_covered": true,
+      "priority_class": "P0",
+      "hypothetical_new_state_revision": 3,
+      "content_version_preserved": true,
+      "historical_record_preserved": true,
+      "operational_state_mutation_allowed": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
