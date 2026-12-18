@@ -1,0 +1,236 @@
+{
+  "event_id": "70000000-0000-4000-8000-000000000034",
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "asset_version": 1,
+  "event_type": "applicability_review",
+  "context_id": "CTX-BOOTSTRAP-001",
+  "actor": "ras-simulation-bootstrap-evaluator-001",
+  "evaluation_profile": "empirical-default-v0.1",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "formula_profile": "vqs-bootstrap-v0.1",
+  "formula_version": "0.1.0",
+  "evaluated_state_revision": 2,
+  "result": "pass",
+  "reason_codes": [
+    "SYNTHETIC_APPLICABILITY_REVIEW_COMPLETED",
+    "MANDATORY_ASSUMPTIONS_SATISFIED_IN_SCENARIO",
+    "NO_EXTERNAL_ASSET_DEPENDENCIES_REQUIRED",
+    "CONTEXT_COMPATIBILITY_FIXTURE_RESOLVED",
+    "BOOTSTRAP_EVALUATION",
+    "SIMULATION_ONLY"
+  ],
+  "valid_trials": null,
+  "successful_trials": null,
+  "critical_falsification": null,
+  "evidence_level": null,
+  "evidence_quality": null,
+  "context_compatibility": 0.95,
+  "resource_cost": null,
+  "resource_unit": null,
+  "measurement_type": "simulation",
+  "certificate_id": null,
+  "certificate": null,
+  "payload": {
+    "evaluation_id": "BOOTSTRAP-CONTEXT-SIM-001",
+    "evaluation_type": "reasoning-applicability-review",
+    "evaluation_mode": "bootstrap",
+    "evaluation_status": "completed",
+    "outcome_basis": "simulation",
+    "evaluation_objective": "Test mandatory assumption resolution, scoped applicability, and the propagation of a declared synthetic context compatibility score into bootstrap verification.",
+    "context_description": "Isolated synthetic evaluation of a shared critical dependency without sufficient independent fallback, as declared by BOOTSTRAP-ASSET-T001. The conclusion is limited to conditional structural exposure, not measured failure probability.",
+    "evaluation_scope": {
+      "scope_type": "context",
+      "context_id": "CTX-BOOTSTRAP-001",
+      "component_refs": [],
+      "description": "Applicability review of the complete conditional reasoning structure within the declared bootstrap context."
+    },
+    "observation_window_start": "2026-12-16T05:49:00Z",
+    "observation_window_end": "2026-12-16T05:55:00Z",
+    "evaluation_conditions": {
+      "assessment_basis": "simulation",
+      "reference_test_vector": "BOOTSTRAP-ASSET-T001",
+      "shared_dependency": true,
+      "critical_dependency": true,
+      "failure_propagation_possible": true,
+      "sufficient_independent_fallback": false,
+      "architecture_inventory_complete_for_scope": true,
+      "declared_context_compatible": true,
+      "conditional_exposure_only": true,
+      "empirical_context_established": false,
+      "operational_execution_allowed": false
+    },
+    "assumption_results": [
+      {
+        "assumption_id": "A1",
+        "result": "satisfied",
+        "reason": "The synthetic scenario declares a dependency shared by two or more evaluated components.",
+        "evidence_refs": ["E2"]
+      },
+      {
+        "assumption_id": "A2",
+        "result": "satisfied",
+        "reason": "The shared dependency is declared critical to the evaluated function.",
+        "evidence_refs": ["E2"]
+      },
+      {
+        "assumption_id": "A3",
+        "result": "satisfied",
+        "reason": "The synthetic scenario permits interruption of the function following dependency failure.",
+        "evidence_refs": ["E2"]
+      },
+      {
+        "assumption_id": "A4",
+        "result": "satisfied",
+        "reason": "Sufficient independent fallback is explicitly absent in the selected synthetic scenario.",
+        "evidence_refs": ["E2", "E3"]
+      },
+      {
+        "assumption_id": "A5",
+        "result": "satisfied",
+        "reason": "The declared synthetic inventory is treated as complete for the bounded assessment.",
+        "evidence_refs": ["E1"]
+      },
+      {
+        "assumption_id": "A6",
+        "result": "satisfied",
+        "reason": "The declared evaluation context and failure scenario are compatible within RAS-INT-001.",
+        "evidence_refs": ["E1"]
+      },
+      {
+        "assumption_id": "A7",
+        "result": "satisfied",
+        "reason": "The conclusion is restricted to conditional structural exposure; failure probability remains unknown.",
+        "evidence_refs": ["E2", "E3"]
+      }
+    ],
+    "dependency_results": [],
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "validation_event_refs": [
+      "70000000-0000-4000-8000-000000000031",
+      "70000000-0000-4000-8000-000000000032",
+      "70000000-0000-4000-8000-000000000033"
+    ],
+    "score_calculation": {
+      "metric": "context-compatibility",
+      "score_symbol": "C",
+      "assessment_method": "Predeclared synthetic fixture input matching FP-T009 in the formula registry",
+      "context_compatibility_score": 0.95,
+      "score_is_synthetic": true,
+      "automatic_rubric_applied": false,
+      "empirical_context_compatibility": null,
+      "score_can_override_mandatory_assumptions": false,
+      "score_can_override_unresolved_dependencies": false
+    },
+    "gate_assessment": {
+      "gate_name": "Applicability",
+      "simulated_gate_result": "pass",
+      "operational_gate_result": "unknown",
+      "mandatory_assumptions_total": 7,
+      "mandatory_assumptions_satisfied": 7,
+      "mandatory_assumptions_violated": 0,
+      "mandatory_assumptions_unknown": 0,
+      "required_external_asset_dependencies": 0,
+      "unresolved_external_asset_dependencies": 0,
+      "dependency_population_known_empty": true,
+      "mandatory_assumption_violation_blocks_eligibility": true,
+      "unknown_mandatory_assumption_requires_deferral": true,
+      "unknown_required_dependency_requires_deferral": true,
+      "full_verification_established": false,
+      "operational_reuse_authorized": false
+    },
+    "limitations": [
+      "All assumption outcomes refer only to the selected synthetic scenario.",
+      "C is a predeclared fixture value rather than an independently measured compatibility score.",
+      "A high context score cannot override a violated or unknown mandatory assumption.",
+      "No real operational environment has been assessed."
+    ],
+    "state_effect": {
+      "evaluated_state_revision": 2,
+      "latest_fixture_state_revision": 3,
+      "validation_status_changed": false,
+      "metabolic_status_changed": false,
+      "permissions_changed": false,
+      "certificate_issued": false,
+      "operational_state_changed": false
+    }
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Inspect the declared mandatory assumptions and synthetic boundary cases, and use the predeclared bootstrap context score.",
+    "source_refs": [
+      "SRC-001",
+      "SRC-002",
+      "SRC-003",
+      "BOOTSTRAP-ASSET-T001",
+      "BOOTSTRAP-ASSET-T002",
+      "BOOTSTRAP-ASSET-T003",
+      "FP-T009"
+    ],
+    "evaluator_refs": [
+      "ras-simulation-bootstrap-evaluator-001"
+    ],
+    "model_refs": [],
+    "external_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "No empirical context assessment has been executed.",
+      "The optional context quality rubric has not been applied."
+    ],
+    "metadata": {
+      "repository_path": "integration/assets/bootstrap-asset.json",
+      "scenario_id": "RAS-INT-001",
+      "synthetic": true,
+      "empirical": false
+    }
+  },
+  "occurred_at": "2026-12-16T05:55:00Z",
+  "recorded_at": "2026-12-16T05:55:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-BOOTSTRAP-CONTEXT-001",
+    "fixture_type": "integration-validation-event",
+    "scenario_id": "RAS-INT-001",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "evaluation_basis": "simulation",
+    "expected_certificate_integration": {
+      "certificate_path": "integration/certificates/bootstrap-certificate.json",
+      "certificate_ref": "VGS-CERT-SIM-009",
+      "expected_observation_role": "applicability_review",
+      "parent_population_id": "POP-BOOTSTRAP-SIM-001",
+      "expected_context_compatibility": 0.95,
+      "expected_bootstrap_vqs": 0.8325,
+      "expected_bootstrap_cvs": 0.790875,
+      "certificate_evaluation_cutoff": "2026-12-16T06:00:00Z",
+      "operational_certificate_population_eligible": false
+    },
+    "simulation_boundary": {
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "record_reference_resolution_required": true,
+      "registry_reference_resolution_required": true,
+      "assumption_reference_resolution_required": true,
+      "certificate_score_reconciliation_required": true,
+      "hypothetical_applicability_gate_passed": true,
+      "empirical_applicability_established": false,
+      "full_bootstrap_eligibility_established": false,
+      "certificate_issued": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
