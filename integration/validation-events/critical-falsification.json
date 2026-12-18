@@ -1,0 +1,397 @@
+{
+  "event_id": "70000000-0000-4000-8000-000000000026",
+  "record_id": "10000000-0000-4000-8000-000000000026",
+  "asset_id": "20000000-0000-4000-8000-000000000026",
+  "asset_version": 1,
+  "event_type": "falsification",
+  "context_id": "CTX-001",
+  "actor": "ras-simulation-evaluator-003",
+  "evaluation_profile": "empirical-default-v0.1",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "formula_profile": "vqs-weighted-v0.1",
+  "formula_version": "0.1.0",
+  "evaluated_state_revision": 2,
+  "result": "fail",
+  "reason_codes": [
+    "CRITICAL_FALSIFICATION",
+    "CENTRAL_CONCLUSION_DEFEATED",
+    "FULL_SCOPE_INVALIDATION_CANDIDATE",
+    "P0_PROTECTION_REQUIRED_IN_SIMULATION",
+    "SIMULATION_ONLY"
+  ],
+  "valid_trials": 100,
+  "successful_trials": 99,
+  "critical_falsification": true,
+  "evidence_level": "E0",
+  "evidence_quality": null,
+  "context_compatibility": null,
+  "resource_cost": null,
+  "resource_unit": null,
+  "measurement_type": "simulation",
+  "certificate_id": null,
+  "certificate": null,
+  "payload": {
+    "evaluation_id": "CRITICAL-FALS-SIM-001",
+    "evaluation_type": "critical-falsification-assessment",
+    "evaluation_mode": "standard",
+    "evaluation_status": "completed",
+    "outcome_basis": "simulation",
+    "evaluation_objective": "Test whether an admissible conceptual counterexample defeats an unconditional reasoning claim despite a high synthetic falsification resistance score.",
+    "challenge_protocol": "RAS-CRITICAL-FALS-PROTOCOL-001",
+    "affected_scope": {
+      "scope_type": "asset-wide",
+      "context_id": null,
+      "component_refs": [],
+      "description": "Block reuse of the invalidated unconditional reasoning asset throughout its declared applicability scope."
+    },
+    "criticality_reason": "The embedded conceptual counterexample satisfies all original mandatory assumptions but defeats the unconditional guarantee that redundancy alone establishes independent fault tolerance. E1 identifies the original claim; CE-SIM-001 records the opposing conceptual evidence.",
+    "evidence_refs": [
+      "E1"
+    ],
+    "evaluated_claim": {
+      "claim_id": "CLAIM-OBSOLETE-001",
+      "claim_type": "unconditional-guarantee",
+      "claim": "Component redundancy alone guarantees independent fault tolerance.",
+      "claim_scope": "All architectures satisfying the original declared assumptions.",
+      "central_conclusion": true,
+      "mandatory_assumption_refs": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "central_component_refs": [
+        3,
+        4
+      ]
+    },
+    "observation_population": {
+      "population_id": "POP-CRITICAL-FALS-SIM-001",
+      "population_basis": "simulation",
+      "population_materialized": true,
+      "aggregate_record_materialized": true,
+      "individual_trial_records_materialized": false,
+      "total_trials": 100,
+      "valid_trials": 100,
+      "survived_trials": 99,
+      "failed_trials": 1,
+      "excluded_trials": 0,
+      "unresolved_trials": 0,
+      "duplicate_trials": 0,
+      "critical_failures": 1,
+      "noncritical_failures": 0,
+      "counts_are_synthetic_fixture_values": true,
+      "empirical_population_eligible": false
+    },
+    "critical_counterexample": {
+      "counterexample_id": "OBSOLETE-SCENARIO-001",
+      "observation_basis": "simulation",
+      "components": [
+        {
+          "component_id": "C1",
+          "role": "primary",
+          "can_provide_function_when_dependencies_available": true
+        },
+        {
+          "component_id": "C2",
+          "role": "redundant",
+          "can_provide_function_when_dependencies_available": true
+        }
+      ],
+      "shared_dependency": {
+        "dependency_id": "D1",
+        "critical": true,
+        "required_by": [
+          "C1",
+          "C2"
+        ],
+        "scenario_availability": false
+      },
+      "independent_fallback_available": false,
+      "mandatory_assumption_results": {
+        "A1": "pass",
+        "A2": "pass",
+        "A3": "pass"
+      },
+      "all_mandatory_assumptions_satisfied": true,
+      "original_scope_satisfied": true,
+      "original_claim_prediction": true,
+      "scenario_function_available": false,
+      "central_conclusion_defeated": true,
+      "counterexample_is_scope_violation_only": false,
+      "logical_counterexample_established_in_scenario": true,
+      "empirical_critical_falsification_confirmed": false,
+      "actual_operational_incident_observed": false,
+      "counterexample_type": "conceptual-counterexample",
+      "counterevidence_ref": "CE-SIM-001",
+      "counted_in_aggregate_population": true,
+      "count_as_additional_trial": false,
+      "independent_empirical_confirmation_available": false
+    },
+    "counterevidence_records": [
+      {
+        "counterevidence_id": "CE-SIM-001",
+        "evidence_type": "conceptual-counterexample",
+        "evidence_level": "E0",
+        "relation": "contradicts",
+        "target_claim_id": "CLAIM-OBSOLETE-001",
+        "source_refs": [
+          "OBSOLETE-SCENARIO-001"
+        ],
+        "description": "Component redundancy does not guarantee independent fault tolerance when all redundant components require the same unavailable critical dependency and no independent fallback exists.",
+        "evaluation_basis": "simulation",
+        "empirical": false,
+        "limitations": [
+          "This is a declared conceptual scenario, not an observed operational incident."
+        ]
+      }
+    ],
+    "criticality_assessment": {
+      "assessment_id": "CRITICAL-ASSESS-SIM-001",
+      "assessment_basis": "simulation",
+      "assessment_completed_in_scenario": true,
+      "original_assumptions_satisfied": true,
+      "original_scope_satisfied": true,
+      "material_counterexample_present": true,
+      "critical_falsification_confirmed_in_scenario": true,
+      "empirical_critical_falsification_confirmed": false,
+      "priority_class": "P0",
+      "full_scope_invalidation_confirmed_in_scenario": true,
+      "all_individual_instances_proven_false": false,
+      "numeric_score_required_for_protection": false,
+      "operational_protective_action_authorized": false
+    },
+    "component_impact_assessment": {
+      "directly_defective_component_refs": [
+        3
+      ],
+      "dependent_component_refs": [
+        4
+      ],
+      "not_independently_refuted_component_refs": [
+        1,
+        2
+      ],
+      "central_conclusion_defeated": true,
+      "asset_wide_restriction_required_in_scenario": true,
+      "partial_reuse_bypass_allowed": false,
+      "isolated_component_salvage_requires_new_asset": true
+    },
+    "score_calculation": {
+      "metric": "falsification-resistance",
+      "function_id": "calculate_fr",
+      "calculation_profile": "fr-ratio-v0.1",
+      "calculation_profile_version": "0.1.0",
+      "formula": "survived_falsification_trials / valid_falsification_trials",
+      "numerator": 99,
+      "denominator": 100,
+      "falsification_resistance_score": 0.99,
+      "minimum_valid_trials": 10,
+      "minimum_observations_satisfied": true,
+      "score_is_empirically_established": false,
+      "critical_falsification_overrides_score": true,
+      "score_can_authorize_reuse": false
+    },
+    "illustrative_high_score_scenario": {
+      "illustration_only": true,
+      "authoritative_verification_score": false,
+      "evaluation_basis": "simulation",
+      "assumed_scores": {
+        "reproducibility": 0.98,
+        "falsification_resistance": 0.99,
+        "evidence_quality": 0.97,
+        "usage_reliability": 0.98,
+        "verification_quality_score": 0.981,
+        "context_compatibility": 0.98,
+        "current_validity_score": 0.96138
+      },
+      "reference_minimum_current_validity": 0.75,
+      "numeric_threshold_satisfied": true,
+      "critical_falsification": true,
+      "hypothetical_reuse_eligible": false,
+      "operational_reuse_authorized": false
+    },
+    "unresolved_verification_metrics": {
+      "reproducibility": null,
+      "evidence_quality": null,
+      "usage_reliability": null,
+      "context_compatibility": null,
+      "verification_quality_score": null,
+      "current_validity_score": null,
+      "bootstrap_verification_quality_score": null,
+      "bootstrap_current_validity_score": null
+    },
+    "gate_assessment": {
+      "gate_id": "G3",
+      "gate_name": "Falsification",
+      "simulated_gate_result": "fail",
+      "critical_falsification_confirmed_in_scenario": true,
+      "minimum_observations_satisfied": true,
+      "numeric_score_override_allowed": false,
+      "hypothetical_verification_decision": "rejected",
+      "authorized_reuse_mode": "none",
+      "full_verification_established": false,
+      "operational_gate_result": "unknown",
+      "operational_reuse_authorized": false
+    },
+    "required_protective_action": {
+      "action_id": "P0-SIM-OBS-001",
+      "priority_class": "P0",
+      "recommended_event_type": "invalidation",
+      "supporting_validation_event_ref": "70000000-0000-4000-8000-000000000026",
+      "restriction_action": "block",
+      "restriction_id": "RST-SIM-OBS-001",
+      "restriction_scope": {
+        "scope_type": "asset-wide",
+        "context_id": null,
+        "component_refs": [],
+        "description": "Block reuse of the invalidated unconditional reasoning asset throughout its declared applicability scope."
+      },
+      "block_normal_reuse": true,
+      "block_partial_reuse": true,
+      "block_controlled_reuse": true,
+      "preserve_historical_discovery": true,
+      "preserve_original_reasoning_content": true,
+      "preserve_observation_history": true,
+      "ordinary_budget_may_delay_protection": false,
+      "require_matching_protective_event": true,
+      "require_explicit_simulation_authorization": true,
+      "require_atomic_event_and_projection_update": true,
+      "operational_protective_event_applied": false
+    },
+    "proposed_metabolism_event": {
+      "event_id": "80000000-0000-4000-8000-000000000026",
+      "event_path": "integration/metabolism-events/critical-protection.json",
+      "event_type": "invalidation",
+      "record_id": "10000000-0000-4000-8000-000000000026",
+      "validation_event_ref": "70000000-0000-4000-8000-000000000026",
+      "previous_validation_status": "review",
+      "new_validation_status": "rejected",
+      "previous_metabolic_status": "dormant",
+      "new_metabolic_status": "obsolete",
+      "previous_state_revision": 2,
+      "new_state_revision": 3,
+      "authorization_ref": "AUTH-SIM-INVALIDATION-001",
+      "authorization_path": "integration/authorizations/critical-protection-authorization.json",
+      "authorization_basis": "simulation",
+      "priority_class": "P0",
+      "critical_falsification": true,
+      "full_scope_invalidation": true,
+      "restriction_action": "block",
+      "restriction_id": "RST-SIM-OBS-001",
+      "restriction_scope": {
+        "scope_type": "asset-wide",
+        "context_id": null,
+        "component_refs": [],
+        "description": "Block reuse of the invalidated unconditional reasoning asset throughout its declared applicability scope."
+      },
+      "proposed_at": "2026-12-16T03:30:00Z",
+      "reference_resolution_required": true,
+      "operational_transition_authorized": false,
+      "nested_object_is_complete_metabolism_event": false
+    },
+    "dependency_impact": {
+      "mandatory_runtime_dependencies_require_current_eligibility": true,
+      "obsolete_runtime_dependency_is_ready": false,
+      "dependent_operational_reuse_must_be_blocked": true,
+      "dependent_semantic_invalidity_requires_independent_assessment": true,
+      "derived_from_implies_automatic_runtime_block": false,
+      "affected_dependent_record_ids": [],
+      "affected_dependent_count": null,
+      "propagation_population_materialized": false,
+      "allow_delayed_propagation_to_authorize_reuse": false,
+      "allow_implicit_successor_substitution": false
+    },
+    "state_effect": {
+      "validation_status_before_event": "review",
+      "metabolic_status_before_event": "dormant",
+      "state_revision_before_event": 2,
+      "validation_event_directly_changes_projection": false,
+      "proposed_validation_status_after_protection": "rejected",
+      "proposed_metabolic_status_after_protection": "obsolete",
+      "proposed_state_revision_after_protection": 3,
+      "content_version_changed": false,
+      "content_mutated": false,
+      "certificate_issued": false,
+      "operational_state_changed": false
+    },
+    "termination": {
+      "termination_reason": "CRITICAL_COUNTEREXAMPLE_IDENTIFIED_IN_SIMULATION",
+      "ordinary_evaluation_completed_in_scenario": true,
+      "additional_discretionary_trials_authorized": false,
+      "protective_processing_may_be_omitted": false,
+      "automatic_reactivation_allowed": false,
+      "operational_execution_authorized": false
+    },
+    "limitations": [
+      "All trial counts are synthetic aggregate fixture values.",
+      "The logical counterexample is recorded in the asset and embedded counterevidence record; E1 contextualizes the original claim.",
+      "No individual trial records, empirical incidents or resource measurements exist.",
+      "No operational state mutation is authorized."
+    ]
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Conceptual counterexample assessment of the declared unconditional claim and its synthetic affected scope.",
+    "source_refs": [
+      "SRC-001",
+      "OBSOLETE-SCENARIO-001"
+    ],
+    "evaluator_refs": [
+      "ras-simulation-evaluator-003"
+    ],
+    "model_refs": [],
+    "external_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "No empirical critical falsification has been confirmed.",
+      "The illustrative full verification scores are not authoritative certificate scores.",
+      "Protection requires a separate resolved metabolism event and simulation authorization."
+    ],
+    "metadata": {
+      "repository_path": "integration/assets/critical-asset.json",
+      "scenario_id": "RAS-INT-003",
+      "synthetic": true,
+      "empirical": false
+    }
+  },
+  "occurred_at": "2026-12-16T03:25:00Z",
+  "recorded_at": "2026-12-16T03:30:00Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-CRITICAL-FALSIFICATION-001",
+    "fixture_type": "integration-validation-event",
+    "scenario_id": "RAS-INT-003",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "evaluation_basis": "simulation",
+    "simulation_boundary": {
+      "empirical_critical_falsification_established": false,
+      "operational_invalidation_authorized": false,
+      "operational_execution_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "observation_count_consistency": "pass",
+      "score_arithmetic": "pass",
+      "record_reference_resolution_required": true,
+      "protective_event_reference_resolution_required": true,
+      "simulation_authorization_resolution_required": true,
+      "restriction_scope_coverage_required": true,
+      "hypothetical_falsification_gate": "fail",
+      "simulated_critical_falsification_confirmed": true,
+      "hypothetical_full_scope_invalidation": true,
+      "empirical_critical_falsification_confirmed": false,
+      "normal_reuse_eligible": false,
+      "partial_reuse_eligible": false,
+      "certificate_issued": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
