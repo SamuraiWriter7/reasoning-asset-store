@@ -1,0 +1,191 @@
+{
+  "event_id": "70000000-0000-4000-8000-000000000033",
+  "record_id": "10000000-0000-4000-8000-000000000028",
+  "asset_id": "20000000-0000-4000-8000-000000000028",
+  "asset_version": 1,
+  "event_type": "evidence_review",
+  "context_id": "CTX-BOOTSTRAP-001",
+  "actor": "ras-simulation-bootstrap-evaluator-001",
+  "evaluation_profile": "empirical-default-v0.1",
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "formula_profile": "vqs-bootstrap-v0.1",
+  "formula_version": "0.1.0",
+  "evaluated_state_revision": 2,
+  "result": "pass",
+  "reason_codes": [
+    "SYNTHETIC_EVIDENCE_REVIEW_COMPLETED",
+    "EVIDENCE_QUALITY_FIXTURE_RESOLVED",
+    "EMPIRICAL_EVIDENCE_REQUIREMENTS_NOT_SATISFIED",
+    "BOOTSTRAP_EVALUATION",
+    "SIMULATION_ONLY"
+  ],
+  "valid_trials": null,
+  "successful_trials": null,
+  "critical_falsification": null,
+  "evidence_level": "E0",
+  "evidence_quality": 0.9,
+  "context_compatibility": null,
+  "resource_cost": null,
+  "resource_unit": null,
+  "measurement_type": "simulation",
+  "certificate_id": null,
+  "certificate": null,
+  "payload": {
+    "evaluation_id": "BOOTSTRAP-EVIDENCE-SIM-001",
+    "evaluation_type": "reasoning-evidence-review",
+    "evaluation_mode": "bootstrap",
+    "evaluation_status": "completed",
+    "outcome_basis": "simulation",
+    "evaluation_objective": "Test evidence reference resolution and the propagation of a declared synthetic EV input into bootstrap verification without establishing empirical sufficiency.",
+    "evidence_profile": "empirical-default-v0.1",
+    "evidence_profile_version": "0.1.0",
+    "observation_window_start": "2026-12-16T05:41:00Z",
+    "observation_window_end": "2026-12-16T05:48:00Z",
+    "evidence_refs": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "validation_event_refs": [
+      "70000000-0000-4000-8000-000000000031",
+      "70000000-0000-4000-8000-000000000032"
+    ],
+    "evidence_assessment": {
+      "assessment_basis": "simulation",
+      "parent_population_id": "POP-BOOTSTRAP-SIM-001",
+      "selected_evidence_level": "E0",
+      "reviewed_evidence": [
+        {
+          "evidence_id": "E1",
+          "source_refs": ["SRC-001"],
+          "level": "E0",
+          "assessment": "Defines the synthetic scenario and its evaluation boundary."
+        },
+        {
+          "evidence_id": "E2",
+          "source_refs": ["SRC-002"],
+          "level": "E0",
+          "assessment": "Illustrates conditional shared dependency exposure."
+        },
+        {
+          "evidence_id": "E3",
+          "source_refs": ["SRC-003"],
+          "level": "E0",
+          "assessment": "Illustrates boundary cases and preserves uncertainty."
+        }
+      ],
+      "noncritical_failures_preserved": 22,
+      "independence_established": false,
+      "individual_trial_records_materialized": false,
+      "empirical_evidence_established": false,
+      "empirical_minimum_evidence_level": "E2",
+      "empirical_evidence_sufficient": false,
+      "simulation_as_empirical_evidence_allowed": false
+    },
+    "score_calculation": {
+      "metric": "evidence-quality",
+      "score_symbol": "EV",
+      "assessment_method": "Predeclared synthetic fixture input matching FP-T006 in the formula registry",
+      "evidence_quality_score": 0.9,
+      "score_is_synthetic": true,
+      "automatic_rubric_applied": false,
+      "empirical_evidence_quality": null,
+      "quality_can_override_evidence_sufficiency": false
+    },
+    "gate_assessment": {
+      "gate_name": "Required evidence",
+      "simulated_gate_result": "pass",
+      "simulated_gate_scope": "Hypothetical bootstrap integration only",
+      "operational_gate_result": "fail",
+      "minimum_empirical_evidence_level": "E2",
+      "observed_evidence_level": "E0",
+      "empirical_evidence_sufficient": false,
+      "full_verification_established": false,
+      "operational_reuse_authorized": false
+    },
+    "limitations": [
+      "EV is a predefined fixture value, not an independently measured evidence-quality score.",
+      "Passing this simulated review does not satisfy the default empirical evidence gate.",
+      "The synthetic reproduction and falsification aggregates do not constitute empirical trials."
+    ],
+    "state_effect": {
+      "evaluated_state_revision": 2,
+      "latest_fixture_state_revision": 3,
+      "validation_status_changed": false,
+      "metabolic_status_changed": false,
+      "permissions_changed": false,
+      "certificate_issued": false,
+      "operational_state_changed": false
+    }
+  },
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Review the declared synthetic evidence references and use the predeclared bootstrap EV fixture input.",
+    "source_refs": [
+      "SRC-001",
+      "SRC-002",
+      "SRC-003",
+      "FP-T006"
+    ],
+    "evaluator_refs": [
+      "ras-simulation-bootstrap-evaluator-001"
+    ],
+    "model_refs": [],
+    "external_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "No independent empirical evidence has been collected.",
+      "No automatic evidence-quality rubric is authorized or executed."
+    ],
+    "metadata": {
+      "repository_path": "integration/assets/bootstrap-asset.json",
+      "scenario_id": "RAS-INT-001",
+      "synthetic": true,
+      "empirical": false
+    }
+  },
+  "occurred_at": "2026-12-16T05:48:00Z",
+  "recorded_at": "2026-12-16T05:48:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-BOOTSTRAP-EVIDENCE-001",
+    "fixture_type": "integration-validation-event",
+    "scenario_id": "RAS-INT-001",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "evaluation_basis": "simulation",
+    "expected_certificate_integration": {
+      "certificate_path": "integration/certificates/bootstrap-certificate.json",
+      "certificate_ref": "VGS-CERT-SIM-009",
+      "expected_observation_role": "evidence_review",
+      "parent_population_id": "POP-BOOTSTRAP-SIM-001",
+      "expected_evidence_quality": 0.9,
+      "expected_evidence_level": "E0",
+      "certificate_evaluation_cutoff": "2026-12-16T06:00:00Z",
+      "operational_certificate_population_eligible": false
+    },
+    "simulation_boundary": {
+      "empirical_verification_established": false,
+      "operational_execution_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_state_mutation_allowed": false,
+      "operational_database_import_allowed": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "record_reference_resolution_required": true,
+      "registry_reference_resolution_required": true,
+      "evidence_reference_resolution_required": true,
+      "certificate_score_reconciliation_required": true,
+      "hypothetical_evidence_gate_passed": true,
+      "empirical_evidence_gate_passed": false,
+      "full_bootstrap_eligibility_established": false,
+      "certificate_issued": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
