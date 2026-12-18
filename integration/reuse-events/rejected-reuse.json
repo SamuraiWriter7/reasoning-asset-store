@@ -1,0 +1,245 @@
+{
+  "event_id": "40000000-0000-4000-8000-000000000014",
+  "record_id": "10000000-0000-4000-8000-000000000020",
+  "asset_id": "20000000-0000-4000-8000-000000000020",
+  "asset_version": 1,
+  "context_id": "CTX-ACCOUNTING-001",
+  "actor": "ras-simulation-consumer-001",
+  "reuse_mode": "normal",
+  "reuse_type": "rejected",
+  "outcome": "unknown",
+  "outcome_basis": "simulation",
+  "outcome_criteria": null,
+  "outcome_details": "The normal reuse request is rejected before execution. No reasoning execution outcome exists.",
+  "component_refs": [],
+  "decision_reason": "The inspected certificate is deferred, required evidence and observations are insufficient, normal reuse permission is absent, and review remains pending.",
+  "reason_codes": [
+    "INSUFFICIENT_EVIDENCE",
+    "INSUFFICIENT_VERIFICATION_OBSERVATIONS",
+    "NORMAL_REUSE_PERMISSION_NOT_GRANTED",
+    "REVIEW_REQUIRED"
+  ],
+  "certificate_ref": null,
+  "policy_id": "VGS-DEFAULT-001",
+  "policy_version": "0.1.0",
+  "decision_state_revision": 2,
+  "baseline_cost": null,
+  "actual_cost": null,
+  "cost_unit": null,
+  "measurement_type": null,
+  "accounting_context": {
+    "task_ref": "TASK-SIM-DEFERRED-REJECTED-001",
+    "resource_boundary": "Hypothetical pre-execution eligibility assessment only.",
+    "baseline_method": "No comparable execution baseline has been established.",
+    "comparison_criteria": "No execution-level resource reduction can be calculated from a rejected request with unknown resource costs.",
+    "quality_criteria": "Preserve uncertainty and prevent unauthorized reuse.",
+    "baseline_measurement_type": null,
+    "actual_measurement_type": null,
+    "baseline_ref": null,
+    "resource_event_refs": [],
+    "included_operations": [
+      "asset_discovery",
+      "certificate_resolution",
+      "eligibility_assessment",
+      "decision_recording"
+    ],
+    "excluded_operations": [
+      "reasoning_execution",
+      "reasoning_adaptation",
+      "execution_output_evaluation",
+      "new_reasoning_generation"
+    ],
+    "limitations": [
+      "No resource measurement was performed.",
+      "Decision overhead remains unknown.",
+      "No empirical resource savings are established."
+    ]
+  },
+  "request_id": "50000000-0000-4000-8000-000000000014",
+  "supersedes_event_id": null,
+  "provenance": {
+    "source_type": "hybrid",
+    "evaluation_method": "Synthetic pre-execution normal reuse eligibility assessment against the materialized deferred asset and certificate.",
+    "source_refs": [
+      "integration/manifest.json",
+      "integration/assets/deferred-asset.json",
+      "integration/certificates/deferred-certificate.json"
+    ],
+    "question_refs": [],
+    "model_refs": [],
+    "external_refs": [],
+    "circulation_event_refs": [],
+    "independence_established": false,
+    "limitations": [
+      "This event belongs only to RAS-INT-002.",
+      "No operational execution occurred.",
+      "Rejected requests do not establish successful or failed execution outcomes.",
+      "No claim falsity has been established."
+    ]
+  },
+  "decided_at": "2026-12-16T05:10:00Z",
+  "occurred_at": "2026-12-16T05:10:00Z",
+  "recorded_at": "2026-12-16T05:10:01Z",
+  "experimental": true,
+  "metadata": {
+    "fixture_id": "RAS-INT-REJECTED-REUSE-001",
+    "fixture_type": "integration-reuse-event",
+    "scenario_id": "RAS-INT-002",
+    "environment_id": "RAS-SIM-001",
+    "synthetic": true,
+    "evaluation_environment": "isolated-simulation",
+    "decision_status": "rejected",
+    "decision_is_hypothetical": true,
+    "requested_reuse": {
+      "requested_reuse_mode": "normal",
+      "requested_reuse_type": "full",
+      "requested_component_refs": [],
+      "requested_context_id": "CTX-ACCOUNTING-001",
+      "requested_asset_version": 1,
+      "implicit_version_substitution_allowed": false
+    },
+    "simulated_asset_state": {
+      "validation_status": "review",
+      "metabolic_status": "dormant",
+      "state_revision": 2,
+      "normal_reuse_permission": false,
+      "evaluation_reuse_permission": false,
+      "partial_reuse_permission": false,
+      "review_required": true,
+      "blocking_restriction_status": "unknown"
+    },
+    "certificate_assessment": {
+      "inspected_certificate_ref": "VGS-CERT-SIM-008",
+      "repository_path": "integration/certificates/deferred-certificate.json",
+      "certificate_status": "deferred",
+      "verification_result": "unknown",
+      "authorized_reuse_mode": "none",
+      "evaluation_mode": "standard",
+      "evaluation_basis": "simulation",
+      "certificate_record_identity_matches": true,
+      "certificate_context_matches": true,
+      "certificate_policy_matches": true,
+      "certificate_authorizes_requested_reuse": false,
+      "certificate_used_for_execution": false
+    },
+    "simulated_gate_result": {
+      "structural_integrity": "pass",
+      "mandatory_assumptions": "unknown",
+      "required_dependencies": "pass",
+      "reuse_permission": "fail",
+      "required_evidence": "fail",
+      "required_observations": "fail",
+      "blocking_restriction": "unknown",
+      "critical_falsification": null,
+      "mandatory_review_pending": true
+    },
+    "decision_trace": [
+      {
+        "step": 1,
+        "check": "record_resolution",
+        "result": "pass",
+        "description": "The exact deferred asset record and version are resolved."
+      },
+      {
+        "step": 2,
+        "check": "certificate_resolution",
+        "result": "pass",
+        "description": "The matching deferred certificate is resolved and inspected."
+      },
+      {
+        "step": 3,
+        "check": "certificate_eligibility",
+        "result": "fail",
+        "description": "The certificate is deferred and grants no reuse mode."
+      },
+      {
+        "step": 4,
+        "check": "normal_reuse_permission",
+        "result": "fail",
+        "description": "The asset has no normal reuse permission."
+      },
+      {
+        "step": 5,
+        "check": "evidence_and_observations",
+        "result": "fail",
+        "description": "Required evidence and verification observations are insufficient."
+      },
+      {
+        "step": 6,
+        "check": "final_reuse_decision",
+        "result": "fail",
+        "description": "Reject the request without executing the reasoning structure."
+      }
+    ],
+    "termination": {
+      "termination_reason": "CONFIRMED_REUSE_BLOCKERS",
+      "reasoning_execution_started": false,
+      "reasoning_execution_completed": false,
+      "additional_reasoning_authorized": false
+    },
+    "resource_calculation": {
+      "baseline_cost": null,
+      "actual_cost": null,
+      "decision_overhead": null,
+      "resource_difference": null,
+      "resource_reduction_rate": null,
+      "net_resource_benefit": null,
+      "execution_prevented": true,
+      "unknown_cost_substitution_allowed": false,
+      "empirical_resource_savings_established": false
+    },
+    "usage_feedback": {
+      "execution_outcome": "unknown",
+      "execution_outcome_exists": false,
+      "outcome_resolved": false,
+      "decision_resolved": true,
+      "count_as_successful_usage": false,
+      "count_as_failed_usage": false,
+      "successful_usage_increment": 0,
+      "failed_usage_increment": 0,
+      "resolved_usage_denominator_increment": 0,
+      "eligible_for_default_full_reuse_ur_population": false,
+      "eligible_for_empirical_usage_population": false
+    },
+    "state_effect": {
+      "previous_state_revision": 2,
+      "new_state_revision": 2,
+      "validation_status_changed": false,
+      "metabolic_status_changed": false,
+      "permissions_changed": false,
+      "reasoning_content_mutated": false,
+      "certificate_issued": false,
+      "new_metabolism_event_required": false,
+      "operational_state_mutation_allowed": false
+    },
+    "follow_up_policy": {
+      "require_current_eligibility_reevaluation": true,
+      "allow_normal_reuse_without_new_eligibility": false,
+      "allow_partial_reuse_to_bypass_rejection": false,
+      "allow_bootstrap_to_bypass_missing_evidence": false,
+      "automatic_new_reasoning_started": false,
+      "new_reasoning_requires_separate_authorization": true
+    },
+    "simulation_boundary": {
+      "operational_execution_authorized": false,
+      "operational_reuse_authorized": false,
+      "operational_activation_allowed": false,
+      "operational_database_import_allowed": false,
+      "empirical_verification_established": false
+    },
+    "expected_validation": {
+      "schema": "pass",
+      "reuse_event_structure": "pass",
+      "decision_outcome_consistency": "pass",
+      "asset_reference_resolution_required": true,
+      "inspected_certificate_resolution_required": true,
+      "decision_status": "rejected",
+      "reasoning_execution_performed": false,
+      "usage_reliability_contribution": false,
+      "resource_reduction_available": false,
+      "asset_state_changed": false,
+      "state_history_replay_verified": false,
+      "transaction_atomicity_verified": false
+    }
+  }
+}
